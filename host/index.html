@@ -88,6 +88,51 @@ h1,h2,p{margin:0}
 .grad{margin-top:18px;padding:22px 18px;border-radius:26px;text-align:center}
 .grad h2{font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
 .grad p{font-weight:500;color:var(--soft)}
+/* bonus chapter: a night sky, a goblet and a blue flame */
+.ch.bonus{margin-top:14px;padding:12px 14px;background:linear-gradient(125deg,#141A5C,#35289A 62%,#5E3CC9);border-color:rgba(255,216,74,.8);color:#fff;box-shadow:0 18px 40px rgba(36,29,82,.38)}
+.ch.bonus .sb{color:#CDD0FF}
+.ch.bonus .tag{color:#4A2A00;background:linear-gradient(180deg,#FFE27A,#FFB81F)}
+.ch.bonus .tag.lk{color:#E8EAFF;background:rgba(255,255,255,.17)}
+.gob{flex:none;display:block;width:54px;height:66px}
+.gob svg{display:block;width:100%;height:100%;overflow:visible}
+.gob .fl{transform-box:fill-box;transform-origin:50% 100%}
+.gob .fa{animation:flick 1.1s ease-in-out infinite}
+.gob .fb{animation:flick .78s ease-in-out infinite reverse}
+.gob .fc{animation:flick .56s ease-in-out infinite}
+.gob .halo{transform-box:fill-box;transform-origin:50% 55%;animation:halo 1.7s ease-in-out infinite}
+.gob .tw{transform-box:fill-box;transform-origin:50% 50%;animation:tw 2.2s ease-in-out infinite}
+.gob .tw.t2{animation-delay:-1.1s}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(-2deg)}28%{transform:scale(.88,1.16) rotate(4deg)}55%{transform:scale(1.1,.9) rotate(-5deg)}80%{transform:scale(.94,1.1) rotate(2deg)}}
+@keyframes halo{50%{opacity:.5;transform:scale(1.22)}}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.15) rotate(40deg)}}
+#s-bonus{--sky:linear-gradient(180deg,#0E1247 0%,#2A2392 50%,#7345CF 100%);color:#fff}
+#s-bonus .glass{color:var(--ink)}
+#s-bonus .ch.bonus{color:#fff}
+#s-bonus .foot{color:#D5D7FF}
+.bhero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:2px}
+.bhero .gob{width:138px;height:168px}
+.bhero h1{margin-top:12px;font-weight:900;font-size:clamp(44px,13.5vw,60px);line-height:1;letter-spacing:-1.2px;text-shadow:0 0 34px rgba(88,200,255,.6),0 3px 0 rgba(10,10,50,.3)}
+.bhero p{margin-top:12px;max-width:30ch;font-size:17.5px;font-weight:600;color:#DADCFF}
+.tst{margin-top:14px;padding:20px 18px;border-radius:26px;text-align:center}
+.tst b{display:block;font-weight:900;font-size:23px;line-height:1.15}
+.tst p{margin-top:6px;color:var(--soft);font-weight:500}
+.tst .btn{width:100%;margin-top:16px}
+.tst.win b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:3px}
+#s-story.night{--floor:#6B45CC}
+#s-story.night .sun{background:radial-gradient(circle at 36% 32%,#fff,#C9ECFF 46%,#6AA6FF);box-shadow:0 0 0 16px rgba(130,195,255,.16),0 0 0 40px rgba(130,195,255,.08),0 0 90px 18px rgba(90,160,255,.75)}
+#s-story.night .x{background:rgba(255,255,255,.92)}
+.opt.sel{background:#FFF3C4;box-shadow:inset 0 0 0 2.5px #FFB81F,0 4px 0 rgba(224,138,0,.28)}
+.opt.sel .m{background:#FFB81F;color:#4A2A00}
+.end .disc.low{color:#3A3670;background:radial-gradient(circle at 36% 32%,#fff,#DAD9F2 55%,#B9B6E3);box-shadow:0 0 0 14px rgba(200,198,236,.3)}
+.end .rows{text-align:right}
+.end .p+.p{margin-top:8px}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:26px;background:rgba(16,14,58,.6);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.modal .box{width:100%;max-width:372px;padding:28px 22px 22px;border-radius:32px;text-align:center;background:#fff;box-shadow:0 30px 70px rgba(16,14,58,.5);animation:in .22s ease-out both}
+.modal .em{display:inline-block;font-size:66px;line-height:1;animation:hop 1.5s ease-in-out infinite}
+.modal h2{margin-top:14px;font-weight:900;font-size:27px;line-height:1.15;letter-spacing:-.4px}
+.modal p{margin-top:8px;color:var(--soft);font-weight:500}
+.modal .col{display:grid;gap:10px;margin-top:22px}
+@keyframes hop{50%{transform:translateY(-9px) rotate(-7deg)}}
 .foot{margin-top:24px;text-align:center;color:var(--soft);font-size:14px;font-weight:500}
 
 /* ---------- chapter ---------- */
@@ -208,6 +253,7 @@ h1,h2,p{margin:0}
 
 <section class="screen" id="s-home"><i class="sun" aria-hidden="true"></i><div class="wrap" id="home"></div></section>
 
+<section class="screen" id="s-bonus"><div class="wrap" id="bonus"></div></section>
 <section class="screen" id="s-story">
   <i class="sun" aria-hidden="true"></i>
   <div class="top"><button class="x" id="close" aria-label="חזרה לכל הפרקים">✕</button><div class="segs" id="segs"></div></div>
@@ -231,7 +277,8 @@ const SKIES=[
   ['linear-gradient(180deg,#FF8A1F 0%,#FFB13D 36%,#FFDD72 68%,#FFF1C2 100%)','#FF8A1F']];
 const HOME_SKY='#2F8BFF';
 const FULL=[0,0,1170,1530];
-let S=null, cur=null, zoomId=0;
+let S=null, cur=null, zoomId=0, view='home', peeked=false;
+const NIGHT=['linear-gradient(180deg,#141A5E 0%,#3B2DA6 58%,#7A4FD6 100%)','#141A5E'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tx=s=>esc(String(s==null?'':s).replace(/\{name\}/g,S?S.name:''));
@@ -293,7 +340,8 @@ async function boot(){
     let r;
     if(LOCAL){
       const c=await fetch('../../'+encodeURIComponent('שרת')+'/host-content.json',{cache:'no-store'}).then(x=>x.json());
-      r={ok:true,name:QS.get('n')||'נוי',demo:true,done:{},content:c};
+      c.bonus=localBonus(c.bonus,QS.get('b')||'open');
+      r={ok:true,name:QS.get('n')||'נוי',demo:QS.get('demo')!=='0',done:{},content:c};
     }else{
       if(!/^[A-Za-z0-9-]{6,40}$/.test(TOKEN)){show('s-bad');return;}
       r=await tryCall('apiHost',[TOKEN]);
@@ -318,7 +366,7 @@ function arc(ch){
     '<circle class="s" cx="'+sun[0].toFixed(1)+'" cy="'+sun[1].toFixed(1)+'" r="13"/></svg>';
 }
 function home(){
-  cur=null;
+  cur=null;view='home';
   const ch=S.content.chapters,n=ch.filter(c=>S.done[c.id]).length,all=n===ch.length;
   const next=ch.findIndex(c=>!S.done[c.id]);
   let h='<span class="logo" role="img" aria-label="Benedict"></span><h1 class="hello"><span>בוקר טוב,</span><span>'+esc(S.name)+'!</span></h1>'+
@@ -331,28 +379,41 @@ function home(){
     return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'"'+(d?'':' style="--sky:'+SKIES[i%5][0]+'"')+'>'+(d?'✓':(i+1))+'</span>'+
       '<span class="txt"><span class="nm">'+tx(c.n)+'</span><span class="sb">'+tx(c.s)+'</span></span>'+
       (d?'<span class="tag">הושלם</span>':(i===next?'<span class="tag go">'+(n?'הבא בתור':'מתחילים')+'</span>':''))+'</button></li>';
-  }).join('')+'</ol><p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
+  }).join('')+'</ol>';
+  const B=S.content.bonus;
+  if(B){
+    const tag=B.state==='locked'?'<span class="tag lk">🔒 נעול</span>':B.state==='passed'?'<span class="tag">עברת ✓</span>':'<span class="tag">בונוס</span>';
+    h+='<button class="ch glass bonus" id="bonus-go">'+goblet('h')+'<span class="txt"><span class="nm">'+tx(B.n)+'</span><span class="sb">'+tx(B.s)+'</span></span>'+tag+'</button>';
+  }
+  h+='<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
   $('home').innerHTML=h;
-  $('home').querySelectorAll('.ch').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  $('home').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  if(B)$('bonus-go').onclick=bonusTap;
   tint(HOME_SKY);
   show('s-home');
 }
 
 /* ---------- chapter ---------- */
 function shuffled(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function open(ci,quizOnly){
-  const c=S.content.chapters[ci];
-  cur={ci:ci,c:c,i:quizOnly?c.cards.length:0,order:c.quiz.map(q=>shuffled(q.o.length)),ans:c.quiz.map(()=>null),sent:false};
-  $('s-story').style.setProperty('--sky',SKIES[ci%5][0]);
-  tint(SKIES[ci%5][1]);
-  if(!history.state||!history.state.ch)history.pushState({ch:1},'');
-  show('s-story');draw();
+function open(ci,quizOnly,inHub){
+  const list=inHub?S.content.bonus.parts:S.content.chapters,c=list[ci],sky=inHub?NIGHT:SKIES[ci%5];
+  cur={ci:ci,c:c,list:list,hub:!!inHub,i:quizOnly?c.cards.length:0,order:c.quiz.map(q=>shuffled(q.o.length)),ans:c.quiz.map(()=>null),sent:false};
+  story(sky);draw();
 }
-window.addEventListener('popstate',()=>{if(cur)home();});
-function leave(){if(history.state&&history.state.ch)history.back();else home();}
+function story(sky){
+  $('s-story').style.setProperty('--sky',sky[0]);$('s-story').classList.toggle('night',sky===NIGHT);tint(sky[1]);
+  if(!history.state||history.state.v!=='story')history.pushState({v:'story'},'');
+  view='story';show('s-story');
+}
+/* back: from a chapter or the test to where it was opened from, and from the bonus chapter to the home screen */
+function back(){const h=cur&&cur.hub;cur=null;(h?hub:home)();}
+window.addEventListener('popstate',()=>{if(view==='story')back();else if(view==='hub')home();});
+function leave(){if(history.state&&history.state.v)history.back();else if(view==='story')back();else home();}
 $('close').onclick=leave;
 
 function draw(){
+  if(cur.test){drawTest();return;}
+  $('next').parentNode.style.visibility='';
   const c=cur.c,nc=c.cards.length,nq=c.quiz.length,i=cur.i,end=i>=nc+nq;
   $('segs').innerHTML=[...Array(nc+nq).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
   const st=$('stage');
@@ -367,8 +428,8 @@ function draw(){
   $('next').disabled=(i>=nc&&!end&&!cur.ans[i-nc]);
   window.scrollTo(0,0);
 }
-$('next').onclick=()=>{const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){cur.i++;if(cur.i===t)finish();draw();}};
-$('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
+$('next').onclick=()=>{if(cur.test){testNext();return;}const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){cur.i++;if(cur.i===t)finish();draw();}};
+$('prev').onclick=()=>{if(cur.test&&cur.busy)return;if(cur.i>0){cur.i--;draw();}};
 
 function rows(items,cls){return '<ul class="rows '+(cls||'')+'">'+items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>';}
 function card(k,idx){
@@ -464,20 +525,156 @@ function finish(){
   flush();
 }
 function endCard(){
-  const ok=cur.ans.filter(a=>a&&a.ok).length,tot=cur.c.quiz.length,ch=S.content.chapters;
+  const ok=cur.ans.filter(a=>a&&a.ok).length,tot=cur.c.quiz.length,ch=cur.list;
   const nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]),any=ch.findIndex(c=>!S.done[c.id]),go=nxt>=0?nxt:any;
   const perfect=ok===tot;
   return '<div class="card glass end"><div class="disc" aria-hidden="true">'+ok+'/'+tot+'</div><h2>'+(perfect?'הפרק הושלם, בלי טעות!':'הפרק הושלם')+'</h2>'+
     '<p class="p">ענית נכון על '+ok+' מתוך '+tot+' שאלות.'+(perfect?'':' שווה לעבור שוב על מה שהתפספס.')+'</p><div class="col">'+
-    (go>=0?'<button class="btn" id="e-next">לפרק הבא: '+tx(ch[go].n)+'</button>':'<button class="btn" id="e-home">סיימת את הכול!</button>')+
+    (go>=0?'<button class="btn" id="e-next">'+(cur.hub?'לחלק הבא: ':'לפרק הבא: ')+tx(ch[go].n)+'</button>':'<button class="btn" id="e-home">'+(cur.hub?'סיימת את כל החלקים. למבחן!':'סיימת את הכול!')+'</button>')+
     (perfect?'':'<button class="btn ghost" id="e-again">לנסות שוב את השאלות</button>')+
-    (go>=0?'<button class="btn ghost" id="e-home">לכל הפרקים</button>':'')+'</div></div>';
+    (go>=0?'<button class="btn ghost" id="e-home">'+(cur.hub?'לכל החלקים':'לכל הפרקים')+'</button>':'')+'</div></div>';
 }
 function wireEnd(){
-  const ch=S.content.chapters,nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]),any=ch.findIndex(c=>!S.done[c.id]),go=nxt>=0?nxt:any;
-  if($('e-next'))$('e-next').onclick=()=>open(go);
-  if($('e-again'))$('e-again').onclick=()=>open(cur.ci,true);
+  const ch=cur.list,hb=cur.hub,nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]),any=ch.findIndex(c=>!S.done[c.id]),go=nxt>=0?nxt:any;
+  if($('e-next'))$('e-next').onclick=()=>open(go,false,hb);
+  if($('e-again'))$('e-again').onclick=()=>open(cur.ci,true,hb);
   if($('e-home'))$('e-home').onclick=leave;
+}
+
+/* ---------- bonus chapter: drink sales ---------- */
+/* locked until the hostess manager recommends it; the server sends its content only once it is open, and never the test answers */
+function goblet(u){
+  return '<span class="gob" aria-hidden="true"><svg viewBox="0 0 100 122"><defs>'+
+    '<radialGradient id="gh'+u+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6FD8FF" stop-opacity=".85"/><stop offset=".55" stop-color="#3C7BFF" stop-opacity=".35"/><stop offset="1" stop-color="#3C7BFF" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="gf'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BEAFF"/><stop offset=".5" stop-color="#3FA2FF"/><stop offset="1" stop-color="#2447F5"/></linearGradient>'+
+    '<linearGradient id="gl'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFA63D"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient>'+
+    '<linearGradient id="gg'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B0"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#D98A12"/></linearGradient></defs>'+
+    '<circle class="halo" cx="50" cy="32" r="34" fill="url(#gh'+u+')"/>'+
+    '<path class="fl fa" d="M50 2C56 15 72 25 69 41C67 52 33 52 31 41C29 27 45 18 50 2Z" fill="url(#gf'+u+')"/>'+
+    '<path class="fl fb" d="M51 17C56 26 64 31 62 42C60 49 40 49 38 42C37 33 47 28 51 17Z" fill="#8FE9FF"/>'+
+    '<path class="fl fc" d="M50 30C53 35 57 38 56 43C55 47 45 47 44 43C43.5 39 48 35 50 30Z" fill="#F4FEFF"/>'+
+    '<path d="M21 49H79C79 72 65 85 50 85C35 85 21 72 21 49Z" fill="rgba(255,255,255,.2)" stroke="url(#gg'+u+')" stroke-width="2.6"/>'+
+    '<path d="M26 54H74C73 70 62 80 50 80C38 80 27 70 26 54Z" fill="url(#gl'+u+')"/>'+
+    '<path d="M31 58C33 67 38 73 44 76" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<ellipse cx="50" cy="49" rx="29" ry="3.6" fill="rgba(255,255,255,.28)" stroke="url(#gg'+u+')" stroke-width="2"/>'+
+    '<rect x="47.6" y="85" width="4.8" height="24" rx="2" fill="url(#gg'+u+')"/><circle cx="50" cy="93" r="3.6" fill="url(#gg'+u+')"/>'+
+    '<ellipse cx="50" cy="112" rx="19" ry="4.8" fill="url(#gg'+u+')"/>'+
+    '<path class="tw" d="M13 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/><path class="tw t2" d="M88 12l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#BFEFFF"/></svg></span>';
+}
+function modal(em,h,p,btns){
+  const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML='<div class="box"><span class="em" aria-hidden="true">'+em+'</span><h2>'+h+'</h2>'+(p?'<p>'+p+'</p>':'')+'<div class="col">'+btns.map((b,i)=>'<button class="btn'+(b[2]?' ghost':'')+'" data-k="'+i+'">'+b[0]+'</button>').join('')+'</div></div>';
+  const shut=()=>m.remove();
+  m.onclick=e=>{if(e.target===m)shut();};
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{shut();const f=btns[+b.dataset.k][1];if(f)f();});
+  document.body.appendChild(m);m.querySelector('button').focus();
+}
+function bonusTap(){
+  const B=S.content.bonus;
+  if(B.state==='locked'){modal('🐣',tx(B.lock),tx(B.lock2),[['הבנתי',null]]);return;}
+  /* a manager on a demo link sees first what a hostess sees, and can then look inside */
+  if(S.demo&&!peeked){modal('🐣',tx(B.lock),'ככה זה נראה למארחת, עד שמנהלת האירוח פותחת לה את הפרק.',[['הצצה למנהלים',()=>{peeked=true;goHub();}],['סגירה',null,1]]);return;}
+  goHub();
+}
+function goHub(){history.pushState({v:'hub'},'');hub();}
+function hub(){
+  cur=null;view='hub';
+  const B=S.content.bonus,P=B.parts,n=P.filter(c=>S.done[c.id]).length,all=n===P.length,next=P.findIndex(c=>!S.done[c.id]);
+  let h='<button class="x" id="b-back" aria-label="חזרה לכל הפרקים">✕</button><div class="bhero">'+goblet('b')+'<h1>'+tx(B.n)+'</h1><p>'+tx(B.intro)+'</p></div>';
+  if(S.demo)h+='<p style="text-align:center"><span class="chip">הדגמה למנהלים: ההתקדמות והמבחן לא נשמרים</span></p>';
+  h+='<ol class="chs">'+P.map((c,i)=>{
+    const d=S.done[c.id];
+    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'"'+(d?'':' style="--sky:'+SKIES[i%5][0]+'"')+'>'+(d?'✓':(i+1))+'</span>'+
+      '<span class="txt"><span class="nm">'+tx(c.n)+'</span><span class="sb">'+tx(c.s)+'</span></span>'+
+      (d?'<span class="tag">הושלם</span>':(i===next&&B.state==='open'?'<span class="tag go">'+(n?'הבא בתור':'מתחילים')+'</span>':''))+'</button></li>';
+  }).join('')+'</ol>';
+  const sc=B.score;
+  if(B.state==='passed')h+='<div class="tst glass win"><b>עברת את המבחן!</b><p>ציון '+sc[2]+'. עכשיו מציעים שתייה בביטחון.</p></div>';
+  else if(B.state==='failed')h+='<div class="tst glass"><b>המבחן לא עבר הפעם</b><p>ציון '+sc[2]+', וצריך '+B.test.pass+'. '+tx(B.fail)+'</p></div>';
+  else if(all||S.demo)h+='<div class="tst glass"><b>המבחן מחכה לך</b><p>'+B.test.n+' שאלות, בלי שעון. ניסיון אחד.</p><button class="btn" id="t-open">למבחן</button></div>';
+  else h+='<div class="tst glass"><b>בסוף: מבחן</b><p>הוא ייפתח אחרי שתסיימי את כל '+P.length+' החלקים. נשארו '+(P.length-n)+'.</p></div>';
+  h+='<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
+  $('bonus').innerHTML=h;
+  $('bonus').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i,false,true));
+  $('b-back').onclick=leave;
+  if($('t-open'))$('t-open').onclick=testIntro;
+  tint('#0E1247');show('s-bonus');
+}
+/* the test: one try, graded on the server. Nothing is recorded until it is handed in. */
+function testIntro(){
+  const B=S.content.bonus;
+  cur={test:true,hub:true,intro:true,qs:B.test.qs,i:0,picks:[],order:B.test.qs.map(q=>shuffled(q.o.length)),busy:false};
+  story(NIGHT);drawTest();
+}
+function drawTest(){
+  const T=cur,B=S.content.bonus,n=T.qs.length,st=$('stage'),bar=$('next').parentNode;
+  if(T.intro||T.result){
+    $('segs').innerHTML='';bar.style.visibility='hidden';
+    if(T.intro){
+      st.innerHTML='<div class="card glass end"><div class="disc" aria-hidden="true">'+n+'</div><h2>מבחן '+tx(B.n)+'</h2>'+rows(B.test.rules)+(S.demo?'<p class="p">הדגמה: התוצאה לא נשמרת, ואפשר לנסות שוב.</p>':'')+
+        '<div class="col"><button class="btn" id="t-go">מתחילים</button><button class="btn ghost" id="t-no">עוד לא</button></div></div>';
+      $('t-go').onclick=()=>{T.intro=false;drawTest();};$('t-no').onclick=leave;
+    }else{
+      const r=T.result;
+      st.innerHTML='<div class="card glass end"><div class="disc'+(r.pass?'':' low')+'">'+r.pct+'</div><h2>'+(r.pass?'עברת את המבחן!':'לא עברת הפעם')+'</h2>'+
+        '<p class="p">ענית נכון על '+r.correct+' מתוך '+r.total+' שאלות. '+(r.pass?'עכשיו מציעים שתייה בביטחון.':'כדי לעבור צריך ציון '+r.need+'.')+'</p>'+
+        (!r.pass&&r.weak&&r.weak.length?'<p class="p">שווה לחזור על: '+r.weak.map(tx).join(', ')+'.</p>':'')+
+        (!r.pass?'<p class="p">'+tx(B.fail)+'</p>':'')+(S.demo?'<p class="p">הדגמה: התוצאה לא נשמרה.</p>':'')+
+        '<div class="col"><button class="btn" id="t-end">חזרה לפרק</button></div></div>';
+      $('t-end').onclick=leave;
+    }
+    if(!still())st.firstElementChild.classList.add('in');
+    window.scrollTo(0,0);return;
+  }
+  bar.style.visibility='';
+  const i=T.i,q=T.qs[i],pick=T.picks[i],abc=['א','ב','ג','ד'];
+  $('segs').innerHTML=[...Array(n).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
+  st.innerHTML='<div class="card glass quiz"><span class="kicker">מבחן, שאלה '+(i+1)+' מתוך '+n+'</span><h2>'+tx(q.q)+'</h2><div class="opts" id="opts">'+
+    T.order[i].map((o,k)=>'<button class="opt'+(pick===o?' sel':'')+'" data-o="'+o+'" aria-pressed="'+(pick===o)+'"><span class="m">'+abc[k]+'</span><span>'+tx(q.o[o])+'</span></button>').join('')+'</div>'+
+    (T.err?'<div class="why"><b>ההגשה לא יצאה</b>בדקי שיש אינטרנט ונסי שוב. התשובות שלך שמורות כאן.</div>':'')+'</div>';
+  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(T.busy)return;T.picks[i]=+b.dataset.o;T.err=false;const y=window.scrollY;drawTest();window.scrollTo(0,y);});
+  $('prev').disabled=i===0||T.busy;$('prev').style.visibility='';
+  $('next').style.display='';$('next').style.visibility='';
+  $('next').textContent=T.busy?'שולחת':(i===n-1?(T.err?'לנסות שוב':'להגיש'):'הבא');
+  $('next').disabled=T.busy||pick==null;
+}
+function testNext(){
+  const T=cur;if(T.busy||T.intro||T.result||T.picks[T.i]==null)return;
+  if(T.i<T.qs.length-1){T.i++;drawTest();if(!still())$('stage').firstElementChild.classList.add('in');window.scrollTo(0,0);return;}
+  if(T.err){handIn();return;}
+  modal('📝','להגיש את המבחן?','אחרי ההגשה אי אפשר לתקן תשובות.',[['להגיש',handIn],['לחזור לשאלות',null,1]]);
+}
+async function handIn(){
+  const T=cur,B=S.content.bonus;if(!T||T.busy)return;
+  T.busy=true;T.err=false;drawTest();
+  try{
+    const picks=T.qs.map((q,i)=>[q.k,T.picks[i]]);
+    let r=LOCAL?localGrade(picks):await call('apiHostTest',[TOKEN,picks]);
+    /* the answer may have reached the server on an earlier try whose reply got lost: then the server already holds the result */
+    if(r&&!r.ok&&(r.why==='passed'||r.why==='failed')){
+      const f=await tryCall('apiHost',[TOKEN]),nb=f.content.bonus,sc=nb.score||[0,T.qs.length,0];
+      S.content.bonus=nb;r={ok:true,pass:nb.state==='passed',correct:sc[0],total:sc[1],pct:sc[2],need:nb.test.pass,weak:[]};
+    }
+    if(!r||!r.ok)throw new Error('refused');
+    if(cur!==T)return;
+    if(!S.demo){const b=S.content.bonus;b.state=r.pass?'passed':'failed';b.score=[r.correct,r.total,r.pct];}
+    T.busy=false;T.result=r;drawTest();
+  }catch(e){if(cur!==T)return;T.busy=false;T.err=true;drawTest();}
+}
+/* only for the local preview (?local=1): the same view the server builds, and the same grading */
+function localBonus(B,state){
+  if(!B)return null;
+  const v={id:B.id,n:B.n,s:B.s,lock:B.lock,lock2:B.lock2,count:B.parts.length,state:state,score:state==='passed'?[11,12,92]:state==='failed'?[8,12,67]:null};
+  if(state==='locked')return v;
+  v.intro=B.intro;v.fail=B.fail;v.parts=B.parts;v.test={n:B.test.n,pass:B.test.pass,rules:B.test.rules};v._pool=B.test.pool;
+  if(state==='open'){const qs=[];Object.keys(B.test.take).forEach(pid=>{let k=0;B.test.pool.forEach((q,i)=>{if(q.p===pid&&k<B.test.take[pid]){k++;qs.push({k:i,q:q.q,o:q.o});}});});v.test.qs=qs;}
+  return v;
+}
+function localGrade(picks){
+  const B=S.content.bonus,pool=B._pool;let ok=0;const weak={};
+  picks.forEach(x=>{if(x[1]===pool[x[0]].a)ok++;else weak[pool[x[0]].p]=1;});
+  const pct=Math.round(ok/picks.length*100);
+  return {ok:true,pass:pct>=B.test.pass,correct:ok,total:picks.length,pct:pct,need:B.test.pass,weak:B.parts.filter(c=>weak[c.id]).map(c=>c.n)};
 }
 
 boot();

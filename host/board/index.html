@@ -96,6 +96,10 @@ h1,h2,p{margin:0}
 .more li span{flex:none;color:var(--muted)}
 .more li.ok span{color:var(--good);font-weight:700}
 .more li.miss span{color:#D2552F;font-weight:700}
+.p .bn{display:block;margin-top:9px;padding-top:9px;border-top:1px solid rgba(36,29,82,.1);font-size:14.5px;font-weight:700;color:var(--soft)}
+.p .bn.ok{color:#0E6B40}
+.p .bn.no{color:#9B2443}
+.p .bn.op{color:#3D2FB0}
 .p .hint{margin-top:8px;font-size:13px;color:var(--muted);font-weight:500}
 .p[aria-expanded="true"] .hint{display:none}
 
@@ -154,7 +158,14 @@ async function localSample(){
   const ch=c.chapters,now=Date.now();
   const mk=(name,n,agoD,lastD,miss)=>{const done={};ch.slice(0,n).forEach((x,i)=>{const q=x.quiz.length,f=miss.indexOf(i)>=0?Math.max(0,q-1):q;done[x.id]=[q,q,f<q?2:1,f];});return {name:name,created:now-agoD*DAY,last:n?now-lastD*DAY:0,done:done};};
   const people=QS.get('empty')?[]:[mk('נועה',10,6,1,[3]),mk('מאיה',7,4,0.1,[2,5]),mk('שירה',4,5,3,[1]),mk('תמר',1,2,2,[]),mk('יעל',0,3,0,[]),mk('עדי',10,9,2,[])];
-  return {ok:true,demo:true,now:now,name:'סוזן',view:'../?local=1&n='+encodeURIComponent('סוזן'),chapters:ch.map(x=>({id:x.id,n:x.n,q:x.quiz.length})),people:people};
+  const bp=c.bonus?c.bonus.parts:[];
+  if(people.length&&bp.length){
+    const mark=(p,k)=>bp.slice(0,k).forEach(x=>{const q=x.quiz.length;p.done[x.id]=[q,q,1,q];});
+    people[0].bonus={state:'open',score:null};mark(people[0],3);
+    people[5].bonus={state:'passed',score:[11,12,92]};mark(people[5],bp.length);
+    people[1].bonus={state:'failed',score:[8,12,67]};mark(people[1],bp.length);
+  }
+  return {ok:true,demo:true,now:now,name:'סוזן',view:'../?local=1&n='+encodeURIComponent('סוזן'),chapters:ch.map(x=>({id:x.id,n:x.n,q:x.quiz.length})),bonus:c.bonus?{n:c.bonus.n,parts:bp.map(x=>x.id)}:null,people:people};
 }
 const DAY=86400000, LATE_DAYS=2;
 const $=id=>document.getElementById(id);
@@ -224,6 +235,13 @@ function draw(R){
     const late=state!=='fin'&&ref&&(now-ref)>LATE_DAYS*DAY;
     return Object.assign({n:n,state:state,late:late},p);
   });
+  /* the bonus chapter (drink sales): locked until the manager recommends it, one test at its end */
+  const bonus=p=>{
+    if(!R.bonus)return '';
+    const b=p.bonus||{state:'locked'},k=R.bonus.parts.filter(id=>p.done[id]).length,n=R.bonus.parts.length,sc=b.score||[0,0,0];
+    const t=b.state==='passed'?['ok','עברה את המבחן, ציון '+sc[2]]:b.state==='failed'?['no','לא עברה את המבחן, ציון '+sc[2]+'. מבחן חדש רק באישור מנהל הפלור']:b.state==='open'?['op','פתוח, '+(k===n?'כל החלקים הושלמו, נשאר המבחן':k+' מתוך '+n+' חלקים')]:['','נעול'];
+    return '<span class="bn '+t[0]+'">🍸 '+esc(R.bonus.n)+': '+t[1]+'</span>';
+  };
   /* who needs attention comes first */
   const rank=p=>p.state==='fin'?3:(p.late?0:(p.state==='mid'?1:2));
   P.sort((a,b)=>rank(a)-rank(b)||a.n-b.n||(a.last||a.created)-(b.last||b.created));
@@ -249,9 +267,10 @@ function draw(R){
         return '<li class="'+(d?(d[3]<d[1]?'miss':'ok'):'')+'"><b>'+(k+1)+'. '+esc(c.n)+'</b><span>'+(d?(d[3]<d[1]?('בניסיון הראשון '+d[3]+' מתוך '+d[1]):'בלי טעות'):'עוד לא')+'</span></li>';}).join('');
       return '<li><button class="p glass" aria-expanded="false"><span class="row"><span class="nm">'+esc(p.name)+'</span>'+tag+'</span>'+
         '<span class="dots" aria-hidden="true">'+dots+'</span>'+
-        '<span class="meta"><span>'+p.n+' מתוך '+N+' פרקים</span><span>'+act+'</span></span>'+
+        '<span class="meta"><span>'+p.n+' מתוך '+N+' פרקים</span><span>'+act+'</span></span>'+bonus(p)+
         '<span class="hint">לחיצה מראה פרק אחרי פרק</span><ul class="more">'+more+'</ul></button></li>';
     }).join('')+'</ul>'+
+    (R.bonus?'<p class="note glass"><i aria-hidden="true">🍸</i><span><b>פרק הבונוס: '+esc(R.bonus.n)+'</b>הוא נעול, ונפתח למארחת רק בהמלצה שלך, אחרי ההתלמדות. כותבים בקבוצה: "ביצי, לפתוח את פרק השתייה ל" ואת השם שלה.</span></p>':'')+
     '<p class="key"><span><i class="on"></i>פרק שהושלם בלי טעות</span><span><i class="miss"></i>פרק שהושלם עם טעות בניסיון הראשון</span><span><i></i>עוד לא</span></p>';
 
     /* where do they get it wrong: chapters by first-try mistakes */
