@@ -279,9 +279,12 @@ async function init(){
   if(!TOKEN)return fail('bad');
   const r=await send('apiHello',[TOKEN],hello);if(r)hello(r);
 }
+/* ABOUT: על מה המבחן, לפי המסלול שהשרת מחזיר (פלור או ברמנים) */
+let ABOUT='התפריט';
+function lead(){return 'סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על '+ABOUT+', והוא לוקח עד עשר דקות.';}
 function hello(r){
   if(!r.ok)return fail(r.why);
-  NAME=r.name;DEMO=!!r.demo;
+  NAME=r.name;DEMO=!!r.demo;ABOUT=r.about||ABOUT;$('w-lead').textContent=lead();
   $('w-name').textContent=NAME;$('d-name').textContent=NAME;$('r-name').textContent=NAME;
   $('w-n').textContent=r.n;$('q-of').textContent=r.n;$('w-sec').textContent=r.sec;
   $('chip').hidden=!DEMO;
@@ -372,7 +375,7 @@ $('b-report').addEventListener('click',()=>{
   });
   show('s-report');
 });
-$('b-again').addEventListener('click',()=>{$('w-lead').textContent='סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על התפריט, והוא לוקח עד עשר דקות.';$('b-start').textContent='מתחילים';show('s-welcome');});
+$('b-again').addEventListener('click',()=>{$('w-lead').textContent=lead();$('b-start').textContent='מתחילים';show('s-welcome');});
 init();
 </script>
 </body>
