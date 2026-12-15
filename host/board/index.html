@@ -239,7 +239,7 @@ function draw(R){
   const bonus=p=>{
     if(!R.bonus)return '';
     const b=p.bonus||{state:'locked'},k=R.bonus.parts.filter(id=>p.done[id]).length,n=R.bonus.parts.length,sc=b.score||[0,0,0];
-    const t=b.state==='passed'?['ok','עברה את המבחן, ציון '+sc[2]]:b.state==='failed'?['no','לא עברה את המבחן, ציון '+sc[2]+'. מבחן חדש רק באישור מנהל הפלור']:b.state==='open'?['op','פתוח, '+(k===n?'כל החלקים הושלמו, נשאר המבחן':k+' מתוך '+n+' חלקים')]:['','נעול'];
+    const t=b.state==='passed'?['ok','עברה את המבחן, ציון '+sc[2]]:b.state==='failed'?['no','לא עברה את המבחן, ציון '+sc[2]+(b.asked?'. ביקשה מבחן חדש':'')]:b.state==='open'?['op','פתוח, '+(k===n?'כל החלקים הושלמו, נשאר המבחן':k+' מתוך '+n+' חלקים')]:['','נעול'];
     return '<span class="bn '+t[0]+'">🍸 '+esc(R.bonus.n)+': '+t[1]+'</span>';
   };
   /* who needs attention comes first */

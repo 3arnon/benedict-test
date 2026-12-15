@@ -241,6 +241,7 @@ html:not(.day) .clock.red .num{color:#fff}
   <section class="screen center" id="s-fail">
     <h2 id="f-title">הקישור לא תקין</h2>
     <p class="lead" id="f-text">אפשר לבקש מבועז קישור חדש.</p>
+    <div class="push" style="width:100%"><button class="btn" id="f-back" type="button" hidden>חזרה ללומדה</button></div>
   </section>
 
   <section class="screen center" id="s-net">
@@ -292,7 +293,8 @@ html:not(.day) .clock.red .num{color:#fff}
   <section class="screen center" id="s-done">
     <div class="seal" aria-hidden="true">✓</div>
     <h1>סיימת!</h1>
-    <p class="lead">תודה, <span id="d-name"></span>. התשובות שלך נשלחו לבועז, והוא יחזור אליך עם התוצאה.</p>
+    <p class="lead">תודה, <span id="d-name"></span>. <span id="d-lead">התשובות שלך נשלחו לבועז, והוא יחזור אליך עם התוצאה.</span></p>
+    <div class="push" style="width:100%" id="d-back" hidden><button class="btn" id="b-back" type="button">לתוצאה, בלומדה</button></div>
     <div class="push" style="width:100%" id="d-demo" hidden>
       <p class="demo-note" style="text-align:start">כאן נגמר המבחן מבחינת המתלמד. בקישור הדגמה אפשר להמשיך ולראות מה המנהלים מקבלים.</p>
       <button class="btn" id="b-report" type="button">מה המנהלים מקבלים</button>
@@ -357,13 +359,16 @@ $('b-retry').addEventListener('click',async()=>{
   const r=await send(p.fn,p.args,p.after);if(r&&p.after)p.after(r);
 });
 
-function fail(why){
+function fail(why,r){
+  /* מבחן השתייה של המארחות: התוצאה נמצאת בלומדה, ולא אצל מנהל */
+  if(r&&r.track==='drinks'){TRACK='drinks';skin();if(r.back)BACK=r.back;}
+  if(TRACK==='drinks'&&why==='done'){$('f-title').textContent='המבחן הזה כבר הושלם';$('f-text').textContent='התוצאה מחכה לך בלומדה.';$('f-back').hidden=!BACK;show('s-fail');return;}
   const m={bad:['הקישור לא תקין','אפשר לבקש מבועז קישור חדש.'],expired:['תוקף הקישור פג','הקישור היה פתוח ל-24 שעות. אפשר לבקש מבועז קישור חדש.'],done:['המבחן הזה כבר הושלם','התשובות שלך אצל בועז. תודה!']}[why]||['משהו השתבש','אפשר לנסות שוב בעוד רגע, או לכתוב לביצי בוואטסאפ.'];
   $('f-title').textContent=m[0];$('f-text').textContent=m[1];show('s-fail');
 }
 function handle(r){
   if(!r)return;
-  if(!r.ok)return fail(r.why);
+  if(!r.ok)return fail(r.why,r);
   if(r.done)return done(r.report);
   if(r.q)return ask(r.q);
 }
@@ -377,18 +382,23 @@ async function init(){
 let ABOUT='התפריט';
 /* TRACK: המסלול. הרמז k=bar מגיע מדף הבר ונותן את המראה של הבר מיד; התשובה של השרת היא שקובעת. */
 let TRACK=(new URLSearchParams(location.search).get('k')==='bar')?'bar':'floor';
+/* BACK: לאן חוזרים בסוף. רק במבחן השתייה של המארחות, שנפתח מתוך הלומדה שלהן. */
+let BACK='';
 function skin(){
-  const bar=TRACK==='bar',t=bar?'מבחן ברמנים':'מבחן סיום התלמדות';
-  $('chip-bar').hidden=!bar;$('w-kick').hidden=!bar;$('w-title').textContent=t;$('r-title').textContent=t;document.title=t;
-  if(bar&&ABOUT==='התפריט')ABOUT='הבר';
+  /* מבחן השתייה של המארחות נראה כמו מבחן הברמנים: לילה בבר, כוס ושעון על פלח הלימון */
+  const drinks=TRACK==='drinks',bar=TRACK!=='floor',t=drinks?'מבחן מכירת שתייה':bar?'מבחן ברמנים':'מבחן סיום התלמדות';
+  $('chip-bar').hidden=!bar;$('chip-bar').textContent=drinks?'🍹 מכירת שתייה':'🍸 מבחן בר';
+  $('w-kick').hidden=!bar;$('w-kick').textContent=drinks?'לומדת המארחות · פרק הבונוס':'סיום התלמדות · בר';
+  $('w-title').textContent=t;$('r-title').textContent=t;document.title=t;
+  if(TRACK==='bar'&&ABOUT==='התפריט')ABOUT='הבר';
   document.documentElement.classList.toggle('day',!bar);
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=bar?'#0E0B1A':'#FFF3C9';
 }
 skin();
-function lead(){return 'סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על '+ABOUT+', והוא לוקח עד עשר דקות.';}
+function lead(){return TRACK==='drinks'?'סיימת את כל חלקי הפרק, כל הכבוד. נשאר המבחן על מכירת שתייה, והוא לוקח עד עשר דקות.':'סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על '+ABOUT+', והוא לוקח עד עשר דקות.';}
 function hello(r){
-  if(!r.ok)return fail(r.why);
-  NAME=r.name;DEMO=!!r.demo;if(r.track){TRACK=r.track;skin();}ABOUT=r.about||ABOUT;$('w-lead').textContent=lead();
+  if(!r.ok)return fail(r.why,r);
+  NAME=r.name;DEMO=!!r.demo;BACK=r.back||'';if(r.track){TRACK=r.track;skin();}ABOUT=r.about||ABOUT;$('w-lead').textContent=lead();
   $('w-name').textContent=NAME;$('d-name').textContent=NAME;$('r-name').textContent=NAME;
   $('w-n').textContent=r.n;$('q-of').textContent=r.n;$('w-sec').textContent=r.sec;
   $('chip').hidden=!DEMO;
@@ -453,13 +463,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)close
 
 /* ---------- end ---------- */
 function done(rep){
-  REPORT=rep||null;$('d-demo').hidden=!REPORT;show('s-done');
+  REPORT=rep||null;$('d-demo').hidden=!REPORT;
+  if(TRACK==='drinks'){$('d-lead').textContent='התשובות נרשמו, והתוצאה מחכה לך בלומדה.';$('d-back').hidden=!BACK;$('b-back').textContent=DEMO?'חזרה ללומדה':'לתוצאה, בלומדה';}
+  show('s-done');
 }
+$('b-back').addEventListener('click',()=>{if(BACK)location.href=BACK;});
+$('f-back').addEventListener('click',()=>{if(BACK)location.href=BACK;});
 $('b-report').addEventListener('click',()=>{
   const p=REPORT;if(!p)return;
   $('r-score').textContent=p.pct;
   $('r-frac').textContent=p.ok+' תשובות נכונות מתוך '+p.n;
-  $('r-verdict').textContent=(p.pct>=p.pass?'מעל הסף המוצע של ':'מתחת לסף המוצע של ')+p.pass+'. מי שעבר, קובע בועז';
+  $('r-verdict').textContent=(p.pct>=p.pass?'מעל הסף המוצע של ':'מתחת לסף המוצע של ')+p.pass+(TRACK==='drinks'?'. במבחן הזה עוברים מציון '+p.pass:'. מי שעבר, קובע בועז');
   $('r-timeout').textContent=p.timeout;$('r-left').textContent=p.left;$('r-avg').textContent=p.avg===null?'–':p.avg;
   const box=$('r-topics');box.innerHTML='';
   p.topics.slice().sort((a,b)=>a.g/a.all-b.g/b.all).forEach(t=>{

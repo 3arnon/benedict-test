@@ -88,30 +88,36 @@ h1,h2,p{margin:0}
 .grad{margin-top:18px;padding:22px 18px;border-radius:26px;text-align:center}
 .grad h2{font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
 .grad p{font-weight:500;color:var(--soft)}
-/* bonus chapter: a night sky, a goblet and a blue flame */
+/* bonus chapter: a night sky and a gold-rimmed glass of orange spritz that sways, with a wave inside and star dust above */
 .ch.bonus{margin-top:14px;padding:12px 14px;background:linear-gradient(125deg,#141A5C,#35289A 62%,#5E3CC9);border-color:rgba(255,216,74,.8);color:#fff;box-shadow:0 18px 40px rgba(36,29,82,.38)}
 .ch.bonus .sb{color:#CDD0FF}
 .ch.bonus .tag{color:#4A2A00;background:linear-gradient(180deg,#FFE27A,#FFB81F)}
 .ch.bonus .tag.lk{color:#E8EAFF;background:rgba(255,255,255,.17)}
 .gob{flex:none;display:block;width:54px;height:66px}
 .gob svg{display:block;width:100%;height:100%;overflow:visible}
-.gob .fl{transform-box:fill-box;transform-origin:50% 100%}
-.gob .fa{animation:flick 1.1s ease-in-out infinite}
-.gob .fb{animation:flick .78s ease-in-out infinite reverse}
-.gob .fc{animation:flick .56s ease-in-out infinite}
-.gob .halo{transform-box:fill-box;transform-origin:50% 55%;animation:halo 1.7s ease-in-out infinite}
-.gob .tw{transform-box:fill-box;transform-origin:50% 50%;animation:tw 2.2s ease-in-out infinite}
-.gob .tw.t2{animation-delay:-1.1s}
-@keyframes flick{0%,100%{transform:scale(1,1) rotate(-2deg)}28%{transform:scale(.88,1.16) rotate(4deg)}55%{transform:scale(1.1,.9) rotate(-5deg)}80%{transform:scale(.94,1.1) rotate(2deg)}}
-@keyframes halo{50%{opacity:.5;transform:scale(1.22)}}
-@keyframes tw{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.15) rotate(40deg)}}
+.gob .gl{transform-origin:50px 110px;animation:sway 3.8s ease-in-out infinite}
+.gob .wv{animation:wave 2.5s linear infinite}
+.gob .w2{animation:wave2 3.7s linear infinite}
+.gob .bb{animation:bub 2.8s ease-in infinite}
+.gob .bb.b2{animation-delay:-1.2s}
+.gob .bb.b3{animation-delay:-2s}
+.gob .halo{transform-box:fill-box;transform-origin:50% 50%;animation:halo 3.4s ease-in-out infinite}
+.gob .tw{transform-box:fill-box;transform-origin:50% 50%;animation:tw 2.6s ease-in-out infinite}
+.gob .tw.t2{animation-delay:-.5s}.gob .tw.t3{animation-delay:-1s}.gob .tw.t4{animation-delay:-1.5s}.gob .tw.t5{animation-delay:-2s}.gob .tw.t6{animation-delay:-.8s;animation-duration:3.3s}
+@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes wave{to{transform:translateX(40px)}}
+@keyframes wave2{to{transform:translateX(-40px)}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}25%{opacity:.85}100%{transform:translateY(-19px);opacity:0}}
+@keyframes halo{50%{opacity:.55;transform:scale(1.14)}}
+@keyframes tw{0%,100%{opacity:.08;transform:scale(.45)}50%{opacity:.95;transform:scale(1.1) rotate(35deg)}}
+@media (prefers-reduced-motion:reduce){.gob *{animation:none!important}}
 #s-bonus{--sky:linear-gradient(180deg,#0E1247 0%,#2A2392 50%,#7345CF 100%);color:#fff}
 #s-bonus .glass{color:var(--ink)}
 #s-bonus .ch.bonus{color:#fff}
 #s-bonus .foot{color:#D5D7FF}
 .bhero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:2px}
 .bhero .gob{width:138px;height:168px}
-.bhero h1{margin-top:12px;font-weight:900;font-size:clamp(44px,13.5vw,60px);line-height:1;letter-spacing:-1.2px;text-shadow:0 0 34px rgba(88,200,255,.6),0 3px 0 rgba(10,10,50,.3)}
+.bhero h1{margin-top:12px;font-weight:900;font-size:clamp(44px,13.5vw,60px);line-height:1;letter-spacing:-1.2px;text-shadow:0 0 34px rgba(255,160,60,.5),0 3px 0 rgba(10,10,50,.3)}
 .bhero p{margin-top:12px;max-width:30ch;font-size:17.5px;font-weight:600;color:#DADCFF}
 .tst{margin-top:14px;padding:20px 18px;border-radius:26px;text-align:center}
 .tst b{display:block;font-weight:900;font-size:23px;line-height:1.15}
@@ -121,6 +127,28 @@ h1,h2,p{margin:0}
 #s-story.night{--floor:#6B45CC}
 #s-story.night .sun{background:radial-gradient(circle at 36% 32%,#fff,#C9ECFF 46%,#6AA6FF);box-shadow:0 0 0 16px rgba(130,195,255,.16),0 0 0 40px rgba(130,195,255,.08),0 0 90px 18px rgba(90,160,255,.75)}
 #s-story.night .x{background:rgba(255,255,255,.92)}
+/* each part of the drinks chapter has its own colours: coffee, fresh fruit, the night look of the bar test, and wine */
+#s-story.coffee{--floor:#F6E3C5}
+#s-story.coffee .sun{background:radial-gradient(circle at 36% 32%,#FFFDF6,#F4DDB4 50%,#D9A566);box-shadow:0 0 0 16px rgba(244,221,180,.2),0 0 0 40px rgba(244,221,180,.1),0 0 90px 18px rgba(217,165,102,.7)}
+#s-story.fresh{--floor:#A6E07A}
+#s-story.wine{--floor:#F9D9C4}
+#s-story.wine .sun{background:radial-gradient(circle at 36% 32%,#FFF6F0,#FFC2B0 50%,#F08A8A);box-shadow:0 0 0 16px rgba(255,194,176,.2),0 0 0 40px rgba(255,194,176,.1),0 0 90px 18px rgba(240,138,138,.7)}
+#s-story.barn{--floor:#130E27}
+#s-story.barn::before{background:var(--sky)}
+#s-story.barn .sun{background:radial-gradient(circle at 36% 32%,#FFE8CC,#FF9A3D 46%,#FF3D81);box-shadow:0 0 0 16px rgba(255,61,129,.16),0 0 0 40px rgba(255,61,129,.08),0 0 90px 18px rgba(255,61,129,.7)}
+#s-story.barn .card{--soft:#CFC9E8;--muted:#BDB6DA;--line:rgba(255,255,255,.14);--grad:linear-gradient(90deg,#9B7BFF,#FF3D81 55%,#FF9A3D);color:#fff;background:rgba(27,20,51,.78);border-color:rgba(255,255,255,.16);box-shadow:0 16px 38px rgba(0,0,0,.45),0 0 44px rgba(255,61,129,.14)}
+#s-story.barn .kicker{background:rgba(255,255,255,.1)}
+#s-story.barn .rows .e{background:rgba(255,255,255,.1)}
+#s-story.barn .say .b:not(.no),#s-story.barn .chat .h{background:linear-gradient(135deg,#7B5CFF,#FF3D81)}
+#s-story.barn .chat .g{color:#241D52}
+#s-story.barn .opt{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+#s-story.barn .opt .m{background:none;color:#FFB36B;box-shadow:inset 0 0 0 1.5px #FFB36B}
+#s-story.barn .opts.lock .opt.ok{background:rgba(61,220,151,.18);box-shadow:inset 0 0 0 2px #3DDC97}
+#s-story.barn .opts.lock .opt.ok .m{background:#3DDC97;color:#0E0B1A;box-shadow:none}
+#s-story.barn .opts.lock .opt.no{background:rgba(255,122,147,.18);box-shadow:inset 0 0 0 2px #FF7A93}
+#s-story.barn .opts.lock .opt.no .m{background:#FF7A93;color:#0E0B1A;box-shadow:none}
+#s-story.barn .why{background:rgba(255,255,255,.1)}
+#s-story.barn .why b{color:#fff}
 .opt.sel{background:#FFF3C4;box-shadow:inset 0 0 0 2.5px #FFB81F,0 4px 0 rgba(224,138,0,.28)}
 .opt.sel .m{background:#FFB81F;color:#4A2A00}
 .end .disc.low{color:#3A3670;background:radial-gradient(circle at 36% 32%,#fff,#DAD9F2 55%,#B9B6E3);box-shadow:0 0 0 14px rgba(200,198,236,.3)}
@@ -279,6 +307,14 @@ const HOME_SKY='#2F8BFF';
 const FULL=[0,0,1170,1530];
 let S=null, cur=null, zoomId=0, view='home', peeked=false;
 const NIGHT=['linear-gradient(180deg,#141A5E 0%,#3B2DA6 58%,#7A4FD6 100%)','#141A5E'];
+/* the drinks chapter: [gradient, colour of the top edge, class on the screen, colour of the number badge] for each part in turn */
+const DRINK=[
+  [NIGHT[0],NIGHT[1],'night','linear-gradient(160deg,#8E6BFF,#3B2DA6)'],
+  ['linear-gradient(180deg,#3A2113 0%,#7B4A28 36%,#C98B4E 68%,#F6E3C5 100%)','#3A2113','coffee','linear-gradient(160deg,#D29A5C,#5A331B)'],
+  ['linear-gradient(180deg,#FF7A1A 0%,#FFB02E 34%,#F4E36C 64%,#A6E07A 100%)','#FF7A1A','fresh','linear-gradient(160deg,#FFA51F,#6CCB4F)'],
+  ['radial-gradient(60% 38% at 88% 8%,rgba(255,61,129,.5),transparent 70%),radial-gradient(55% 40% at 8% 92%,rgba(123,92,255,.55),transparent 70%),radial-gradient(40% 26% at 15% 20%,rgba(255,154,61,.14),transparent 70%),linear-gradient(#0E0B1A,#0E0B1A)','#0E0B1A','barn','linear-gradient(135deg,#9B7BFF,#FF3D81 55%,#FF9A3D)'],
+  ['linear-gradient(180deg,#4A0D2B 0%,#8E1F4F 40%,#D4607C 72%,#F9D9C4 100%)','#4A0D2B','wine','linear-gradient(160deg,#E0718C,#5E1036)']];
+const LOOKS=['night','coffee','fresh','barn','wine'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tx=s=>esc(String(s==null?'':s).replace(/\{name\}/g,S?S.name:''));
@@ -349,6 +385,8 @@ async function boot(){
     if(!r||!r.ok){show('s-bad');return;}
     S=r;S.done=Object.assign({},store().d||{},r.done||{});
     home();flush();
+    /* back from the drinks test: straight to the chapter, where the result is */
+    if(QS.get('hub')==='1'&&S.content.bonus&&S.content.bonus.state!=='locked'){peeked=true;goHub();}
   }catch(e){show('s-err');}
 }
 $('retry').onclick=boot;
@@ -396,12 +434,12 @@ function home(){
 /* ---------- chapter ---------- */
 function shuffled(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function open(ci,quizOnly,inHub){
-  const list=inHub?S.content.bonus.parts:S.content.chapters,c=list[ci],sky=inHub?NIGHT:SKIES[ci%5];
+  const list=inHub?S.content.bonus.parts:S.content.chapters,c=list[ci],sky=inHub?DRINK[ci%DRINK.length]:SKIES[ci%5];
   cur={ci:ci,c:c,list:list,hub:!!inHub,i:quizOnly?c.cards.length:0,order:c.quiz.map(q=>shuffled(q.o.length)),ans:c.quiz.map(()=>null),sent:false};
   story(sky);draw();
 }
 function story(sky){
-  $('s-story').style.setProperty('--sky',sky[0]);$('s-story').classList.toggle('night',sky===NIGHT);tint(sky[1]);
+  $('s-story').style.setProperty('--sky',sky[0]);LOOKS.forEach(k=>$('s-story').classList.toggle(k,k===(sky===NIGHT?'night':sky[2])));tint(sky[1]);
   if(!history.state||history.state.v!=='story')history.pushState({v:'story'},'');
   view='story';show('s-story');
 }
@@ -412,7 +450,6 @@ function leave(){if(history.state&&history.state.v)history.back();else if(view==
 $('close').onclick=leave;
 
 function draw(){
-  if(cur.test){drawTest();return;}
   $('next').parentNode.style.visibility='';
   const c=cur.c,nc=c.cards.length,nq=c.quiz.length,i=cur.i,end=i>=nc+nq;
   $('segs').innerHTML=[...Array(nc+nq).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
@@ -428,8 +465,8 @@ function draw(){
   $('next').disabled=(i>=nc&&!end&&!cur.ans[i-nc]);
   window.scrollTo(0,0);
 }
-$('next').onclick=()=>{if(cur.test){testNext();return;}const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){cur.i++;if(cur.i===t)finish();draw();}};
-$('prev').onclick=()=>{if(cur.test&&cur.busy)return;if(cur.i>0){cur.i--;draw();}};
+$('next').onclick=()=>{const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){cur.i++;if(cur.i===t)finish();draw();}};
+$('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
 
 function rows(items,cls){return '<ul class="rows '+(cls||'')+'">'+items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>';}
 function card(k,idx){
@@ -544,22 +581,32 @@ function wireEnd(){
 /* ---------- bonus chapter: drink sales ---------- */
 /* locked until the hostess manager recommends it; the server sends its content only once it is open, and never the test answers */
 function goblet(u){
+  const sp=(x,y,s,c,k)=>'<path class="tw'+(k?' t'+k:'')+'" transform="translate('+x+' '+y+') scale('+s+')" d="M0 -5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="'+c+'"/>';
   return '<span class="gob" aria-hidden="true"><svg viewBox="0 0 100 122"><defs>'+
-    '<radialGradient id="gh'+u+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6FD8FF" stop-opacity=".85"/><stop offset=".55" stop-color="#3C7BFF" stop-opacity=".35"/><stop offset="1" stop-color="#3C7BFF" stop-opacity="0"/></radialGradient>'+
-    '<linearGradient id="gf'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BEAFF"/><stop offset=".5" stop-color="#3FA2FF"/><stop offset="1" stop-color="#2447F5"/></linearGradient>'+
-    '<linearGradient id="gl'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFA63D"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient>'+
-    '<linearGradient id="gg'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B0"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#D98A12"/></linearGradient></defs>'+
-    '<circle class="halo" cx="50" cy="32" r="34" fill="url(#gh'+u+')"/>'+
-    '<path class="fl fa" d="M50 2C56 15 72 25 69 41C67 52 33 52 31 41C29 27 45 18 50 2Z" fill="url(#gf'+u+')"/>'+
-    '<path class="fl fb" d="M51 17C56 26 64 31 62 42C60 49 40 49 38 42C37 33 47 28 51 17Z" fill="#8FE9FF"/>'+
-    '<path class="fl fc" d="M50 30C53 35 57 38 56 43C55 47 45 47 44 43C43.5 39 48 35 50 30Z" fill="#F4FEFF"/>'+
-    '<path d="M21 49H79C79 72 65 85 50 85C35 85 21 72 21 49Z" fill="rgba(255,255,255,.2)" stroke="url(#gg'+u+')" stroke-width="2.6"/>'+
-    '<path d="M26 54H74C73 70 62 80 50 80C38 80 27 70 26 54Z" fill="url(#gl'+u+')"/>'+
-    '<path d="M31 58C33 67 38 73 44 76" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>'+
-    '<ellipse cx="50" cy="49" rx="29" ry="3.6" fill="rgba(255,255,255,.28)" stroke="url(#gg'+u+')" stroke-width="2"/>'+
-    '<rect x="47.6" y="85" width="4.8" height="24" rx="2" fill="url(#gg'+u+')"/><circle cx="50" cy="93" r="3.6" fill="url(#gg'+u+')"/>'+
-    '<ellipse cx="50" cy="112" rx="19" ry="4.8" fill="url(#gg'+u+')"/>'+
-    '<path class="tw" d="M13 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/><path class="tw t2" d="M88 12l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#BFEFFF"/></svg></span>';
+    '<radialGradient id="gh'+u+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB347" stop-opacity=".5"/><stop offset=".6" stop-color="#FF7A1A" stop-opacity=".16"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="gl'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB13D"/><stop offset=".45" stop-color="#FF7A1A"/><stop offset="1" stop-color="#EE4A1E"/></linearGradient>'+
+    '<linearGradient id="gg'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".5" stop-color="#FFCB45"/><stop offset="1" stop-color="#D98A12"/></linearGradient>'+
+    '<clipPath id="gc'+u+'"><path d="M28.6 30C19.8 46 25 69.5 50 75.4C75 69.5 80.2 46 71.4 30Z"/></clipPath></defs>'+
+    '<circle class="halo" cx="50" cy="54" r="42" fill="url(#gh'+u+')"/>'+
+    sp(22,12,.62,'#FFF4C2',0)+sp(38,5,.42,'#fff',2)+sp(52,13,.5,'#FFE08A',3)+sp(66,6,.36,'#fff',4)+sp(80,15,.56,'#FFF4C2',5)+sp(12,26,.3,'#fff',6)+
+    '<circle class="tw t3" cx="30" cy="20" r=".9" fill="#fff"/><circle class="tw t5" cx="60" cy="19" r=".8" fill="#FFE08A"/><circle class="tw t2" cx="88" cy="27" r=".8" fill="#fff"/><circle class="tw t4" cx="45" cy="17" r=".7" fill="#fff"/>'+
+    '<g class="gl">'+
+    '<path d="M26 28C16 46 22 72 50 78C78 72 84 46 74 28Z" fill="rgba(255,255,255,.13)"/>'+
+    '<g clip-path="url(#gc'+u+')">'+
+    '<path class="wv w2" d="M-40 45.6q10 -3.2 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0V92H-40Z" fill="#FFC870" opacity=".8"/>'+
+    '<path class="wv" d="M-80 47.4q10 3.4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0V92H-80Z" fill="url(#gl'+u+')"/>'+
+    '<rect x="35" y="50.5" width="11.5" height="11.5" rx="2.8" transform="rotate(-14 41 56)" fill="rgba(255,255,255,.34)" stroke="rgba(255,255,255,.7)" stroke-width=".8"/>'+
+    '<rect x="51" y="54" width="10.5" height="10.5" rx="2.6" transform="rotate(11 56 59)" fill="rgba(255,255,255,.28)" stroke="rgba(255,255,255,.62)" stroke-width=".8"/>'+
+    '<circle class="bb" cx="43" cy="71" r="1.3" fill="#fff"/><circle class="bb b2" cx="55" cy="72.5" r="1" fill="#fff"/><circle class="bb b3" cx="63" cy="66" r="1.1" fill="#fff"/></g>'+
+    '<path d="M26 28C16 46 22 72 50 78C78 72 84 46 74 28" fill="none" stroke="url(#gg'+u+')" stroke-width="2.3" stroke-linecap="round"/>'+
+    '<ellipse cx="50" cy="28" rx="24" ry="3.3" fill="rgba(255,255,255,.16)" stroke="url(#gg'+u+')" stroke-width="1.8"/>'+
+    '<path d="M27.6 39C25 51 30 63.5 40 70" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.1" stroke-linecap="round"/>'+
+    '<rect x="48.4" y="77" width="3.2" height="31" rx="1.6" fill="url(#gg'+u+')"/><ellipse cx="50" cy="79.6" rx="4.2" ry="2" fill="url(#gg'+u+')"/>'+
+    '<ellipse cx="50" cy="109.6" rx="18" ry="4.2" fill="url(#gg'+u+')"/><ellipse cx="46" cy="108.6" rx="8" ry="1.3" fill="#fff" opacity=".45"/>'+
+    '<g transform="rotate(16 75 26) translate(77.5 22.5) scale(1.5) translate(-75.5 -24.5)"><circle cx="75.5" cy="24.5" r="10" fill="#FFCF1A"/><circle cx="75.5" cy="24.5" r="8.3" fill="#FFF6B8"/>'+
+    '<g stroke="#FFD21F" stroke-width="1.1" stroke-linecap="round">'+[0,45,90,135].map(a=>'<path transform="rotate('+a+' 75.5 24.5)" d="M68 24.5H83"/>').join('')+'</g>'+
+    '<circle cx="75.5" cy="24.5" r="1.5" fill="#FFD21F"/><path d="M69.3 20.2a8 8 0 0 1 5.4-3.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g>'+
+    '</g></svg></span>';
 }
 function modal(em,h,p,btns){
   const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
@@ -584,97 +631,55 @@ function hub(){
   if(S.demo)h+='<p style="text-align:center"><span class="chip">הדגמה למנהלים: ההתקדמות והמבחן לא נשמרים</span></p>';
   h+='<ol class="chs">'+P.map((c,i)=>{
     const d=S.done[c.id];
-    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'"'+(d?'':' style="--sky:'+SKIES[i%5][0]+'"')+'>'+(d?'✓':(i+1))+'</span>'+
+    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'"'+(d?'':' style="--sky:'+DRINK[i%DRINK.length][3]+'"')+'>'+(d?'✓':(i+1))+'</span>'+
       '<span class="txt"><span class="nm">'+tx(c.n)+'</span><span class="sb">'+tx(c.s)+'</span></span>'+
       (d?'<span class="tag">הושלם</span>':(i===next&&B.state==='open'?'<span class="tag go">'+(n?'הבא בתור':'מתחילים')+'</span>':''))+'</button></li>';
   }).join('')+'</ol>';
   const sc=B.score;
   if(B.state==='passed')h+='<div class="tst glass win"><b>עברת את המבחן!</b><p>ציון '+sc[2]+'. עכשיו מציעים שתייה בביטחון.</p></div>';
-  else if(B.state==='failed')h+='<div class="tst glass"><b>המבחן לא עבר הפעם</b><p>ציון '+sc[2]+', וצריך '+B.test.pass+'. '+tx(B.fail)+'</p></div>';
-  else if(all||S.demo)h+='<div class="tst glass"><b>המבחן מחכה לך</b><p>'+B.test.n+' שאלות, בלי שעון. ניסיון אחד.</p><button class="btn" id="t-open">למבחן</button></div>';
+  else if(B.state==='failed')h+='<div class="tst glass"><b>המבחן לא עבר הפעם</b><p>ציון '+sc[2]+', וצריך '+B.test.pass+'. '+tx(B.asked?B.askedText:B.fail)+'</p>'+(B.asked?'':'<button class="btn" id="t-ask">לבקש מבחן חדש</button>')+'</div>';
+  else if(all||S.demo)h+='<div class="tst glass"><b>המבחן מחכה לך</b><p>'+B.test.n+' שאלות, '+B.test.sec+' שניות לכל שאלה. ניסיון אחד.</p><button class="btn" id="t-open">למבחן</button></div>';
   else h+='<div class="tst glass"><b>בסוף: מבחן</b><p>הוא ייפתח אחרי שתסיימי את כל '+P.length+' החלקים. נשארו '+(P.length-n)+'.</p></div>';
   h+='<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
   $('bonus').innerHTML=h;
   $('bonus').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i,false,true));
   $('b-back').onclick=leave;
-  if($('t-open'))$('t-open').onclick=testIntro;
+  if($('t-open'))$('t-open').onclick=goTest;
+  if($('t-ask'))$('t-ask').onclick=askNew;
   tint('#0E1247');show('s-bonus');
 }
-/* the test: one try, graded on the server. Nothing is recorded until it is handed in. */
-function testIntro(){
-  const B=S.content.bonus;
-  cur={test:true,hub:true,intro:true,qs:B.test.qs,i:0,picks:[],order:B.test.qs.map(q=>shuffled(q.o.length)),busy:false};
-  story(NIGHT);drawTest();
-}
-function drawTest(){
-  const T=cur,B=S.content.bonus,n=T.qs.length,st=$('stage'),bar=$('next').parentNode;
-  if(T.intro||T.result){
-    $('segs').innerHTML='';bar.style.visibility='hidden';
-    if(T.intro){
-      st.innerHTML='<div class="card glass end"><div class="disc" aria-hidden="true">'+n+'</div><h2>מבחן '+tx(B.n)+'</h2>'+rows(B.test.rules)+(S.demo?'<p class="p">הדגמה: התוצאה לא נשמרת, ואפשר לנסות שוב.</p>':'')+
-        '<div class="col"><button class="btn" id="t-go">מתחילים</button><button class="btn ghost" id="t-no">עוד לא</button></div></div>';
-      $('t-go').onclick=()=>{T.intro=false;drawTest();};$('t-no').onclick=leave;
-    }else{
-      const r=T.result;
-      st.innerHTML='<div class="card glass end"><div class="disc'+(r.pass?'':' low')+'">'+r.pct+'</div><h2>'+(r.pass?'עברת את המבחן!':'לא עברת הפעם')+'</h2>'+
-        '<p class="p">ענית נכון על '+r.correct+' מתוך '+r.total+' שאלות. '+(r.pass?'עכשיו מציעים שתייה בביטחון.':'כדי לעבור צריך ציון '+r.need+'.')+'</p>'+
-        (!r.pass&&r.weak&&r.weak.length?'<p class="p">שווה לחזור על: '+r.weak.map(tx).join(', ')+'.</p>':'')+
-        (!r.pass?'<p class="p">'+tx(B.fail)+'</p>':'')+(S.demo?'<p class="p">הדגמה: התוצאה לא נשמרה.</p>':'')+
-        '<div class="col"><button class="btn" id="t-end">חזרה לפרק</button></div></div>';
-      $('t-end').onclick=leave;
-    }
-    if(!still())st.firstElementChild.classList.add('in');
-    window.scrollTo(0,0);return;
-  }
-  bar.style.visibility='';
-  const i=T.i,q=T.qs[i],pick=T.picks[i],abc=['א','ב','ג','ד'];
-  $('segs').innerHTML=[...Array(n).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
-  st.innerHTML='<div class="card glass quiz"><span class="kicker">מבחן, שאלה '+(i+1)+' מתוך '+n+'</span><h2>'+tx(q.q)+'</h2><div class="opts" id="opts">'+
-    T.order[i].map((o,k)=>'<button class="opt'+(pick===o?' sel':'')+'" data-o="'+o+'" aria-pressed="'+(pick===o)+'"><span class="m">'+abc[k]+'</span><span>'+tx(q.o[o])+'</span></button>').join('')+'</div>'+
-    (T.err?'<div class="why"><b>ההגשה לא יצאה</b>בדקי שיש אינטרנט ונסי שוב. התשובות שלך שמורות כאן.</div>':'')+'</div>';
-  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(T.busy)return;T.picks[i]=+b.dataset.o;T.err=false;const y=window.scrollY;drawTest();window.scrollTo(0,y);});
-  $('prev').disabled=i===0||T.busy;$('prev').style.visibility='';
-  $('next').style.display='';$('next').style.visibility='';
-  $('next').textContent=T.busy?'שולחת':(i===n-1?(T.err?'לנסות שוב':'להגיש'):'הבא');
-  $('next').disabled=T.busy||pick==null;
-}
-function testNext(){
-  const T=cur;if(T.busy||T.intro||T.result||T.picks[T.i]==null)return;
-  if(T.i<T.qs.length-1){T.i++;drawTest();if(!still())$('stage').firstElementChild.classList.add('in');window.scrollTo(0,0);return;}
-  if(T.err){handIn();return;}
-  modal('📝','להגיש את המבחן?','אחרי ההגשה אי אפשר לתקן תשובות.',[['להגיש',handIn],['לחזור לשאלות',null,1]]);
-}
-async function handIn(){
-  const T=cur,B=S.content.bonus;if(!T||T.busy)return;
-  T.busy=true;T.err=false;drawTest();
+/* the test runs on the timed test page, in the look of the bartenders' test: question after question, with a clock, graded on the server */
+async function goTest(){
+  const b=$('t-open');if(b.disabled)return;
+  if(LOCAL){modal('🍹','המבחן רץ מול השרת','בתצוגה מקומית אין מבחן.',[['הבנתי',null]]);return;}
+  b.disabled=true;const was=b.textContent;b.textContent='רגע…';
   try{
-    const picks=T.qs.map((q,i)=>[q.k,T.picks[i]]);
-    let r=LOCAL?localGrade(picks):await call('apiHostTest',[TOKEN,picks]);
-    /* the answer may have reached the server on an earlier try whose reply got lost: then the server already holds the result */
-    if(r&&!r.ok&&(r.why==='passed'||r.why==='failed')){
-      const f=await tryCall('apiHost',[TOKEN]),nb=f.content.bonus,sc=nb.score||[0,T.qs.length,0];
-      S.content.bonus=nb;r={ok:true,pass:nb.state==='passed',correct:sc[0],total:sc[1],pct:sc[2],need:nb.test.pass,weak:[]};
-    }
-    if(!r||!r.ok)throw new Error('refused');
-    if(cur!==T)return;
-    if(!S.demo){const b=S.content.bonus;b.state=r.pass?'passed':'failed';b.score=[r.correct,r.total,r.pct];}
-    T.busy=false;T.result=r;drawTest();
-  }catch(e){if(cur!==T)return;T.busy=false;T.err=true;drawTest();}
+    await flush();
+    const r=await call('apiHostTestLink',[TOKEN]);
+    if(r&&r.ok&&r.url){location.href=r.url;return;}
+    /* something changed since the page loaded (the test was taken, or the chapter was locked): show what the server knows */
+    const n=await call('apiHost',[TOKEN]);
+    if(n&&n.ok&&n.content.bonus.state!=='open'){S.content.bonus=n.content.bonus;if(n.content.bonus.state==='locked')home();else hub();return;}
+    throw new Error('link');
+  }catch(e){b.disabled=false;b.textContent=was;modal('📶','המבחן לא נפתח','כדאי לבדוק את החיבור לאינטרנט, ולנסות שוב.',[['הבנתי',null]]);}
 }
-/* only for the local preview (?local=1): the same view the server builds, and the same grading */
+/* a hostess who did not pass asks for a new test; the request is only recorded */
+async function askNew(){
+  const b=$('t-ask');if(b.disabled)return;
+  b.disabled=true;const was=b.textContent;b.textContent='רגע…';
+  try{
+    const r=LOCAL?{ok:true}:await call('apiHostAsk',[TOKEN]);
+    if(!r||!r.ok)throw new Error('ask');
+    S.content.bonus.asked=true;hub();
+  }catch(e){b.disabled=false;b.textContent=was;modal('📶','הבקשה לא נשלחה','כדאי לבדוק את החיבור לאינטרנט, ולנסות שוב.',[['הבנתי',null]]);}
+}
+/* only for the local preview (?local=1): the same view the server builds */
 function localBonus(B,state){
   if(!B)return null;
-  const v={id:B.id,n:B.n,s:B.s,lock:B.lock,lock2:B.lock2,count:B.parts.length,state:state,score:state==='passed'?[11,12,92]:state==='failed'?[8,12,67]:null};
+  const v={id:B.id,n:B.n,s:B.s,lock:B.lock,lock2:B.lock2,count:B.parts.length,state:state,score:state==='passed'?[23,25,92]:state==='failed'?[17,25,68]:null};
   if(state==='locked')return v;
-  v.intro=B.intro;v.fail=B.fail;v.parts=B.parts;v.test={n:B.test.n,pass:B.test.pass,rules:B.test.rules};v._pool=B.test.pool;
-  if(state==='open'){const qs=[];Object.keys(B.test.take).forEach(pid=>{let k=0;B.test.pool.forEach((q,i)=>{if(q.p===pid&&k<B.test.take[pid]){k++;qs.push({k:i,q:q.q,o:q.o});}});});v.test.qs=qs;}
+  v.intro=B.intro;v.fail=B.fail;v.askedText=B.asked;v.asked=false;v.parts=B.parts;v.test=B.test;
   return v;
-}
-function localGrade(picks){
-  const B=S.content.bonus,pool=B._pool;let ok=0;const weak={};
-  picks.forEach(x=>{if(x[1]===pool[x[0]].a)ok++;else weak[pool[x[0]].p]=1;});
-  const pct=Math.round(ok/picks.length*100);
-  return {ok:true,pass:pct>=B.test.pass,correct:ok,total:picks.length,pct:pct,need:B.test.pass,weak:B.parts.filter(c=>weak[c.id]).map(c=>c.n)};
 }
 
 boot();
