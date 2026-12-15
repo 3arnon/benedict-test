@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- This page exists only so that bartender links get their own preview image. The test itself lives one folder up. -->
-<script>location.replace('../' + location.search);</script>
+<script>location.replace('../' + (location.search ? location.search + '&k=bar' : '?k=bar'));</script>
 <style>
 html,body{height:100%;margin:0}
 body{background:#FDF0C4;color:#2C1912;font-family:"Segoe UI",Arial,sans-serif;display:grid;place-items:center;text-align:center}
