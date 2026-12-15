@@ -151,9 +151,9 @@ h3{font-family:var(--font-display);font-size:20px;margin:6px 0 0}
   <section class="screen" id="s-welcome">
     <p class="hello">היי <span id="w-name" style="font-weight:700;font-size:19px;color:inherit;margin:0"></span></p>
     <h1>מבחן סיום התלמדות</h1>
-    <p class="lead" id="w-lead">סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על התפריט, והוא לוקח בערך חמש דקות.</p>
+    <p class="lead" id="w-lead">סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על התפריט, והוא לוקח עד עשר דקות.</p>
     <ul class="rules">
-      <li><b id="w-n">15</b><div><strong>שאלות אמריקאיות</strong><span>ארבע תשובות, רק אחת נכונה</span></div></li>
+      <li><b id="w-n">25</b><div><strong>שאלות אמריקאיות</strong><span>ארבע תשובות, רק אחת נכונה</span></div></li>
       <li><b id="w-sec">20</b><div><strong>שניות לכל שאלה</strong><span>כשהזמן נגמר, עוברים לשאלה הבאה</span></div></li>
       <li><b>1</b><div><strong>ניסיון אחד, בלי חזרה אחורה</strong><span>יציאה מהמסך באמצע שאלה נחשבת טעות</span></div></li>
     </ul>
@@ -166,7 +166,7 @@ h3{font-family:var(--font-display);font-size:20px;margin:6px 0 0}
   <section class="screen" id="s-q">
     <div class="qtop">
       <div>
-        <div class="count">שאלה <b id="q-n">1</b> מתוך <span id="q-of">15</span></div>
+        <div class="count">שאלה <b id="q-n">1</b> מתוך <span id="q-of">25</span></div>
         <div class="dots" id="q-dots"></div>
       </div>
       <div class="clock" id="clock" role="timer" aria-label="שניות שנשארו">
@@ -362,7 +362,7 @@ $('b-report').addEventListener('click',()=>{
   });
   show('s-report');
 });
-$('b-again').addEventListener('click',()=>{$('w-lead').textContent='סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על התפריט, והוא לוקח בערך חמש דקות.';$('b-start').textContent='מתחילים';show('s-welcome');});
+$('b-again').addEventListener('click',()=>{$('w-lead').textContent='סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על התפריט, והוא לוקח עד עשר דקות.';$('b-start').textContent='מתחילים';show('s-welcome');});
 init();
 </script>
 </body>
