@@ -106,6 +106,7 @@ h1.hey span{color:var(--fire);display:block}
 .sub{font:800 14px Rubik;color:#6b6b6b;margin:10px 0 6px}
 .dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dh .em{font-size:38px;line-height:1}
 .note{display:block;margin-top:10px;background:#eef3ff;color:#25407a;border-radius:12px;padding:6px 10px;font:600 13px Assistant}
+.card.bld{padding:18px 14px 16px}.card.bld .ex{height:540px}.card.bld .btn{margin-top:4px}
 .ubar{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
 .ubar .btn{width:auto;padding:8px 16px;font-size:15px}
 .uh{display:flex;gap:12px;align-items:center;color:var(--ink);margin:6px 0 4px}.uh .dot{width:64px;height:64px;font-size:30px;flex:none}
@@ -166,7 +167,7 @@ const UI={
   prev:'הקודם',nextB:'הבא',toQuiz:'לשאלות',finishB:'לסיום הפרק',qOf:(i,n)=>'שאלה '+i+' מתוך '+n,good:'בדיוק!',almost:'כמעט. התשובה הנכונה מסומנת',
   yes:'✓ אומרים',no:'✕ לא אומרים',endOk:'הפרק הושלם, בלי טעות!',endS:'הפרק הושלם',score:(o,t)=>'ענית נכון על '+o+' מתוך '+t+'.',again:'לנסות שוב את השאלות',
   toNext:n=>'לפרק הבא: '+n,home:'לכל הפרקים',got:'הבנתי',soon:'התרגום בדרך',soonP:'השפה הזו תיפתח אחרי שאבי יאשר את התוכן בעברית.',
-  peek:'הצצה למנהלים: מנה לדוגמה',peekLine:'הצצה למנהלים: הפס כולו',ing:'מה נכנס',how:'איך מכינים',lines:'לכל הפרקים',plateS:'שכבה אחרי שכבה, עם הכמויות',close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
+  peek:'הצצה למנהלים: מנה לדוגמה',peekLine:'הצצה למנהלים: הפס כולו',ing:'מה נכנס',how:'איך מכינים',lines:'לכל הפרקים',plateS:'שכבה אחרי שכבה, עם הכמויות',buildOf:n=>'בונים: '+n,close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
   foot:'ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו',credit:'צילומי חומרי הגלם זמניים, עד שאבי יצלם במטבח. לחם: Rainer Zenz, CC BY-SA 3.0. שאר התמונות: Pexels.'},
  en:{load:'One moment, lighting the line…',bad:'This link did not open',badp:'Ask Avi for a new link.',err:'No connection right now',errp:'Check your internet and try again.',retry:'Try again',
   hey:"Let's go",streak:d=>'🔥 '+d+(d===1?' day':' days')+' in a row',demo:'Manager demo: progress is not saved',go:'Continue',start:'Start',
@@ -174,7 +175,7 @@ const UI={
   prev:'Back',nextB:'Next',toQuiz:'To the questions',finishB:'Finish chapter',qOf:(i,n)=>'Question '+i+' of '+n,good:'Exactly!',almost:'Almost. The right answer is marked',
   yes:'✓ Say',no:"✕ Don't say",endOk:'Chapter done, no mistakes!',endS:'Chapter done',score:(o,t)=>'You got '+o+' of '+t+' right.',again:'Try the questions again',
   toNext:n=>'Next chapter: '+n,home:'All chapters',got:'Got it',soon:'Translation on its way',soonP:'This language opens after Avi approves the Hebrew content.',
-  peek:'Manager preview: a sample dish',peekLine:'Manager preview: the whole line',ing:'What goes in',how:'How to make it',lines:'All chapters',plateS:'Layer by layer, with the amounts',close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
+  peek:'Manager preview: a sample dish',peekLine:'Manager preview: the whole line',ing:'What goes in',how:'How to make it',lines:'All chapters',plateS:'Layer by layer, with the amounts',buildOf:n=>'Build it: '+n,close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
   foot:"Bitzi, Benedict Bilu's digital training manager",credit:'Ingredient photos are temporary until Avi takes photos in the kitchen. Bread: Rainer Zenz, CC BY-SA 3.0. Other photos: Pexels.'}
 };
 let LANG=(()=>{const q=QS.get('l');if(q&&LANGS.some(l=>l[0]===q&&l[2]))return q;try{const s=localStorage.getItem('bk:lang');if(s&&LANGS.some(l=>l[0]===s&&l[2]))return s;}catch(e){}return 'he';})();
@@ -304,7 +305,7 @@ function unitView(id){
     (S.demo&&S.content.lineDraft?'<span class="draft">'+tx(S.content.lineDraft)+'</span>':'');
   h+='<div class="grid">'+ch.map((c,i)=>{const d=S.done[c.id];
     return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
-    (id==='hot'&&S.content.sample?'<button class="t" id="u-plate" style="--c:#d6a21a">'+u.build+'<small>'+u.plateS+'</small><span class="dot ic" aria-hidden="true">'+S.content.sample.e+'</span></button>':'')+'</div>';
+    (false&&S.content.sample?'<button class="t" id="u-plate" style="--c:#d6a21a">'+u.build+'<small>'+u.plateS+'</small><span class="dot ic" aria-hidden="true">'+S.content.sample.e+'</span></button>':'')+'</div>';
   $('home').innerHTML=h;
   wireLang($('home'),()=>unitView(id));
   $('home').querySelectorAll('.t[data-c]').forEach(b=>b.onclick=()=>open(+b.dataset.c));
@@ -333,7 +334,7 @@ function draw(){
   $('segs').innerHTML=[...Array(nc+nq).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
   const st=$('stage');
   if(end){st.innerHTML=endCard();wireEnd();}
-  else if(i<nc)st.innerHTML=card(c.cards[i]);
+  else if(i<nc){st.innerHTML=card(c.cards[i]);if(c.cards[i].t==='build'){const ly=c.cards[i].layers;stack(ly);$('b-again').onclick=()=>stack(ly);}}
   else{st.innerHTML=quiz(i-nc);wireQuiz(i-nc);}
   if(!still())st.firstElementChild.classList.add('in');
   $('prev').textContent=u.prev;$('prev').disabled=i===0;$('prev').style.visibility=end?'hidden':'';
@@ -355,6 +356,7 @@ function card(k){
     '<p class="sub">'+u.ing+'</p><table class="ing">'+k.ing.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>'+
     (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';
+  if(k.t==='build')return '<div class="card bld">'+kick+'<h2>'+esc(u.buildOf(L(k.n)))+'</h2>'+stageHTML(k.layers)+'<button class="btn ghost" id="b-again">'+u.replay+'</button></div>';
   if(k.t==='say')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><div class="say">'+k.yes.map(s=>'<div class="b"><small>'+u.yes+'</small>'+tx(s)+'</div>').join('')+k.no.map(s=>'<div class="b no"><small>'+u.no+'</small><s>'+tx(s)+'</s></div>').join('')+'</div>'+p+dr+'</div>';
   return '';
 }
@@ -397,29 +399,45 @@ function wireEnd(){
 
 /* ---------- build the plate: layer after layer, each with its amount ---------- */
 const HOLL='<svg viewBox="0 0 200 110" aria-hidden="true"><defs><radialGradient id="hg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffd84a"/><stop offset="1" stop-color="#e9a90f"/></radialGradient></defs><path d="M18 40 C30 10,90 2,130 12 C170 20,192 30,186 50 C182 64,168 60,166 74 C164 92,150 96,148 80 C146 66,128 70,120 78 C112 88,104 104,96 96 C90 88,94 72,80 72 C66 72,64 92,52 88 C40 84,48 66,36 62 C22 58,8 56,18 40Z" fill="url(#hg)"/><ellipse cx="78" cy="26" rx="34" ry="8" fill="#fff" opacity=".55"/><ellipse cx="140" cy="30" rx="14" ry="4" fill="#fff" opacity=".5"/></svg>';
-const LAYER={toast:[175,82,22],salmon:[185,168,14],eggs:[225,262,0],holl:[175,338,18],dill:[110,446,50]};
+/* photos for the ingredients we have; drawn layers (like the hollandaise) for the rest, until Avi's photos arrive */
+const SV=(vb,body)=>'<svg viewBox="'+vb+'" aria-hidden="true">'+body+'</svg>';
+const DRAW={
+ avocado:SV('0 0 200 110','<defs><linearGradient id="avg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9a2a"/><stop offset=".22" stop-color="#a8cf52"/><stop offset=".7" stop-color="#e4ef9e"/><stop offset="1" stop-color="#f3f1b8"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>'<g transform="translate('+(i*9-18)+','+(64-i*13)+') rotate('+(i*2-4)+' 100 20)"><path d="M8 38 Q100 -18 192 38 Q100 40 8 38Z" fill="url(#avg)"/><path d="M8 38 Q100 -18 192 38" fill="none" stroke="#2c4512" stroke-width="4" stroke-linecap="round"/></g>').join('')),
+ bacon:SV('0 0 200 96','<defs><linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9675a"/><stop offset="1" stop-color="#8f2c25"/></linearGradient></defs>'+[[0,46],[10,8]].map(t=>'<g transform="translate('+t[0]+','+t[1]+')"><path d="M6 20 Q28 2 50 20 T94 20 T138 20 T182 20 L182 40 Q160 58 138 40 T94 40 T50 40 T6 40Z" fill="url(#bcg)"/><path d="M6 30 Q28 12 50 30 T94 30 T138 30 T182 30" fill="none" stroke="#f6d2c2" stroke-width="5"/></g>').join('')),
+ spinach:SV('0 0 200 92','<defs><radialGradient id="spg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#6c9c3a"/><stop offset="1" stop-color="#244a12"/></radialGradient></defs><path d="M8 70 C10 40,40 22,70 24 C88 8,128 6,146 22 C176 22,196 46,192 70 C150 86,50 88,8 70Z" fill="url(#spg)"/>'+[[50,44],[96,30],[140,46],[76,62],[124,64]].map(c=>'<path d="M'+c[0]+' '+c[1]+' q14 -12 28 0 q-14 12 -28 0z" fill="#8fbf55" opacity=".75"/>').join('')+[[60,56],[110,48],[154,60],[88,40]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="4" fill="#f4ecd2" opacity=".85"/>').join('')),
+ curl:SV('0 0 120 70','<g fill="none" stroke="#6fae2e" stroke-width="4" stroke-linecap="round"><path d="M10 50 C20 20,40 20,40 40 S60 60,66 34"/><path d="M50 58 C60 30,86 26,84 46 S104 56,112 28"/><path d="M26 30 C34 10,56 8,58 22"/></g>'),
+ salt:SV('0 0 120 50',[[14,30,20],[34,18,-15],[52,34,35],[70,16,10],[88,30,-30],[104,20,25],[44,6,5],[80,40,-10]].map(c=>'<rect x="'+c[0]+'" y="'+c[1]+'" width="11" height="11" rx="2" transform="rotate('+c[2]+' '+(c[0]+5)+' '+(c[1]+5)+')" fill="#fff" stroke="#c9d2d8" stroke-width="2"/>').join('')),
+ chives:SV('0 0 140 64','<g stroke-linecap="round">'+[[10,40,28,30],[30,20,46,30],[58,44,74,36],[84,18,98,30],[104,42,122,36],[66,10,80,18]].map(c=>'<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+c[2]+'" y2="'+c[3]+'" stroke="#3f8f2a" stroke-width="5"/>').join('')+'</g>'+[[20,50],[48,44],[72,54],[96,46],[118,54],[40,30],[90,30]].map(c=>'<path d="M'+c[0]+' '+c[1]+' l10 -4 l6 7 l-11 4z" fill="#f3e3a6" stroke="#d6bf6e" stroke-width="1.5"/>').join(''))
+};
+/* [width, side offset]; the height of each layer comes from its place in the stack */
+const GEO={toast:[175,22],salmon:[185,14],eggs:[225,0],holl:[175,18],dill:[110,50],avocado:[190,12],bacon:[192,10],spinach:[195,8],curl:[120,48],salt:[110,52],chives:[140,40]};
+const BOT=[0,82,168,262,338,446],TAGS=[20,100,190,290,385,475];
+function stageHTML(layers){
+  let h='<div class="ex">';
+  layers.forEach((l,i)=>{
+    if(l.img==='plate')h+='<div class="pl"></div>';
+    else{const g=GEO[l.img]||[150,10],pos='width:'+g[0]+'px;bottom:'+(BOT[i]!=null?BOT[i]:100*i)+'px;'+(RTL[LANG]?'right':'left')+':'+g[1]+'px';
+      h+=l.img==='holl'?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+HOLL+'</div>':DRAW[l.img]?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+DRAW[l.img]+'</div>':'<img class="ly" data-i="'+i+'" alt="" src="img/'+l.img+'.webp" style="'+pos+'">';}
+    h+='<div class="tg" data-i="'+i+'" style="bottom:'+(TAGS[i]!=null?TAGS[i]:100*i)+'px"><b>'+(i+1)+'</b>'+tx(l.n)+(l.q?' <i>'+tx(l.q)+'</i>':'')+'</div>';
+  });
+  return h+'</div>';
+}
+let stackT=[];
+function stack(layers){
+  stackT.forEach(clearTimeout);stackT=[];
+  const ex=document.querySelector('.ex');if(!ex)return;
+  ex.querySelectorAll('.ly,.tg').forEach(e=>e.classList.remove('on'));
+  for(let i=0;i<layers.length;i++)stackT.push(setTimeout(()=>ex.querySelectorAll('[data-i="'+i+'"]').forEach(e=>e.classList.add('on')),still()?0:250+i*520));
+}
 function plate(){
   const D=S.content.sample,u=U();
   if(!history.state||history.state.v!=='plate')history.pushState({v:'plate'},'');
   view='plate';
-  const tags=[20,100,190,290,385,475];
-  let h=langBar()+'<h2>'+u.build+'</h2><span class="dchip"><span class="dot" style="background:var(--fire)">'+D.e+'</span>'+tx(D.n)+'</span>'+(S.demo&&S.content.draft?' <span class="draft">'+tx(S.content.draft)+'</span>':'')+'<div class="ex" id="ex">';
-  D.layers.forEach((l,i)=>{
-    if(l.img==='plate')h+='<div class="pl"></div>';
-    else{const g=LAYER[l.img]||[150,100*i,10],pos='width:'+g[0]+'px;bottom:'+g[1]+'px;'+(RTL[LANG]?'right':'left')+':'+g[2]+'px';
-      h+=l.img==='holl'?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+HOLL+'</div>':'<img class="ly" data-i="'+i+'" alt="" src="img/'+l.img+'.webp" style="'+pos+'">';}
-    h+='<div class="tg" data-i="'+i+'" style="bottom:'+tags[i]+'px"><b>'+(i+1)+'</b>'+tx(l.n)+(l.q?' <i>'+tx(l.q)+'</i>':'')+'</div>';
-  });
-  h+='</div><div class="col"><button class="btn" id="p-again">'+u.replay+'</button><button class="btn ghost" id="p-back">'+u.back+'</button></div>';
-  $('plate').innerHTML=h;
+  $('plate').innerHTML=langBar()+'<h2>'+u.build+'</h2><span class="dchip"><span class="dot" style="background:var(--fire)">'+D.e+'</span>'+tx(D.n)+'</span>'+(S.demo&&S.content.draft?' <span class="draft">'+tx(S.content.draft)+'</span>':'')+
+    stageHTML(D.layers)+'<div class="col"><button class="btn" id="p-again">'+u.replay+'</button><button class="btn ghost" id="p-back">'+u.back+'</button></div>';
   wireLang($('plate'),plate);
-  $('p-again').onclick=()=>stack();$('p-back').onclick=leave;
-  show('s-plate');stack();
-}
-function stack(){
-  const ex=$('ex');ex.querySelectorAll('.ly,.tg').forEach(e=>e.classList.remove('on'));
-  const n=S.content.sample.layers.length;
-  for(let i=0;i<n;i++)setTimeout(()=>ex.querySelectorAll('[data-i="'+i+'"]').forEach(e=>e.classList.add('on')),still()?0:250+i*520);
+  $('p-again').onclick=()=>stack(D.layers);$('p-back').onclick=leave;
+  show('s-plate');stack(D.layers);
 }
 boot();
 </script>
