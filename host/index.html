@@ -79,7 +79,8 @@ h1,h2,p{margin:0}
 .ch{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;text-align:right;border-radius:24px;transition:transform .08s}
 .ch:active{transform:scale(.98)}
 .ch .no{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:18px;background:var(--sky) 0 0/100% 210%;color:#fff;font-weight:900;font-size:22px;text-shadow:0 1px 0 rgba(36,29,82,.25);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 6px 14px rgba(36,29,82,.16)}
-.ch .no.done{background:radial-gradient(circle at 36% 32%,#FFF6B8,#FFD43B 52%,#FFA51F);color:#6B3D00;text-shadow:none;border-radius:50%;box-shadow:0 0 0 5px rgba(255,226,110,.35),0 0 18px rgba(255,180,50,.7)}
+.ch .no.done{position:relative}
+.ch .no.done::after{content:"✓";position:absolute;top:-7px;left:-7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:14px;font-weight:900;color:#6B3D00;text-shadow:none;background:radial-gradient(circle at 36% 32%,#FFF6B8,#FFD43B 52%,#FFA51F);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 12px rgba(255,180,50,.8)}
 .ch .txt{flex:1;min-width:0}
 .ch .nm{display:block;font-weight:800;font-size:19px;line-height:1.2}
 .ch .sb{display:block;color:var(--muted);font-size:15px;font-weight:500;margin-top:1px}
@@ -414,7 +415,7 @@ function home(){
   if(all)h+='<div class="grad glass"><h2>את מוכנה להתלמדות!</h2><p>עברת על הכול. נתראה בדלת, '+esc(S.name)+'.</p></div>';
   h+='<ol class="chs">'+ch.map((c,i)=>{
     const d=S.done[c.id];
-    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'"'+(d?'':' style="--sky:'+SKIES[i%5][0]+'"')+'>'+(d?'✓':(i+1))+'</span>'+
+    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'" style="--sky:'+SKIES[i%5][0]+'">'+(i+1)+'</span>'+
       '<span class="txt"><span class="nm">'+tx(c.n)+'</span><span class="sb">'+tx(c.s)+'</span></span>'+
       (d?'<span class="tag">הושלם</span>':(i===next?'<span class="tag go">'+(n?'הבא בתור':'מתחילים')+'</span>':''))+'</button></li>';
   }).join('')+'</ol>';
@@ -631,7 +632,7 @@ function hub(){
   if(S.demo)h+='<p style="text-align:center"><span class="chip">הדגמה למנהלים: ההתקדמות והמבחן לא נשמרים</span></p>';
   h+='<ol class="chs">'+P.map((c,i)=>{
     const d=S.done[c.id];
-    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'"'+(d?'':' style="--sky:'+DRINK[i%DRINK.length][3]+'"')+'>'+(d?'✓':(i+1))+'</span>'+
+    return '<li><button class="ch glass" data-i="'+i+'"><span class="no'+(d?' done':'')+'" style="--sky:'+DRINK[i%DRINK.length][3]+'">'+(i+1)+'</span>'+
       '<span class="txt"><span class="nm">'+tx(c.n)+'</span><span class="sb">'+tx(c.s)+'</span></span>'+
       (d?'<span class="tag">הושלם</span>':(i===next&&B.state==='open'?'<span class="tag go">'+(n?'הבא בתור':'מתחילים')+'</span>':''))+'</button></li>';
   }).join('')+'</ol>';
