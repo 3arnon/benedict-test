@@ -104,6 +104,7 @@ h1.hey span{color:var(--fire);display:block}
 .ing td{padding:8px 4px;border-bottom:1px dashed #e6dccf;font-size:17px;line-height:1.3;vertical-align:top}
 .ing td.q{font:800 16px Rubik;color:var(--cc,var(--fire));text-align:end;white-space:nowrap}
 .sub{font:800 14px Rubik;color:#6b6b6b;margin:10px 0 6px}
+.dimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:2px 0 12px;background:#eee;box-shadow:0 6px 14px rgba(0,0,0,.18)}
 .dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dh .em{font-size:38px;line-height:1}
 .note{display:block;margin-top:10px;background:#eef3ff;color:#25407a;border-radius:12px;padding:6px 10px;font:600 13px Assistant}
 .card.bld{padding:18px 14px 16px}.card.bld .ex{height:540px}.card.bld .btn{margin-top:4px}
@@ -352,7 +353,7 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
-  if(k.t==='dish')return '<div class="card">'+kick+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
+  if(k.t==='dish')return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
     '<p class="sub">'+u.ing+'</p><table class="ing">'+k.ing.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>'+
     (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';
