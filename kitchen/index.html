@@ -419,7 +419,9 @@ function stageHTML(layers){
     if(l.img==='plate')h+='<div class="pl"></div>';
     else{const g=GEO[l.img]||[150,10],pos='width:'+g[0]+'px;bottom:'+(BOT[i]!=null?BOT[i]:100*i)+'px;'+(RTL[LANG]?'right':'left')+':'+g[1]+'px';
       h+=l.img==='holl'?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+HOLL+'</div>':DRAW[l.img]?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+DRAW[l.img]+'</div>':'<img class="ly" data-i="'+i+'" alt="" src="img/'+l.img+'.webp" style="'+pos+'">';}
-    h+='<div class="tg" data-i="'+i+'" style="bottom:'+(TAGS[i]!=null?TAGS[i]:100*i)+'px"><b>'+(i+1)+'</b>'+tx(l.n)+(l.q?' <i>'+tx(l.q)+'</i>':'')+'</div>';
+    if(l.img==='plate')return; // the plate is the base, not a step: the bread is step 1
+    const num=layers.slice(0,i+1).filter(x=>x.img!=='plate').length;
+    h+='<div class="tg" data-i="'+i+'" style="bottom:'+(TAGS[i]!=null?TAGS[i]:100*i)+'px"><b>'+num+'</b>'+tx(l.n)+(l.q?' <i>'+tx(l.q)+'</i>':'')+'</div>';
   });
   return h+'</div>';
 }
