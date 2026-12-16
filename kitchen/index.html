@@ -138,7 +138,7 @@ h1.hey span{color:var(--fire);display:block}
 </style>
 </head>
 <body>
-<section class="screen on" id="s-load"><div class="center"><div class="panel"><h1 id="load-t">רגע, מדליקים את הפס…</h1></div></div></section>
+<section class="screen on" id="s-load"><div class="center"><div id="chef-ld"></div><p id="load-t">רגע, מדליקים את הפס…</p></div></section>
 <section class="screen" id="s-bad"><div class="center"><div class="panel"><h1 id="bad-t">הקישור לא נפתח</h1><p id="bad-p">כדאי לבקש מאבי קישור חדש.</p></div></div></section>
 <section class="screen" id="s-err"><div class="center"><div class="panel"><h1 id="err-t">אין חיבור כרגע</h1><p id="err-p">כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
 <section class="screen" id="s-home"><div class="wrap" id="home"></div></section>
@@ -149,6 +149,7 @@ h1.hey span{color:var(--fire);display:block}
 </section>
 <section class="screen" id="s-plate"><div class="wrap" id="plate"></div></section>
 <noscript><p style="padding:30px;text-align:center">צריך להפעיל JavaScript בדפדפן.</p></noscript>
+<script src="loader.js"></script>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
 const QS=new URLSearchParams(location.search),TOKEN=(QS.get('t')||'').trim();
@@ -239,6 +240,7 @@ function markDay(){const st=store(),t=new Date().toISOString().slice(0,10);st.da
 let S=null,cur=null,view='home';
 async function boot(){
   setLang(LANG);show('s-load');
+  try{chefLoader($('chef-ld'),{lang:LANG,lineEl:$('load-t')});}catch(e){}
   try{
     let r;
     if(LOCAL){
@@ -428,7 +430,7 @@ const DRAW={
 /* [width, side offset]; the height of each layer comes from its place in the stack */
 const GEO={toast:[175,22],salmon:[185,14],eggs:[225,0],holl:[175,18],dill:[110,50],avocado:[190,12],bacon:[192,10],spinach:[195,8],curl:[120,48],salt:[110,52],chives:[140,40],bun:[200,6],patty:[190,11],cheddar:[195,8],fegg:[185,14],aioli:[190,10],lettuce:[200,6],tomato:[185,14],onion:[170,22],crispy:[195,8],bagel:[200,6],cream:[178,17],avospread:[182,14],scram:[196,8],gouda:[150,30],ponion:[160,26]};
 /* photo layers made in Gemini (16.12.2026): they replace the drawing of the same name */
-const PHOTO={toast:[186,13],salmon:[186,13],eggs:[200,6],holl:[186,13],bun:[190,10],patty:[182,14],cheddar:[188,10],fegg:[182,14],lettuce:[196,8],tomato:[182,14],onion:[170,22],aioli:[176,18],bagel:[196,8],cream:[178,17],avospread:[182,14],scram:[190,11],gouda:[150,30],ponion:[160,26],crispy:[192,10],avocado:[186,13],bacon:[188,12],spinach:[190,11],curl:[130,44],chives:[130,44]};
+const PHOTO={dill:[120,46],salt:[104,54],toast:[186,13],salmon:[186,13],eggs:[200,6],holl:[186,13],bun:[190,10],patty:[182,14],cheddar:[188,10],fegg:[182,14],lettuce:[196,8],tomato:[182,14],onion:[170,22],aioli:[176,18],bagel:[196,8],cream:[178,17],avospread:[182,14],scram:[190,11],gouda:[150,30],ponion:[160,26],crispy:[192,10],avocado:[186,13],bacon:[188,12],spinach:[190,11],curl:[130,44],chives:[130,44]};
 const BOT=[0,82,168,262,338,446],TAGS=[20,100,190,290,385,475];
 function stageHTML(layers){
   let h='<div class="ex">';

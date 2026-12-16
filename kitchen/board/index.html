@@ -59,7 +59,8 @@ h2.sec{font:900 20px Rubik;margin:22px 0 10px}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="center"><div class="panel"><h1>רגע, טוענים…</h1></div></div></div>
+<div class="wrap" id="app"></div>
+<script src="../loader.js"></script>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
 const QS=new URLSearchParams(location.search),TOKEN=(QS.get('t')||'').trim();
@@ -121,8 +122,9 @@ function draw(R){
   h+='<button class="btn ghost" id="rf">רענון</button><p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
   $('app').innerHTML=h;
   $('app').querySelectorAll('.p').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'));
-  $('rf').onclick=()=>{$('app').innerHTML='<div class="center"><div class="panel"><h1>רגע, טוענים…</h1></div></div>';load();};
+  $('rf').onclick=()=>{$('app').innerHTML='<div class="center" id="chef-ld"></div>';try{chefLoader($('chef-ld'),{lang:'he',lines:['סופרים פרקים ומבחנים…','השף בודק מי הכי מתקדם']});}catch(e){}load();};
 }
+$('app').innerHTML='<div class="center" id="chef-ld"></div>';try{chefLoader($('chef-ld'),{lang:'he',lines:['סופרים פרקים ומבחנים…','השף בודק מי הכי מתקדם']});}catch(e){}
 load();
 </script>
 </body>
