@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>רגע, מתקנים את הקישור</title>
+<script>
+// Links pasted into WhatsApp sometimes pick up invisible direction marks or stray
+// punctuation, which breaks the path. Clean the path and send the visitor to the
+// right page, keeping the query string (?t=...) as it came.
+(function () {
+  var base = '/benedict-test/';
+  var raw = location.pathname;
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  var clean = raw.replace(/[​-‏‪-‮⁦-⁩﻿\s"'”“׳״:;,.)(\]\[]/g, '');
+  var lower = clean.toLowerCase();
+  var target = null;
+  var pages = ['host/board/', 'host/', 'kitchen/board/', 'kitchen/', 'bar/'];
+  var rest = lower.indexOf(base) === 0 ? lower.slice(base.length) : lower.replace(/^\/+/, '');
+  for (var i = 0; i < pages.length; i++) {
+    var p = pages[i].replace(/\/$/, '');
+    if (rest === p || rest.indexOf(p + '/') === 0 || rest.indexOf(p) === 0 && pages[i] === 'host/board/') { target = base + pages[i]; break; }
+  }
+  if (!target && (rest === '' || rest === 'index.html')) target = base;
+  var search = location.search.replace(/[​-‏‪-‮⁦-⁩﻿\s]/g, '');
+  if (target && target !== location.pathname) { location.replace(target + search + location.hash); return; }
+  document.addEventListener('DOMContentLoaded', function () { document.getElementById('msg').hidden = false; });
+})();
+</script>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #fff8ec; color: #3a2a12; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
+  p { font-size: 18px; line-height: 1.6; max-width: 32ch; }
+</style>
+</head>
+<body>
+<p id="msg" hidden>🐣 הקישור הזה לא נפתח. כדאי לבקש מביצי בקבוצה קישור חדש.</p>
+</body>
+</html>
