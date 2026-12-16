@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22282c">
+<meta name="robots" content="noindex,nofollow">
+<title>הדשבורד של המטבח | בנדיקט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22282c;--fire:#e2531f;--gold:#f2b705;--muted:#5d666c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Assistant,system-ui,sans-serif;color:var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 2px,transparent 2px 5px),linear-gradient(160deg,#e3e7ea,#aab2b8 62%,#c9cfd3);background-attachment:fixed}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+.center{min-height:80vh;display:grid;place-items:center;text-align:center}
+.panel{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.panel h1{font:900 24px Rubik;margin-bottom:6px}.panel p{color:var(--muted)}
+.head{display:flex;align-items:center;gap:14px;margin-top:6px}
+.pan{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,var(--gold),var(--fire));border:4px solid #fff;box-shadow:0 8px 18px rgba(226,83,31,.4);transform:rotate(-8deg)}
+a.pan{animation:sizzle 2.4s ease-in-out infinite}
+@keyframes sizzle{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-2deg) scale(1.06)}}
+h1.hi{font:900 34px/1.05 Rubik}h1.hi span{color:var(--fire)}
+.sub{color:#3f474c;font-size:15px;margin-top:4px}
+.chip{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;border-radius:12px;padding:3px 11px;font:700 12px Rubik}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 14px}
+.cnt div{background:#fff;border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.cnt b{display:block;font:900 34px Rubik;line-height:1}
+.cnt small{font:700 13px Rubik;color:var(--muted)}
+.cnt .a b{color:#9aa3a8}.cnt .m b{color:var(--gold)}.cnt .d b{color:#2e9b43}
+.p{background:#fff;border-radius:22px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 6px 14px rgba(0,0,0,.12);width:100%;text-align:start;display:block}
+.p .top{display:flex;align-items:center;gap:10px}
+.p .nm{font:900 20px Rubik;flex:1}
+.lg{font:700 12px Assistant;background:#eef1f3;border-radius:10px;padding:2px 8px;color:#333}
+.flag{font:700 12px Rubik;border-radius:10px;padding:2px 8px;background:#fde4e2;color:#a3261b}
+.flag.ok{background:#e1f5e3;color:#1d6b2a}.flag.cut{background:#e3e6e8;color:#555}
+.dots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:4px;border-radius:12px;padding:3px 9px;font:700 13px Rubik;background:#eef1f3;color:#7b848a}
+.dots span.on{background:var(--ink);color:#fff}
+.dots span.u{background:#fff;box-shadow:inset 0 0 0 2px #e1e5e8;color:#7b848a}
+.dots span.u.open{box-shadow:inset 0 0 0 2px #2e9b43;color:#1d6b2a}
+.last{font-size:13px;color:var(--muted);margin-top:8px}
+.det{display:none;margin-top:10px;border-top:1px dashed #d6dbde;padding-top:10px;font-size:15px}
+.p[aria-expanded=true] .det{display:block}
+.det li{list-style:none;display:flex;justify-content:space-between;padding:3px 0}
+.det .miss{color:#a3261b}
+h2.sec{font:900 20px Rubik;margin:22px 0 10px}
+.how{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 14px rgba(0,0,0,.12);font-size:16px;line-height:1.5}
+.how b{font:900 16px Rubik}
+.how q{display:block;background:#fff7dc;border-radius:12px;padding:6px 10px;margin:6px 0;font:700 15px Rubik;quotes:none}
+.btn{display:block;width:100%;background:var(--fire);color:#fff;font:900 17px Rubik;border-radius:16px;padding:13px;margin-top:14px;text-align:center;box-shadow:0 6px 14px rgba(226,83,31,.35)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(34,40,44,.18)}
+.foot{text-align:center;color:#3f474c;font-size:13px;margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="center"><div class="panel"><h1>רגע, טוענים…</h1></div></div></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
+const QS=new URLSearchParams(location.search),TOKEN=(QS.get('t')||'').trim();
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&QS.get('local')==='1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const he=v=>v&&typeof v==='object'?(v.he||''):String(v||'');
+const LANGN={he:'עברית',en:'אנגלית',ar:'ערבית',th:'תאילנדית',sw:'סוואהילית',ti:'תיגרינית'};
+function call(fn,args){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args}),credentials:'omit',redirect:'follow',cache:'no-store'})
+    .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error('server');return j.r;});
+}
+function msg(h,p){$('app').innerHTML='<div class="center"><div class="panel"><h1>'+h+'</h1><p>'+p+'</p></div></div>';}
+function ago(t,now){
+  if(!t)return 'עוד לא התחיל';
+  const h=(now-t)/3600000;
+  if(h<1)return 'למד לפני פחות משעה';if(h<24)return 'למד לפני '+Math.round(h)+' שעות';
+  const d=Math.round(h/24);return d===1?'למד אתמול':'למד לפני '+d+' ימים';
+}
+async function load(){
+  try{
+    let r;
+    if(LOCAL){
+      const c=await fetch('../../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json());
+      const now=Date.now(),day=86400000,ch=c.chapters;
+      const mk=(name,n,lastAgo,lang,miss,units)=>{const done={};ch.slice(0,n).forEach((x,i)=>{const q=x.quiz.length,f=miss.indexOf(i)>=0?q-1:q;done[x.id]=[q,q,f<q?2:1,f];});
+        return {name,created:now-5*day,last:n?now-lastAgo*day:0,lang,done,units:Object.assign({cold:'soon',hot:'locked',check:'locked',prep:'locked'},units||{}),cut:false};};
+      r={ok:true,demo:true,now:now,name:'אבי',view:'../?local=1&n=אבי',chapters:ch.map(x=>({id:x.id,n:x.n,e:x.e,q:x.quiz.length})),units:c.units.map(u=>({id:u.id,n:u.n,e:u.e})),
+        people:[mk('מוחמד',2,0.2,'ar',[1]),mk("סומצ'אי",1,1,'th',[]),mk('יוסף',2,3,'ti',[],{prep:'open'}),mk('דניאל',0,0,'he',[]),mk("ג'ון",2,0.5,'en',[0])]};
+    }else{
+      if(!/^[A-Za-z0-9-]{6,40}$/.test(TOKEN)){msg('הקישור לא נפתח','כדאי לבקש מביצי קישור חדש.');return;}
+      r=await call('apiKitchenBoard',[TOKEN]);
+    }
+    if(!r||!r.ok){msg('הקישור לא נפתח','כדאי לבקש מביצי קישור חדש.');return;}
+    draw(r);
+  }catch(e){msg('אין חיבור כרגע','כדאי לבדוק את האינטרנט ולנסות שוב.');}
+}
+function draw(R){
+  const ch=R.chapters,P=R.people.filter(p=>!p.cut).concat(R.people.filter(p=>p.cut));
+  const nDone=p=>ch.filter(c=>p.done[c.id]).length;
+  const live=P.filter(p=>!p.cut),notS=live.filter(p=>!nDone(p)).length,all=live.filter(p=>nDone(p)===ch.length).length,mid=live.length-notS-all;
+  let h='<div class="head">'+(R.view?'<a class="pan" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהעובד רואה אותה">🍳</a>':'<span class="pan">🍳</span>')+
+    '<div><h1 class="hi">בוקר טוב<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת המטבח. המחבת מובילה ללומדה עצמה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>';
+  h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+all+'</b><small>סיימו את הפרקים</small></div></div>';
+  if(!P.length)h+='<div class="how">עוד אין עובדים בלומדה. כשביצי ישלח קישור לעובד חדש, הוא יופיע כאן.</div>';
+  P.forEach((p,i)=>{
+    const n=nDone(p),stale=!p.cut&&n<ch.length&&(p.last?(R.now-p.last)>2*86400000:(R.now-p.created)>2*86400000);
+    const flag=p.cut?'<span class="flag cut">מנותק</span>':n===ch.length?'<span class="flag ok">סיים</span>':stale?'<span class="flag">'+(n?'נעצר':'לא התחיל')+'</span>':'';
+    h+='<button class="p" aria-expanded="false" data-i="'+i+'"><div class="top"><span class="nm">'+esc(p.name)+'</span>'+(p.lang?'<span class="lg">'+(LANGN[p.lang]||p.lang)+'</span>':'')+flag+'</div>'+
+      '<div class="dots">'+ch.map(c=>'<span class="'+(p.done[c.id]?'on':'')+'">'+c.e+' '+esc(he(c.n))+'</span>').join('')+
+      R.units.map(u=>{const s=p.units[u.id];return '<span class="u'+(s==='open'?' open':'')+'">'+u.e+' '+esc(he(u.n))+' '+(s==='open'?'פתוח':s==='soon'?'בקרוב':'🔒')+'</span>';}).join('')+'</div>'+
+      '<p class="last">'+ago(p.last,R.now)+'</p>'+
+      '<ul class="det">'+ch.map(c=>{const d=p.done[c.id];return '<li><span>'+c.e+' '+esc(he(c.n))+'</span><span'+(d&&d[3]<c.q?' class="miss"':'')+'>'+(d?('ניסיון ראשון: '+d[3]+' מתוך '+c.q+(d[2]>1?', '+d[2]+' ניסיונות':'')):'עוד לא')+'</span></li>';}).join('')+'</ul></button>';
+  });
+  h+='<h2 class="sec">איך פותחים, נועלים ומנתקים</h2><div class="how">כותבים לביצי בוואטסאפ, ככה:'+
+    '<q>תפתח לומדת הכנות למוחמד</q><q>תפתח פס קר ליוסף</q><q>תנתק את הקישור של דניאל</q>'+
+    'רק אבי או ארנון יכולים לבקש. כל פעולה נרשמת, ושום דבר לא נמחק.</div>';
+  h+='<button class="btn ghost" id="rf">רענון</button><p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('.p').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'));
+  $('rf').onclick=()=>{$('app').innerHTML='<div class="center"><div class="panel"><h1>רגע, טוענים…</h1></div></div>';load();};
+}
+load();
+</script>
+</body>
+</html>
