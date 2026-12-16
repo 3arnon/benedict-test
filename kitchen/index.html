@@ -427,13 +427,15 @@ const DRAW={
 };
 /* [width, side offset]; the height of each layer comes from its place in the stack */
 const GEO={toast:[175,22],salmon:[185,14],eggs:[225,0],holl:[175,18],dill:[110,50],avocado:[190,12],bacon:[192,10],spinach:[195,8],curl:[120,48],salt:[110,52],chives:[140,40],bun:[200,6],patty:[190,11],cheddar:[195,8],fegg:[185,14],aioli:[190,10],lettuce:[200,6],tomato:[185,14],onion:[170,22],crispy:[195,8],bagel:[200,6],cream:[178,17],avospread:[182,14],scram:[196,8],gouda:[150,30],ponion:[160,26]};
+/* photo layers made in Gemini (16.12.2026): they replace the drawing of the same name */
+const PHOTO={bun:[190,10],patty:[182,14],cheddar:[188,10],fegg:[182,14]};
 const BOT=[0,82,168,262,338,446],TAGS=[20,100,190,290,385,475];
 function stageHTML(layers){
   let h='<div class="ex">';
   layers.forEach((l,i)=>{
     if(l.img==='plate')h+='<div class="pl"></div>';
-    else{const g=GEO[l.img]||[150,10],pos='width:'+g[0]+'px;bottom:'+(BOT[i]!=null?BOT[i]:100*i)+'px;'+(RTL[LANG]?'right':'left')+':'+g[1]+'px';
-      h+=l.img==='holl'?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+HOLL+'</div>':DRAW[l.img]?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+DRAW[l.img]+'</div>':'<img class="ly" data-i="'+i+'" alt="" src="img/'+l.img+'.webp" style="'+pos+'">';}
+    else{const ph=PHOTO[l.img],g=ph||GEO[l.img]||[150,10],pos='width:'+g[0]+'px;bottom:'+(BOT[i]!=null?BOT[i]:100*i)+'px;'+(RTL[LANG]?'right':'left')+':'+g[1]+'px';
+      h+=ph?'<img class="ly" data-i="'+i+'" alt="" src="img/p_'+l.img+'.webp" style="'+pos+'">':l.img==='holl'?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+HOLL+'</div>':DRAW[l.img]?'<div class="ly" data-i="'+i+'" style="'+pos+'">'+DRAW[l.img]+'</div>':'<img class="ly" data-i="'+i+'" alt="" src="img/'+l.img+'.webp" style="'+pos+'">';}
     if(l.img==='plate')return; // the plate is the base, not a step: the bread is step 1
     const num=layers.slice(0,i+1).filter(x=>x.img!=='plate').length;
     h+='<div class="tg" data-i="'+i+'" style="bottom:'+(TAGS[i]!=null?TAGS[i]:100*i)+'px"><b>'+num+'</b>'+tx(l.n)+(l.q?' <i>'+tx(l.q)+'</i>':'')+'</div>';
