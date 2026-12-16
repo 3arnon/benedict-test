@@ -55,6 +55,7 @@ h2.sec{font:900 20px Rubik;margin:22px 0 10px}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(34,40,44,.18)}
 .foot{text-align:center;color:#3f474c;font-size:13px;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.fix{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);font-size:14px;line-height:1.5;max-width:520px}
 </style>
 </head>
 <body>
@@ -102,7 +103,7 @@ function draw(R){
   const nDone=p=>ch.filter(c=>p.done[c.id]).length;
   const live=P.filter(p=>!p.cut),notS=live.filter(p=>!nDone(p)).length,all=live.filter(p=>nDone(p)===ch.length).length,mid=live.length-notS-all;
   let h='<div class="head">'+(R.view?'<a class="pan" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהעובד רואה אותה">🍳</a>':'<span class="pan">🍳</span>')+
-    '<div><h1 class="hi">בוקר טוב<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת המטבח. המחבת מובילה ללומדה עצמה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>';
+    '<div><h1 class="hi">בוקר טוב<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת המטבח. המחבת מובילה ללומדה עצמה.</p><p class="fix">🐣 מצאת טעות או משהו חסר במנה? שלח לביצי הודעה בוואטסאפ, והוא יתקן. אם זה נוגע לכל המטבח ולא רק למנה אחת, כתוב את זה בהודעה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+all+'</b><small>סיימו את הפרקים</small></div></div>';
   if(!P.length)h+='<div class="how">עוד אין עובדים בלומדה. כשביצי ישלח קישור לעובד חדש, הוא יופיע כאן.</div>';
   P.forEach((p,i)=>{
