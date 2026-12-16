@@ -85,9 +85,10 @@ async function load(){
       const c=await fetch('../../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json());
       const now=Date.now(),day=86400000,ch=c.chapters;
       const mk=(name,n,lastAgo,lang,miss,units)=>{const done={};ch.slice(0,n).forEach((x,i)=>{const q=x.quiz.length,f=miss.indexOf(i)>=0?q-1:q;done[x.id]=[q,q,f<q?2:1,f];});
-        return {name,created:now-5*day,last:n?now-lastAgo*day:0,lang,done,units:Object.assign({cold:'soon',hot:'locked',check:'locked',prep:'locked'},units||{}),cut:false};};
-      r={ok:true,demo:true,now:now,name:'אבי',view:'../?local=1&n=אבי',chapters:ch.map(x=>({id:x.id,n:x.n,e:x.e,q:x.quiz.length})),units:c.units.map(u=>({id:u.id,n:u.n,e:u.e})),
-        people:[mk('מוחמד',2,0.2,'ar',[1]),mk("סומצ'אי",1,1,'th',[]),mk('יוסף',2,3,'ti',[],{prep:'open'}),mk('דניאל',0,0,'he',[]),mk("ג'ון",2,0.5,'en',[0])]};
+        if(units&&units.cold==='open')(c.units[0].chapters||[]).slice(0,2).forEach(x=>{const q=x.quiz.length;done[x.id]=[q,q,1,q];});
+        return {name,created:now-5*day,last:n?now-lastAgo*day:0,lang,done,units:Object.assign({cold:'locked',hot:'locked',check:'locked',prep:'locked'},units||{}),cut:false};};
+      r={ok:true,demo:true,now:now,name:'אבי',view:'../?local=1&n=אבי',chapters:ch.map(x=>({id:x.id,n:x.n,e:x.e,q:x.quiz.length})),units:c.units.map(u=>({id:u.id,n:u.n,e:u.e,ch:(u.chapters||[]).map(x=>({id:x.id,n:x.n,e:x.e,q:x.quiz.length}))})),
+        people:[mk('מוחמד',2,0.2,'ar',[1]),mk("סומצ'אי",1,1,'th',[]),mk('יוסף',2,3,'ti',[],{cold:'open'}),mk('דניאל',0,0,'he',[]),mk("ג'ון",2,0.5,'en',[0])]};
     }else{
       if(!/^[A-Za-z0-9-]{6,40}$/.test(TOKEN)){msg('הקישור לא נפתח','כדאי לבקש מביצי קישור חדש.');return;}
       r=await call('apiKitchenBoard',[TOKEN]);
@@ -109,7 +110,7 @@ function draw(R){
     const flag=p.cut?'<span class="flag cut">מנותק</span>':n===ch.length?'<span class="flag ok">סיים</span>':stale?'<span class="flag">'+(n?'נעצר':'לא התחיל')+'</span>':'';
     h+='<button class="p" aria-expanded="false" data-i="'+i+'"><div class="top"><span class="nm">'+esc(p.name)+'</span>'+(p.lang?'<span class="lg">'+(LANGN[p.lang]||p.lang)+'</span>':'')+flag+'</div>'+
       '<div class="dots">'+ch.map(c=>'<span class="'+(p.done[c.id]?'on':'')+'">'+c.e+' '+esc(he(c.n))+'</span>').join('')+
-      R.units.map(u=>{const s=p.units[u.id];return '<span class="u'+(s==='open'?' open':'')+'">'+u.e+' '+esc(he(u.n))+' '+(s==='open'?'פתוח':s==='soon'?'בקרוב':'🔒')+'</span>';}).join('')+'</div>'+
+      R.units.map(u=>{const s=p.units[u.id],uc=u.ch||[],ud=uc.filter(x=>p.done[x.id]).length;return '<span class="u'+(s==='open'?' open':'')+'"'+(uc.length?' title="'+esc(uc.map(x=>(p.done[x.id]?'✓ ':'')+he(x.n)).join(' · '))+'"':'')+'>'+u.e+' '+esc(he(u.n))+' '+(s==='open'?(uc.length?ud+'/'+uc.length:'פתוח'):s==='soon'?'בקרוב':'🔒')+'</span>';}).join('')+'</div>'+
       '<p class="last">'+ago(p.last,R.now)+'</p>'+
       '<ul class="det">'+ch.map(c=>{const d=p.done[c.id];return '<li><span>'+c.e+' '+esc(he(c.n))+'</span><span'+(d&&d[3]<c.q?' class="miss"':'')+'>'+(d?('ניסיון ראשון: '+d[3]+' מתוך '+c.q+(d[2]>1?', '+d[2]+' ניסיונות':'')):'עוד לא')+'</span></li>';}).join('')+'</ul></button>';
   });

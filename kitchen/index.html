@@ -100,6 +100,16 @@ h1.hey span{color:var(--fire);display:block}
 .btn:disabled{opacity:.45}
 .bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;justify-content:center;padding:12px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(rgba(201,207,211,0),var(--steel) 40%)}
 .bar .btn{flex:1;max-width:214px}
+.ing{width:100%;border-collapse:collapse;margin:4px 0 12px}
+.ing td{padding:8px 4px;border-bottom:1px dashed #e6dccf;font-size:17px;line-height:1.3;vertical-align:top}
+.ing td.q{font:800 16px Rubik;color:var(--cc,var(--fire));text-align:end;white-space:nowrap}
+.sub{font:800 14px Rubik;color:#6b6b6b;margin:10px 0 6px}
+.dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dh .em{font-size:38px;line-height:1}
+.note{display:block;margin-top:10px;background:#eef3ff;color:#25407a;border-radius:12px;padding:6px 10px;font:600 13px Assistant}
+.ubar{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.ubar .btn{width:auto;padding:8px 16px;font-size:15px}
+.uh{display:flex;gap:12px;align-items:center;color:var(--ink);margin:6px 0 4px}.uh .dot{width:64px;height:64px;font-size:30px;flex:none}
+.uh h1{font:900 26px/1.1 Rubik}.uh small{display:block;font:600 14px Assistant;opacity:.9;margin-top:3px}
 .draft{display:inline-block;margin-top:8px;background:#fff3c4;color:#6b5200;border-radius:10px;padding:3px 10px;font:700 12px Rubik}
 
 /* build the plate */
@@ -156,7 +166,7 @@ const UI={
   prev:'הקודם',nextB:'הבא',toQuiz:'לשאלות',finishB:'לסיום הפרק',qOf:(i,n)=>'שאלה '+i+' מתוך '+n,good:'בדיוק!',almost:'כמעט. התשובה הנכונה מסומנת',
   yes:'✓ אומרים',no:'✕ לא אומרים',endOk:'הפרק הושלם, בלי טעות!',endS:'הפרק הושלם',score:(o,t)=>'ענית נכון על '+o+' מתוך '+t+'.',again:'לנסות שוב את השאלות',
   toNext:n=>'לפרק הבא: '+n,home:'לכל הפרקים',got:'הבנתי',soon:'התרגום בדרך',soonP:'השפה הזו תיפתח אחרי שאבי יאשר את התוכן בעברית.',
-  peek:'הצצה למנהלים: מנה לדוגמה',close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
+  peek:'הצצה למנהלים: מנה לדוגמה',peekLine:'הצצה למנהלים: הפס כולו',ing:'מה נכנס',how:'איך מכינים',lines:'לכל הפרקים',plateS:'שכבה אחרי שכבה, עם הכמויות',close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
   foot:'ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו',credit:'צילומי חומרי הגלם זמניים, עד שאבי יצלם במטבח. לחם: Rainer Zenz, CC BY-SA 3.0. שאר התמונות: Pexels.'},
  en:{load:'One moment, lighting the line…',bad:'This link did not open',badp:'Ask Avi for a new link.',err:'No connection right now',errp:'Check your internet and try again.',retry:'Try again',
   hey:"Let's go",streak:d=>'🔥 '+d+(d===1?' day':' days')+' in a row',demo:'Manager demo: progress is not saved',go:'Continue',start:'Start',
@@ -164,7 +174,7 @@ const UI={
   prev:'Back',nextB:'Next',toQuiz:'To the questions',finishB:'Finish chapter',qOf:(i,n)=>'Question '+i+' of '+n,good:'Exactly!',almost:'Almost. The right answer is marked',
   yes:'✓ Say',no:"✕ Don't say",endOk:'Chapter done, no mistakes!',endS:'Chapter done',score:(o,t)=>'You got '+o+' of '+t+' right.',again:'Try the questions again',
   toNext:n=>'Next chapter: '+n,home:'All chapters',got:'Got it',soon:'Translation on its way',soonP:'This language opens after Avi approves the Hebrew content.',
-  peek:'Manager preview: a sample dish',close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
+  peek:'Manager preview: a sample dish',peekLine:'Manager preview: the whole line',ing:'What goes in',how:'How to make it',lines:'All chapters',plateS:'Layer by layer, with the amounts',close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
   foot:"Bitzi, Benedict Bilu's digital training manager",credit:'Ingredient photos are temporary until Avi takes photos in the kitchen. Bread: Rainer Zenz, CC BY-SA 3.0. Other photos: Pexels.'}
 };
 let LANG=(()=>{const q=QS.get('l');if(q&&LANGS.some(l=>l[0]===q&&l[2]))return q;try{const s=localStorage.getItem('bk:lang');if(s&&LANGS.some(l=>l[0]===s&&l[2]))return s;}catch(e){}return 'he';})();
@@ -246,7 +256,7 @@ $('retry').onclick=boot;
 
 /* ---------- home: the line is on fire ---------- */
 function home(){
-  cur=null;view='home';
+  cur=null;view='home';UNIT=null;
   const C=S.content,ch=C.chapters,n=ch.filter(c=>S.done[c.id]).length,next=ch.findIndex(c=>!S.done[c.id]),u=U();
   const first=String(S.name).split(' ')[0],sk=streak();
   let h='<div class="top">'+langBar()+(sk?'<div class="streak">'+u.streak(sk)+'</div>':'')+'<h1 class="hey">'+u.hey+'<span>'+esc(first)+'!</span></h1>'+(S.demo?'<span class="chip">'+u.demo+'</span>':'')+'</div>';
@@ -261,8 +271,8 @@ function home(){
   }
   h+='<div class="grid">'+ch.map((c,i)=>{const d=S.done[c.id];
     return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
-    C.units.map(x=>{const st=S.units[x.id]||'locked',lk=st!=='open';
-    return '<button class="t'+(lk?' lk':'')+(x.id==='check'?' dark':'')+'" data-u="'+x.id+'" style="--c:'+x.color+'">'+tx(x.n)+(lk?' '+u.locked:'')+'<small>'+tx(x.s)+'</small><span class="dot ic" aria-hidden="true">'+x.e+'</span></button>';}).join('')+'</div>';
+    C.units.map(x=>{const st=S.units[x.id]||'locked',lk=st!=='open',uc=x.chapters||[],ud=uc.filter(c=>S.done[c.id]).length;
+    return '<button class="t'+(lk?' lk':'')+(x.id==='check'?' dark':'')+'" data-u="'+x.id+'" style="--c:'+x.color+'">'+(!lk&&uc.length?'<span class="stk'+(ud<uc.length?' go':'')+'">'+ud+'/'+uc.length+'</span>':'')+tx(x.n)+(lk?' '+u.locked:'')+'<small>'+tx(x.s)+'</small><span class="dot ic" aria-hidden="true">'+x.e+'</span></button>';}).join('')+'</div>';
   h+='<p class="foot">'+u.foot+'</p><p class="credit">'+u.credit+'</p>';
   $('home').innerHTML=h;
   wireLang($('home'),home);
@@ -274,24 +284,48 @@ function home(){
 function shade(hex){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.round(v*.72));return '#'+[f(n>>16),f((n>>8)&255),f(n&255)].map(v=>v.toString(16).padStart(2,'0')).join('');}
 function unitTap(id){
   const x=S.content.units.find(z=>z.id===id),st=S.units[id]||'locked',u=U();
-  if(st==='open'&&x.chapters){/* the lines are added chapter by chapter, after Avi assigns the dishes */return;}
+  if(st==='open'&&x.chapters){unitView(id);return;}
   const btns=[[u.got,null]];
-  /* a manager on a demo link can look at the sample dish, to see what the lines will look like */
-  if(S.demo&&S.content.sample)btns.unshift([u.peek,()=>plate()]);
+  /* a manager on a demo link can look inside a locked line; a line with no chapters yet shows the sample dish */
+  if(S.demo&&x.chapters)btns.unshift([u.peekLine,()=>unitView(id)]);
+  else if(S.demo&&S.content.sample)btns.unshift([u.peek,()=>plate()]);
   modal(id==='prep'?'🐣':'🔒',L(x.lockMsg),L(x.lockMsg2),btns);
+}
+
+/* ---------- a line: its chapters, dish after dish ---------- */
+function unitView(id){
+  const x=S.content.units.find(z=>z.id===id),u=U(),ch=x.chapters||[];
+  UNIT=id;cur=null;
+  if(view!=='unit'&&view!=='story'&&view!=='plate'&&(!history.state||history.state.v!=='unit'))history.pushState({v:'unit'},'');
+  view='unit';
+  const n=ch.filter(c=>S.done[c.id]).length,next=ch.findIndex(c=>!S.done[c.id]);
+  let h='<div class="top">'+langBar()+'</div><div class="ubar"><button class="btn ghost" id="u-back">'+u.lines+'</button></div>'+
+    '<div class="uh"><span class="dot" aria-hidden="true" style="background:'+x.color+'">'+x.e+'</span><div><h1>'+tx(x.n)+'</h1><small>'+u.heroOf(n,ch.length)+'</small></div></div>'+
+    (S.demo&&S.content.lineDraft?'<span class="draft">'+tx(S.content.lineDraft)+'</span>':'');
+  h+='<div class="grid">'+ch.map((c,i)=>{const d=S.done[c.id];
+    return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
+    (id==='hot'&&S.content.sample?'<button class="t" id="u-plate" style="--c:#d6a21a">'+u.build+'<small>'+u.plateS+'</small><span class="dot ic" aria-hidden="true">'+S.content.sample.e+'</span></button>':'')+'</div>';
+  $('home').innerHTML=h;
+  wireLang($('home'),()=>unitView(id));
+  $('home').querySelectorAll('.t[data-c]').forEach(b=>b.onclick=()=>open(+b.dataset.c));
+  if($('u-plate'))$('u-plate').onclick=()=>plate();
+  $('u-back').onclick=()=>{if(history.state&&history.state.v==='unit')history.back();else home();};
+  show('s-home');
 }
 
 /* ---------- chapter ---------- */
 function shuffled(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function open(ci,quizOnly){
-  const c=S.content.chapters[ci];
+  const c=LIST()[ci];
   cur={ci:ci,c:c,i:quizOnly?c.cards.length:0,order:c.quiz.map(q=>shuffled(q.o.length)),ans:c.quiz.map(()=>null),sent:false};
   $('s-story').style.setProperty('--cc',c.color);
   if(!history.state||history.state.v!=='story')history.pushState({v:'story'},'');
   view='story';show('s-story');draw();
 }
-function back(){cur=null;home();}
-window.addEventListener('popstate',()=>{if(view==='story'||view==='plate')back();});
+let UNIT=null;
+const LIST=()=>{const x=UNIT&&S.content.units.find(z=>z.id===UNIT);return x&&x.chapters?x.chapters:S.content.chapters;};
+function back(){cur=null;if(UNIT)unitView(UNIT);else home();}
+window.addEventListener('popstate',()=>{if(view==='story'||view==='plate')back();else if(view==='unit'){UNIT=null;home();}});
 function leave(){if(history.state&&history.state.v)history.back();else back();}
 $('close').onclick=leave;
 function draw(){
@@ -317,6 +351,10 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
+  if(k.t==='dish')return '<div class="card">'+kick+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
+    '<p class="sub">'+u.ing+'</p><table class="ing">'+k.ing.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>'+
+    (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
+    p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';
   if(k.t==='say')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><div class="say">'+k.yes.map(s=>'<div class="b"><small>'+u.yes+'</small>'+tx(s)+'</div>').join('')+k.no.map(s=>'<div class="b no"><small>'+u.no+'</small><s>'+tx(s)+'</s></div>').join('')+'</div>'+p+dr+'</div>';
   return '';
 }
@@ -343,7 +381,7 @@ function finish(){
   flush();
 }
 function endCard(){
-  const u=U(),ok=cur.ans.filter(a=>a&&a.ok).length,tot=cur.c.quiz.length,ch=S.content.chapters;
+  const u=U(),ok=cur.ans.filter(a=>a&&a.ok).length,tot=cur.c.quiz.length,ch=LIST();
   const nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]),perfect=ok===tot;
   return '<div class="card end"><div class="disc" aria-hidden="true">'+ok+'/'+tot+'</div><h2>'+(perfect?u.endOk:u.endS)+'</h2><p class="p">'+u.score(ok,tot)+'</p><div class="col">'+
     (nxt>=0?'<button class="btn" id="e-next">'+esc(u.toNext(L(ch[nxt].n)))+'</button>':'')+
@@ -351,7 +389,7 @@ function endCard(){
     '<button class="btn'+(nxt>=0?' ghost':'')+'" id="e-home">'+u.home+'</button></div></div>';
 }
 function wireEnd(){
-  const ch=S.content.chapters,nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]);
+  const ch=LIST(),nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]);
   if($('e-next'))$('e-next').onclick=()=>open(nxt);
   if($('e-again'))$('e-again').onclick=()=>open(cur.ci,true);
   $('e-home').onclick=leave;
