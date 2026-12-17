@@ -106,6 +106,7 @@ h1.hey span{color:var(--fire);display:block}
 .sub{font:800 14px Rubik;color:#6b6b6b;margin:10px 0 6px}
 .dimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:2px 0 12px;background:#eee;box-shadow:0 6px 14px rgba(0,0,0,.18)}
 .dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dh .em{font-size:38px;line-height:1}
+.dh .pth{margin-inline-start:auto;width:92px;height:92px;flex:none;object-fit:cover;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.18);background:#eee}
 .note{display:block;margin-top:10px;background:#eef3ff;color:#25407a;border-radius:12px;padding:6px 10px;font:600 13px Assistant}
 .card.bld{padding:18px 14px 16px}.card.bld .ex{height:540px}.card.bld .btn{margin-top:4px}
 .ubar{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
@@ -158,6 +159,8 @@ const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&QS.get('local'
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Prep unit: a photo of the ingredient on a wooden board, in the empty corner of the recipe card (by the recipe's English name). Arnon, 17.12.2026.
+const PREPIMG={"Pickled onion":"prep_ponion"};
 
 /* ---------- languages: Hebrew and English are ready; the other four come after Avi approves the Hebrew ---------- */
 const LANGS=[['he','עב',1],['en','EN',1],['ar','عر',0],['th','ไทย',0],['sw','SW',0],['ti','ትግ',0]];
@@ -372,7 +375,7 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
-  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
+  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2>'+(PREPIMG[k.n&&k.n.en]?'<img class="pth" alt="" src="img/d/'+PREPIMG[k.n.en]+'.webp">':'')+'</div>'+
     (B.length&&!R.length?'':'<p class="sub">'+(B.length?u.also:u.ing)+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
     (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
@@ -483,7 +486,7 @@ function plate(){
 boot();
 </script>
 <style>
-img.dimg,img.th,.hero2 .ph{cursor:zoom-in}
+img.dimg,img.th,img.pth,.hero2 .ph{cursor:zoom-in}
 #bz{position:fixed;inset:0;z-index:9999;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center;padding:14px;animation:bzf .18s ease-out}
 #bz.on{display:flex}
 #bz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
@@ -499,7 +502,7 @@ img.dimg,img.th,.hero2 .ph{cursor:zoom-in}
   function close(){bz.classList.remove('on');im.removeAttribute('src');if(last&&last.focus)last.focus();}
   document.addEventListener('click',function(e){
     if(bz.contains(e.target)){close();return;}
-    var t=e.target.closest&&e.target.closest('img.dimg,img.th,.hero2 .ph');
+    var t=e.target.closest&&e.target.closest('img.dimg,img.th,img.pth,.hero2 .ph');
     if(!t)return;
     var src=t.tagName==='IMG'?t.currentSrc||t.src:(getComputedStyle(t).backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1];
     if(src){e.preventDefault();e.stopPropagation();open(src);}
