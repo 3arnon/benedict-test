@@ -19,9 +19,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .center{min-height:80vh;display:grid;place-items:center;text-align:center}
 .panel{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
 .panel h1{font:900 24px Rubik;margin-bottom:6px}.panel p{color:var(--muted)}
+.go{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.go .lbl{font-weight:800;font-size:15px;color:#e2531f;white-space:nowrap}
 .head{display:flex;align-items:center;gap:14px;margin-top:6px}
 .pan{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,var(--gold),var(--fire));border:4px solid #fff;box-shadow:0 8px 18px rgba(226,83,31,.4);transform:rotate(-8deg)}
-a.pan{animation:sizzle 2.4s ease-in-out infinite}
+.go .pan{animation:sizzle 2.4s ease-in-out infinite}
 @keyframes sizzle{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-2deg) scale(1.06)}}
 h1.hi{font:900 34px/1.05 Rubik}h1.hi span{color:var(--fire)}
 .sub{color:#3f474c;font-size:15px;margin-top:4px}
@@ -103,7 +105,7 @@ function draw(R){
   const ch=R.chapters,P=R.people.filter(p=>!p.cut).concat(R.people.filter(p=>p.cut));
   const nDone=p=>ch.filter(c=>p.done[c.id]).length;
   const live=P.filter(p=>!p.cut),notS=live.filter(p=>!nDone(p)).length,all=live.filter(p=>nDone(p)===ch.length).length,mid=live.length-notS-all;
-  let h='<div class="head">'+(R.view?'<a class="pan" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהעובד רואה אותה">🍳</a>':'<span class="pan">🍳</span>')+
+  let h='<div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהעובד רואה אותה"><span class="lbl">כניסה ללומדה</span><span class="pan">🍳</span></a>':'<span class="pan">🍳</span>')+
     '<div><h1 class="hi">בוקר טוב<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת המטבח. המחבת מובילה ללומדה עצמה.</p><p class="fix">🐣 מצאת טעות או משהו חסר במנה? שלח לביצי הודעה בוואטסאפ, והוא יתקן. אם זה נוגע לכל המטבח ולא רק למנה אחת, כתוב את זה בהודעה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+all+'</b><small>סיימו את הפרקים</small></div></div>';
   if(!P.length)h+='<div class="how">עוד אין עובדים בלומדה. כשביצי ישלח קישור לעובד חדש, הוא יופיע כאן.</div>';
