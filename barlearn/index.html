@@ -149,6 +149,7 @@ body.night .ing td{border-color:rgba(255,255,255,.15)}
 .ing td.q{font:800 16px Rubik;color:var(--cc,var(--hl));text-align:end;white-space:nowrap}
 body.night .ing td.q{color:var(--gold)}
 .sub{font:800 14px Rubik;opacity:.65;margin:10px 0 6px}
+.dh .th{flex:none;order:2;margin-inline-start:auto;width:92px;height:92px;object-fit:cover;border-radius:16px;box-shadow:0 4px 12px rgba(60,30,10,.18);background:#eee}
 .dimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;margin:2px 0 12px;background:#eee}
 .dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dh .em{font-size:38px;line-height:1}
 .glass{display:inline-block;background:#f3e3cf;border-radius:12px;padding:3px 11px;font:700 14px Rubik;margin-bottom:8px}
@@ -396,7 +397,7 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big2">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';
-  if(k.t==='dish')return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
+  if(k.t==='dish')return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
     (k.glass?'<span class="glass">🥂 כוס: '+tx(k.glass)+'</span>':'')+
     '<p class="sub">מה נכנס</p><table class="ing">'+k.ing.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>'+
     (k.steps&&k.steps.length?'<p class="sub">איך מכינים</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
