@@ -22,8 +22,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .panel h1{font:900 24px Rubik;margin-bottom:6px;color:var(--gold)}.panel p{color:var(--muted)}
 .glass{font-size:46px;display:inline-block;animation:clink 1.6s ease-in-out infinite}
 @keyframes clink{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-.go{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
-.go .lbl{font-weight:800;font-size:15px;color:var(--gold);white-space:nowrap}
+.go{flex:none;position:relative;width:152px;height:152px;display:grid;place-items:center;text-decoration:none;margin:-20px -18px -14px}
+.go svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.go svg text{font:800 17px system-ui,-apple-system,'Segoe UI',Arial,sans-serif;fill:#f5b301;letter-spacing:1px}
 .head{display:flex;align-items:center;gap:14px;margin-top:6px}
 .cup{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:46px;background:#1a1f2c;box-shadow:0 0 0 4px var(--gold),0 0 34px rgba(255,170,40,.45)}
 .go .cup{animation:glow 2.6s ease-in-out infinite}
@@ -115,7 +116,7 @@ function draw(R){
   const live=P.filter(p=>!p.cut);
   const notS=live.filter(p=>!nDone(p)).length,full=live.filter(p=>nDone(p)===scope(p).length).length,mid=live.length-notS-full;
   const passed=live.filter(p=>p.exams&&p.exams.x80&&p.exams.x80.st==='passed').length;
-  let h='<div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="lbl">כניסה ללומדה</span><span class="cup">🍸</span></a>':'<span class="cup">🍸</span>')+
+  let h='<div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="cup">🍸</span><svg viewBox="0 0 152 152" aria-hidden="true"><path id="goArc" d="M 17.0,76.0 A 59.0,59.0 0 0 1 135.0,76.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="cup">🍸</span>')+
     '<div><h1 class="hi">היי<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת הבר. הכוס מובילה ללומדה עצמה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>'+
     '<p class="fix">🐣 מצאת טעות או משהו חסר במשקה או במנה? כתוב לביצי בקבוצה "בר מעל הכל", והוא יתקן.</p>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+full+'</b><small>סיימו מה שפתוח</small></div><div class="x"><b>'+passed+'</b><small>עברו מבחן 80</small></div></div>';
