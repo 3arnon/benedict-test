@@ -117,7 +117,7 @@ function draw(R){
   const notS=live.filter(p=>!nDone(p)).length,full=live.filter(p=>nDone(p)===scope(p).length).length,mid=live.length-notS-full;
   const passed=live.filter(p=>p.exams&&p.exams.x80&&p.exams.x80.st==='passed').length;
   let h='<div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="cup">🍸</span><svg viewBox="0 0 152 152" aria-hidden="true"><path id="goArc" d="M 17.0,76.0 A 59.0,59.0 0 0 1 135.0,76.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="cup">🍸</span>')+
-    '<div><h1 class="hi">היי<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת הבר. הכוס מובילה ללומדה עצמה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>'+
+    '<div><h1 class="hi">היי<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת הבר.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>'+
     '<p class="fix">🐣 מצאת טעות או משהו חסר במשקה או במנה? כתוב לביצי בקבוצה "בר מעל הכל", והוא יתקן.</p>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+full+'</b><small>סיימו מה שפתוח</small></div><div class="x"><b>'+passed+'</b><small>עברו מבחן 80</small></div></div>';
   if(!P.length)h+='<div class="how">עוד אין ברמנים בלומדה. כשביצי ישלח קישור לברמן חדש, הוא יופיע כאן.</div>';
