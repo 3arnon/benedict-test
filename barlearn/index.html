@@ -558,5 +558,30 @@ function stack(){
 }
 boot();
 </script>
+<style>
+img.dimg,img.th,.hero2 .ph{cursor:zoom-in}
+#bz{position:fixed;inset:0;z-index:9999;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center;padding:14px;animation:bzf .18s ease-out}
+#bz.on{display:flex}
+#bz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#bz button{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:24px;line-height:44px;cursor:pointer}
+@keyframes bzf{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#bz{animation:none}}
+</style>
+<div id="bz" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><img alt=""><button type="button" aria-label="סגירה">✕</button></div>
+<script>
+(function(){
+  var bz=document.getElementById('bz'),im=bz.querySelector('img'),last=null;
+  function open(src){im.src=src;bz.classList.add('on');last=document.activeElement;bz.querySelector('button').focus();}
+  function close(){bz.classList.remove('on');im.removeAttribute('src');if(last&&last.focus)last.focus();}
+  document.addEventListener('click',function(e){
+    if(bz.contains(e.target)){close();return;}
+    var t=e.target.closest&&e.target.closest('img.dimg,img.th,.hero2 .ph');
+    if(!t)return;
+    var src=t.tagName==='IMG'?t.currentSrc||t.src:(getComputedStyle(t).backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1];
+    if(src){e.preventDefault();e.stopPropagation();open(src);}
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bz.classList.contains('on'))close();});
+})();
+</script>
 </body>
 </html>
