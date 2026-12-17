@@ -362,6 +362,7 @@ $('b-retry').addEventListener('click',async()=>{
 function fail(why,r){
   /* מבחן השתייה של המארחות: התוצאה נמצאת בלומדה, ולא אצל מנהל */
   if(r&&r.track==='drinks'){TRACK='drinks';skin();if(r.back)BACK=r.back;}
+  if(r&&r.learn==='bar'&&r.back&&why==='done'){BACK=r.back;$('f-title').textContent='המבחן הזה כבר הושלם';$('f-text').textContent='התוצאה מחכה לך בלומדת הבר.';$('f-back').textContent='חזרה ללומדת הבר';$('f-back').hidden=false;show('s-fail');return;}
   if(TRACK==='drinks'&&why==='done'){$('f-title').textContent='המבחן הזה כבר הושלם';$('f-text').textContent='התוצאה מחכה לך בלומדה.';$('f-back').hidden=!BACK;show('s-fail');return;}
   const m={bad:['הקישור לא תקין','אפשר לבקש מבועז קישור חדש.'],expired:['תוקף הקישור פג','הקישור היה פתוח ל-24 שעות. אפשר לבקש מבועז קישור חדש.'],done:['המבחן הזה כבר הושלם','התשובות שלך אצל בועז. תודה!']}[why]||['משהו השתבש','אפשר לנסות שוב בעוד רגע, או לכתוב לביצי בוואטסאפ.'];
   $('f-title').textContent=m[0];$('f-text').textContent=m[1];show('s-fail');
@@ -384,6 +385,8 @@ let ABOUT='התפריט';
 let TRACK=(new URLSearchParams(location.search).get('k')==='bar')?'bar':'floor';
 /* BACK: לאן חוזרים בסוף. רק במבחן השתייה של המארחות, שנפתח מתוך הלומדה שלהן. */
 let BACK='';
+/* LEARN: 'bar' when the exam was opened from the bar learning site */
+let LEARN='';
 function skin(){
   /* מבחן השתייה של המארחות נראה כמו מבחן הברמנים: לילה בבר, כוס ושעון על פלח הלימון */
   const drinks=TRACK==='drinks',bar=TRACK!=='floor',t=drinks?'מבחן מכירת שתייה':bar?'מבחן ברמנים':'מבחן סיום התלמדות';
@@ -398,7 +401,7 @@ skin();
 function lead(){return TRACK==='drinks'?'סיימת את כל חלקי הפרק, כל הכבוד. נשאר המבחן על מכירת שתייה, והוא לוקח עד עשר דקות.':'סיימת את ההתלמדויות, כל הכבוד. נשאר מבחן קצר על '+ABOUT+', והוא לוקח עד עשר דקות.';}
 function hello(r){
   if(!r.ok)return fail(r.why,r);
-  NAME=r.name;DEMO=!!r.demo;BACK=r.back||'';if(r.track){TRACK=r.track;skin();}ABOUT=r.about||ABOUT;$('w-lead').textContent=lead();
+  NAME=r.name;DEMO=!!r.demo;BACK=r.back||'';LEARN=r.learn||'';if(r.track){TRACK=r.track;skin();}ABOUT=r.about||ABOUT;$('w-lead').textContent=lead();
   $('w-name').textContent=NAME;$('d-name').textContent=NAME;$('r-name').textContent=NAME;
   $('w-n').textContent=r.n;$('q-of').textContent=r.n;$('w-sec').textContent=r.sec;
   $('chip').hidden=!DEMO;
@@ -464,6 +467,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)close
 /* ---------- end ---------- */
 function done(rep){
   REPORT=rep||null;$('d-demo').hidden=!REPORT;
+  if(LEARN==='bar'&&BACK){$('d-back').hidden=false;$('b-back').textContent='חזרה ללומדת הבר';}
   if(TRACK==='drinks'){$('d-lead').textContent='התשובות נרשמו, והתוצאה מחכה לך בלומדה.';$('d-back').hidden=!BACK;$('b-back').textContent=DEMO?'חזרה ללומדה':'לתוצאה, בלומדה';}
   show('s-done');
 }
