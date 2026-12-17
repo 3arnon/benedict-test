@@ -106,7 +106,7 @@ function siteHtml(s,r,err){
   if(r)h+='<em>'+r.rows.length+' מתלמדים</em>';
   h+='</h2>';
   const learn=r&&r.view?esc(r.view):'';
-  h+='<div class="btns">'+(learn?'<a href="'+learn+'" target="_blank" rel="noopener">ללומדה</a>':'')+(s.t?'<a href="'+s.board+'?t='+encodeURIComponent(s.t)+'" target="_blank" rel="noopener">הדשבורד של '+esc(s.mgr)+'</a>':'')+'</div>';
+  h+='<div class="btns">'+(learn?'<a href="'+learn+'">ללומדה</a>':'')+(s.t?'<a href="'+s.board+'?t='+encodeURIComponent(s.t)+'">הדשבורד של '+esc(s.mgr)+'</a>':'')+'</div>';
   if(err)return h+'<div class="err">'+esc(err)+'</div></section>';
   if(!r)return h+'<div class="skel"></div><div class="skel"></div></section>';
   if(!r.rows.length)return h+'<div class="empty">אין כרגע מתלמדים</div></section>';
@@ -141,5 +141,6 @@ if(!SITES.some(s=>okTok(s.t))){
   });
 }
 </script>
+<script>try{sessionStorage.setItem('bzAll',location.href)}catch(e){}</script>
 </body>
 </html>
