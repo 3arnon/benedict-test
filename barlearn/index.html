@@ -391,17 +391,34 @@ function draw(){
 }
 $('next').onclick=()=>{const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){cur.i++;if(cur.i===t)finish();draw();}};
 $('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
+
+/* Arnon, 17.12.2026: when a dish has a build screen, its card does not repeat the ingredients. It lists only what the build did not show. */
+const nmH=x=>x&&typeof x==='object'?(x.he||''):String(x||'');
+function builtFor(k){
+  const cs=(cur.c&&cur.c.cards)||[],dn=nmH(k.n),out=[];
+  cs.forEach(c=>{if(c.t==='build'&&nmH(c.n).indexOf(dn)===0)out.push(...(c.layers||[]).map(l=>nmH(l.n)))});
+  return out;
+}
+function restIng(k,built){
+  const words=built.join(' ').split(/[\s,]+/).filter(Boolean);
+  const same=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return i>=4&&i>=Math.min(a.length,b.length)-1;};
+  return (k.ing||[]).filter(r=>{
+    const w=nmH(r[0]).replace(/\(.*?\)/g,'').trim().split(/[\s,]+/)[0]||'';
+    const w2=w.length>5?w.replace(/(ים|ות)$/,''):w;
+    return !(w&&words.some(x=>same(x,w)||same(x,w2)));
+  });
+}
 function card(k){
   const p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',kick='<span class="kicker">'+tx(cur.c.n)+'</span>';
   if(k.t==='hero')return '<div class="card hero2">'+(k.img?'<div class="dot ico ph" aria-hidden="true" style="background-image:url(img/d/'+k.img+'.webp)"></div>':'<div class="dot ico" aria-hidden="true">'+k.e+'</div>')+'<h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big2">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';
-  if(k.t==='dish')return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
+  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
     (k.glass?'<span class="glass">🥂 כוס: '+tx(k.glass)+'</span>':'')+
-    '<p class="sub">מה נכנס</p><table class="ing">'+k.ing.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>'+
+    (B.length&&!R.length?'':'<p class="sub">'+(B.length?'עוד בצלחת':'מה נכנס')+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
     (k.steps&&k.steps.length?'<p class="sub">איך מכינים</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
-    p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';
+    p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
   if(k.t==='build')return '<div class="card bld">'+kick+'<h2>בונים: '+tx(k.n)+'</h2>'+sceneHTML(k.layers)+'<button class="btn ghost" id="b-again">לבנות שוב</button></div>';
   return '';
 }

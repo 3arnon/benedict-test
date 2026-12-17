@@ -169,7 +169,7 @@ const UI={
   prev:'הקודם',nextB:'הבא',toQuiz:'לשאלות',finishB:'לסיום הפרק',qOf:(i,n)=>'שאלה '+i+' מתוך '+n,good:'בדיוק!',almost:'כמעט. התשובה הנכונה מסומנת',
   yes:'✓ אומרים',no:'✕ לא אומרים',endOk:'הפרק הושלם, בלי טעות!',endS:'הפרק הושלם',score:(o,t)=>'ענית נכון על '+o+' מתוך '+t+'.',again:'לנסות שוב את השאלות',
   toNext:n=>'לפרק הבא: '+n,home:'לכל הפרקים',got:'הבנתי',soon:'התרגום בדרך',soonP:'השפה הזו תיפתח אחרי שאבי יאשר את התוכן בעברית.',
-  peek:'הצצה למנהלים: מנה לדוגמה',peekLine:'הצצה למנהלים: הפס כולו',ing:'מה נכנס',how:'איך מכינים',lines:'לכל הפרקים',plateS:'שכבה אחרי שכבה, עם הכמויות',buildOf:n=>'בונים: '+n,close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
+  peek:'הצצה למנהלים: מנה לדוגמה',peekLine:'הצצה למנהלים: הפס כולו',ing:'מה נכנס',how:'איך מכינים',also:'עוד בצלחת',lines:'לכל הפרקים',plateS:'שכבה אחרי שכבה, עם הכמויות',buildOf:n=>'בונים: '+n,close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
   foot:'ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו',credit:'צילומי חומרי הגלם זמניים, עד שאבי יצלם במטבח. לחם: Rainer Zenz, CC BY-SA 3.0. שאר התמונות: Pexels.'},
  en:{load:'One moment, lighting the line…',bad:'This link did not open',badp:'Ask Avi for a new link.',err:'No connection right now',errp:'Check your internet and try again.',retry:'Try again',
   hey:"Let's go",streak:d=>'🔥 '+d+(d===1?' day':' days')+' in a row',demo:'Manager demo: progress is not saved',go:'Continue',start:'Start',
@@ -177,7 +177,7 @@ const UI={
   prev:'Back',nextB:'Next',toQuiz:'To the questions',finishB:'Finish chapter',qOf:(i,n)=>'Question '+i+' of '+n,good:'Exactly!',almost:'Almost. The right answer is marked',
   yes:'✓ Say',no:"✕ Don't say",endOk:'Chapter done, no mistakes!',endS:'Chapter done',score:(o,t)=>'You got '+o+' of '+t+' right.',again:'Try the questions again',
   toNext:n=>'Next chapter: '+n,home:'All chapters',got:'Got it',soon:'Translation on its way',soonP:'This language opens after Avi approves the Hebrew content.',
-  peek:'Manager preview: a sample dish',peekLine:'Manager preview: the whole line',ing:'What goes in',how:'How to make it',lines:'All chapters',plateS:'Layer by layer, with the amounts',buildOf:n=>'Build it: '+n,close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
+  peek:'Manager preview: a sample dish',peekLine:'Manager preview: the whole line',ing:'What goes in',how:'How to make it',also:'Also on the plate',lines:'All chapters',plateS:'Layer by layer, with the amounts',buildOf:n=>'Build it: '+n,close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
   foot:"Bitzi, Benedict Bilu's digital training manager",credit:'Ingredient photos are temporary until Avi takes photos in the kitchen. Bread: Rainer Zenz, CC BY-SA 3.0. Other photos: Pexels.'}
 };
 let LANG=(()=>{const q=QS.get('l');if(q&&LANGS.some(l=>l[0]===q&&l[2]))return q;try{const s=localStorage.getItem('bk:lang');if(s&&LANGS.some(l=>l[0]===s&&l[2]))return s;}catch(e){}return 'he';})();
@@ -348,6 +348,23 @@ function draw(){
 }
 $('next').onclick=()=>{const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){cur.i++;if(cur.i===t)finish();draw();}};
 $('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
+
+/* Arnon, 17.12.2026: when a dish has a build screen, its card does not repeat the ingredients. It lists only what the build did not show. */
+const nmH=x=>x&&typeof x==='object'?(x.he||''):String(x||'');
+function builtFor(k){
+  const cs=(cur.c&&cur.c.cards)||[],dn=nmH(k.n),out=[];
+  cs.forEach(c=>{if(c.t==='build'&&nmH(c.n).indexOf(dn)===0)out.push(...(c.layers||[]).map(l=>nmH(l.n)))});
+  return out;
+}
+function restIng(k,built){
+  const words=built.join(' ').split(/[\s,]+/).filter(Boolean);
+  const same=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return i>=4&&i>=Math.min(a.length,b.length)-1;};
+  return (k.ing||[]).filter(r=>{
+    const w=nmH(r[0]).replace(/\(.*?\)/g,'').trim().split(/[\s,]+/)[0]||'';
+    const w2=w.length>5?w.replace(/(ים|ות)$/,''):w;
+    return !(w&&words.some(x=>same(x,w)||same(x,w2)));
+  });
+}
 function card(k){
   const u=U(),p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',kick='<span class="kicker">'+tx(cur.c.n)+'</span>';
   const dr=(S.demo&&S.content.draft)?'<span class="draft">'+tx(S.content.draft)+'</span>':'';
@@ -355,10 +372,10 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
-  if(k.t==='dish')return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
-    '<p class="sub">'+u.ing+'</p><table class="ing">'+k.ing.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>'+
+  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2></div>'+
+    (B.length&&!R.length?'':'<p class="sub">'+(B.length?u.also:u.ing)+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
     (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
-    p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';
+    p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
   if(k.t==='build')return '<div class="card bld">'+kick+'<h2>'+esc(u.buildOf(L(k.n)))+'</h2>'+stageHTML(k.layers)+'<button class="btn ghost" id="b-again">'+u.replay+'</button></div>';
   if(k.t==='say')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><div class="say">'+k.yes.map(s=>'<div class="b"><small>'+u.yes+'</small>'+tx(s)+'</div>').join('')+k.no.map(s=>'<div class="b no"><small>'+u.no+'</small><s>'+tx(s)+'</s></div>').join('')+'</div>'+p+dr+'</div>';
   return '';
