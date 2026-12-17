@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>דשבורד התלמדויות | בנדיקט בילו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Assistant,sans-serif;background:#f3efe8;color:#1d1a16;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:22px 16px 48px}
+.top h1{font-family:Rubik;font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-.5px}
+.top h1 span{display:block;font-size:17px;font-weight:700;color:#8a7d6b;letter-spacing:0;margin-bottom:6px}
+.top .demo{display:inline-block;margin-top:10px;background:#fff1c9;color:#7a5600;font-weight:800;font-size:13px;padding:4px 10px;border-radius:20px}
+.sum{display:flex;gap:8px;margin:16px 0 20px}
+.sum div{flex:1;background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 0 #e3dccf}
+.sum b{display:block;font-family:Rubik;font-size:26px}.sum small{font-size:13px;color:#6b6257}
+.w{border-radius:26px;padding:18px 16px 16px;margin-bottom:16px}
+.w h2{font-family:Rubik;font-weight:900;font-size:26px;display:flex;align-items:center;gap:10px}
+.w h2 i{font-style:normal;font-size:28px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.w h2 em{font-style:normal;font-family:Assistant;font-size:14px;font-weight:700;opacity:.7;margin-inline-start:auto}
+.btns{display:flex;gap:8px;margin:12px 0 6px}
+.btns a{flex:1;text-align:center;font-weight:800;font-size:15px;padding:11px 8px;border-radius:14px;text-decoration:none}
+.btns a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;margin-top:8px}
+.r .nm{font-weight:800;font-size:17px;width:92px;flex:none;line-height:1.15}
+.r .sub{display:block;font-size:12px;font-weight:600;opacity:.7}
+.r .bar{flex:1;height:10px;border-radius:9px;overflow:hidden;min-width:40px}
+.r .bar b{display:block;height:100%;border-radius:9px}
+.r .pc{font-size:12px;font-weight:800;width:34px;text-align:center;flex:none;opacity:.8}
+.st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap;flex:none}
+.st.stuck,.st.new{background:#ffe1dc;color:#b3261e}.st.done{background:#d7f5df;color:#17733a}
+.st.wait{background:#e4ecff;color:#24479a}.st.go{background:#fff1c9;color:#7a5600}
+.empty,.err{margin-top:10px;padding:12px;border-radius:14px;font-weight:700;font-size:15px;text-align:center}
+.skel{height:52px;border-radius:16px;margin-top:8px;animation:pl 1.2s ease-in-out infinite alternate}
+@keyframes pl{from{opacity:.45}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+/* kitchen: steel and orange */
+.kitchen{background:linear-gradient(160deg,#fff 0%,#e9edf1 100%);box-shadow:0 3px 0 #d3d9df}
+.kitchen h2 i{background:#ff8a1f}
+.kitchen .btns a{background:#1f2a36;color:#fff}.kitchen .btns a+a{background:#fff;color:#1f2a36;box-shadow:inset 0 0 0 2px #1f2a36}
+.kitchen .r,.kitchen .empty,.kitchen .err,.kitchen .skel{background:#fff}.kitchen .bar{background:#e6eaee}.kitchen .bar b{background:#ff8a1f}
+/* bar: night and gold */
+.bw{background:radial-gradient(circle at 15% 0%,#3a2a12 0%,#14110d 60%);color:#f6e7c8;box-shadow:0 3px 0 #000}
+.bw h2 i{background:#f2b33d}
+.bw .btns a{background:#f2b33d;color:#1a1208}.bw .btns a+a{background:transparent;color:#f2b33d;box-shadow:inset 0 0 0 2px #f2b33d}
+.bw .r,.bw .empty,.bw .err,.bw .skel{background:rgba(255,255,255,.07)}.bw .bar{background:rgba(255,255,255,.12)}.bw .bar b{background:linear-gradient(90deg,#f2b33d,#ffd77a)}
+/* hosting: morning sky */
+.host{background:linear-gradient(180deg,#7ec3ff 0%,#ffd9a6 100%);box-shadow:0 3px 0 #e8b97c}
+.host h2 i{background:radial-gradient(circle,#fff6b0,#ffc531)}
+.host .btns a{background:#1b3a63;color:#fff}.host .btns a+a{background:rgba(255,255,255,.8);color:#1b3a63}
+.host .r,.host .empty,.host .err,.host .skel{background:rgba(255,255,255,.82)}.host .bar{background:#fbe5c8}.host .bar b{background:#f08a3c}
+.foot{text-align:center;font-size:13px;color:#8a7d6b;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
+const Q=new URLSearchParams(location.search);
+const SITES=[
+  {k:'kitchen',cls:'kitchen',fn:'apiKitchenBoard',t:Q.get('k'),e:'👨‍🍳',n:'המטבח',mgr:'אבי',board:'../kitchen/board/'},
+  {k:'bar',cls:'bw',fn:'apiBarBoard',t:Q.get('b'),e:'🍸',n:'הבר',mgr:'עידן',board:'../barlearn/board/'},
+  {k:'host',cls:'host',fn:'apiHostBoard',t:Q.get('h'),e:'🌅',n:'האירוח',mgr:'סוזן',board:'../host/board/'}
+];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okTok=t=>/^[A-Za-z0-9]{8,40}$/.test(t||'');
+const STALE_DAYS=2;
+function call(fn,args){
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args}),credentials:'omit',redirect:'follow',cache:'no-store',signal:ctl.signal})
+    .then(r=>{if(!r.ok)throw new Error('http');return r.json();})
+    .then(j=>{if(!j||!j.ok)throw new Error('server');return j.r;})
+    .finally(()=>clearTimeout(tm));
+}
+async function tryCall(fn,args){let e;for(let i=0;i<3;i++){try{return await call(fn,args);}catch(x){e=x;await new Promise(r=>setTimeout(r,700*(i+1)));}}throw e;}
+function days(t,now){if(!t)return null;const a=new Date(now);a.setHours(0,0,0,0);const b=new Date(t);b.setHours(0,0,0,0);return Math.round((a-b)/864e5);}
+function ago(t,now){const d=days(t,now);if(d===null)return 'עוד לא נכנס';return d<=0?'היום':d===1?'אתמול':d===2?'לפני יומיים':'לפני '+d+' ימים';}
+/* one row per trainee: how many chapters of the whole course are done, and a short status */
+function person(s,r,p){
+  const unitCh=(r.units||[]).map(u=>({id:u.id,ch:(u.ch||[]).map(c=>c.id)}));
+  const all=(r.chapters||[]).map(c=>c.id).concat(...unitCh.map(u=>u.ch));
+  const done=p.done||{};
+  const dn=all.filter(id=>done[id]).length,tot=all.length||1;
+  const open=(r.chapters||[]).map(c=>c.id).concat(...unitCh.filter(u=>(p.units||{})[u.id]==='open').map(u=>u.ch));
+  const openLeft=open.filter(id=>!done[id]).length;
+  const d=days(p.last,r.now);
+  let st,tag;
+  if(dn>=tot){st='done';tag='הושלם';}
+  else if(!p.last||dn===0&&d===null){st='new';tag='לא התחיל';}
+  else if(openLeft===0){st='wait';tag='מחכה לפתיחה';}
+  else if(d>=STALE_DAYS){st='stuck';tag='לא מתקדם';}
+  else {st='go';tag='בתהליך';}
+  const ex=p.exams||{};
+  if(ex.x100&&ex.x100.st==='passed'){st='done';tag='מבחן 100 עבר';}
+  else if(ex.x80&&ex.x80.st==='passed'){st='done';tag='מבחן 80 עבר';}
+  if(p.bonus&&p.bonus.state==='passed')tag='מבחן שתייה עבר';
+  return {name:p.name,last:ago(p.last,r.now),pct:Math.round(dn/tot*100),dn:dn,tot:tot,st:st,tag:tag};
+}
+const ORDER={stuck:0,new:1,go:2,wait:3,done:4};
+function siteHtml(s,r,err){
+  let h='<section class="w '+s.cls+'" aria-label="'+esc(s.n)+'"><h2><i aria-hidden="true">'+s.e+'</i>'+esc(s.n);
+  if(r)h+='<em>'+r.rows.length+' מתלמדים</em>';
+  h+='</h2>';
+  const learn=r&&r.view?esc(r.view):'';
+  h+='<div class="btns">'+(learn?'<a href="'+learn+'" target="_blank" rel="noopener">ללומדה</a>':'')+(s.t?'<a href="'+s.board+'?t='+encodeURIComponent(s.t)+'" target="_blank" rel="noopener">הדשבורד של '+esc(s.mgr)+'</a>':'')+'</div>';
+  if(err)return h+'<div class="err">'+esc(err)+'</div></section>';
+  if(!r)return h+'<div class="skel"></div><div class="skel"></div></section>';
+  if(!r.rows.length)return h+'<div class="empty">אין כרגע מתלמדים</div></section>';
+  r.rows.sort((a,b)=>ORDER[a.st]-ORDER[b.st]||a.pct-b.pct);
+  h+=r.rows.map(x=>'<div class="r"><span class="nm">'+esc(x.name)+'<span class="sub">'+esc(x.last)+'</span></span>'+
+    '<span class="bar" role="img" aria-label="'+x.dn+' מתוך '+x.tot+' פרקים"><b style="width:'+Math.max(3,x.pct)+'%"></b></span>'+
+    '<span class="pc">'+x.pct+'%</span><span class="st '+x.st+'">'+esc(x.tag)+'</span></div>').join('');
+  return h+'</section>';
+}
+const state={};
+function render(){
+  const hr=new Date().getHours();
+  const hi=hr<12?'בוקר טוב':hr<17?'צהריים טובים':hr<21?'ערב טוב':'לילה טוב';
+  const loaded=SITES.map(s=>state[s.k]).filter(x=>x&&x.rows);
+  const rows=[].concat(...loaded.map(x=>x.rows));
+  const demo=loaded.some(x=>x.demo);
+  let h='<div class="top"><h1><span>'+hi+' ארנון</span>דשבורד התלמדויות<br>בנדיקט בילו</h1>'+(demo?'<span class="demo">הדגמה: שמות לדוגמה</span>':'')+'</div>';
+  h+='<div class="sum"><div><b>'+rows.length+'</b><small>מתלמדים</small></div><div><b style="color:#d23b2d">'+rows.filter(x=>x.st==='stuck'||x.st==='new').length+'</b><small>צריכים דחיפה</small></div><div><b style="color:#1f8a46">'+rows.filter(x=>x.st==='done').length+'</b><small>סיימו</small></div></div>';
+  h+=SITES.map(s=>siteHtml(s,state[s.k]&&state[s.k].rows?state[s.k]:null,state[s.k]&&state[s.k].err)).join('');
+  h+='<p class="foot">מתעדכן בכל כניסה לדף. "לא מתקדם": לא נכנס יומיים ומעלה.</p>';
+  document.getElementById('app').innerHTML=h;
+}
+if(!SITES.some(s=>okTok(s.t))){
+  document.getElementById('app').innerHTML='<div class="top"><h1>דשבורד התלמדויות<br>בנדיקט בילו</h1></div><div class="empty" style="background:#fff;margin-top:20px">הקישור חסר. בקש מביצי את הקישור האישי שלך.</div>';
+}else{
+  render();
+  SITES.forEach(s=>{
+    if(!okTok(s.t)){state[s.k]={err:'אין קישור לאתר הזה'};render();return;}
+    tryCall(s.fn,[s.t]).then(r=>{
+      state[s.k]={view:r.view,demo:!!r.demo,rows:(r.people||[]).filter(p=>!p.cut).map(p=>person(s,r,p))};
+    }).catch(()=>{state[s.k]={err:'לא הצלחתי לטעון את '+s.n+'. נסה לרענן.'};}).finally(render);
+  });
+}
+</script>
+</body>
+</html>
