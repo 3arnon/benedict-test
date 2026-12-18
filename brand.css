@@ -583,7 +583,7 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 [data-brand] .b-press{transition:transform .12s var(--b-ease)!important;transform:perspective(600px) rotateX(var(--b-rx,0)) rotateY(var(--b-ry,0)) scale(.97)!important}
 
 /* chapter cards: follow the finger; the next card comes in from the side the reader is heading to */
-[data-brand~=deck] #stage{touch-action:pan-y}
+[data-brand~=deck] #stage,[data-brand~=deck] #s-story{touch-action:pan-y}
 [data-brand~=deck] #s-story{overflow-x:clip}
 [data-brand~=deck] #stage>.card{transition:transform .5s cubic-bezier(.2,1.25,.35,1),opacity .2s;will-change:transform}
 [data-brand~=deck] #stage>.card.b-drag{transition:none;user-select:none;-webkit-user-select:none}

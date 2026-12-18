@@ -87,19 +87,20 @@
     next.addEventListener('click', mark('next'), true);
     prev.addEventListener('click', mark('prev'), true);
     var on = false, lock = null, sx = 0, sy = 0, dx = 0, card = null, rtl = true, pid = null;
+    var area = stage.closest('section') || stage;   /* the whole screen takes the swipe, not only the card */
     function usable(b) { return b && !b.disabled && b.style.display !== 'none' && b.style.visibility !== 'hidden'; }
-    stage.addEventListener('pointerdown', function (e) {
+    area.addEventListener('pointerdown', function (e) {
       if (e.button > 0 || e.pointerType === 'mouse') return;   /* fingers only; a mouse keeps the buttons */
       if (e.target.closest('button,a,input,textarea,select,[data-noswipe]')) return;
       card = stage.firstElementChild; if (!card) return;
       on = true; lock = null; sx = e.clientX; sy = e.clientY; dx = 0; rtl = rtlOf(stage); pid = e.pointerId;
     });
-    stage.addEventListener('pointermove', function (e) {
+    area.addEventListener('pointermove', function (e) {
       if (!on || e.pointerId !== pid) return;
       var mx = e.clientX - sx, my = e.clientY - sy;
       if (lock === null && (Math.abs(mx) > 10 || Math.abs(my) > 10)) lock = Math.abs(mx) > Math.abs(my) * 1.2 ? 'x' : 'y';
       if (lock !== 'x') return;
-      if (!stage.hasPointerCapture(pid)) { try { stage.setPointerCapture(pid); } catch (er) {} }
+      if (!area.hasPointerCapture(pid)) { try { area.setPointerCapture(pid); } catch (er) {} }
       dx = mx;
       var fwd = rtl ? dx > 0 : dx < 0, ok = fwd ? usable(next) : usable(prev);
       var shown = ok ? dx : dx / 4;                         /* resist when there is nowhere to go */
@@ -122,8 +123,8 @@
       }
       lock = null;
     }
-    stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', end);
+    area.addEventListener('pointerup', end);
+    area.addEventListener('pointercancel', end);
   }
 
   /* a small hint on the first card of a chapter, for the first few chapters only */
