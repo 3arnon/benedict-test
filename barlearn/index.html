@@ -164,7 +164,7 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 .scene .L{opacity:0}.scene .L.on{opacity:1}
 .pscene{position:relative;aspect-ratio:1/1;border-radius:16px;background:#3b2a1d}
 .pscene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
-.pvid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3b2a1d;margin:0 0 12px;cursor:pointer}.pvid video{width:100%;height:100%;object-fit:cover;display:block}
+.pvid.t43{aspect-ratio:4/3}.pvid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3b2a1d;margin:0 0 12px;cursor:pointer}.pvid video{width:100%;height:100%;object-fit:cover;display:block}
 .pscene.dst{margin:0 0 12px;overflow:hidden;cursor:pointer}
 .pscene img.dp{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:3}
 .pscene img.dp.fall{animation:dfall .82s cubic-bezier(.35,0,.6,1) both}
@@ -536,7 +536,9 @@ const PSTAGE={'פנקייק קלאסי':'pc'},PSTEPS={pc:10};
 /* Arnon, 18.12.2026: "קח את של גמיני, נראה פשוט מעולה". The classic pancake card plays the Gemini video and stops on its last frame */
 /* Arnon, 18.12.2026: "ג'מיני, תכין את כל הפנקייקים". Every pancake card plays its own Gemini video, with the Benedict leaf on the plate */
 const PVID={'פנקייק קלאסי':'pv_classic','פנקייק אוכמניות ושוקולד לבן':'pv_blueb','פנקייק פיסטוק ושוקולד לבן':'pv_pist','פנקייק קינדר':'pv_kinder','פנקייק קרמל בננות':'pv_caramel'};
-function dishVideo(v){return '<div class="pvid" title="לראות שוב"><video muted playsinline preload="auto" poster="img/s/'+v+(still()?'1':'0')+'.webp" src="img/s/'+v+'.mp4"></video></div>';}
+/* סרטונים חדשים מ-Flow יוצאים ביחס 4:3 (ארנון, 19.12.2026: בלי זום, ובלי הכיתוב על הצלחת) */
+const P43={pv_classic:1,pv_kinder:1};
+function dishVideo(v){return '<div class="pvid'+(P43[v]?' t43':'')+'" title="לראות שוב"><video muted playsinline preload="auto" poster="img/s/'+v+(still()?'1':'0')+'.webp" src="img/s/'+v+'.mp4"></video></div>';}
 function runVid(w){const v=w.querySelector('video');if(!v)return;if(still()){v.removeAttribute('src');return;}try{v.currentTime=0;}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{});}
 function dishStages(k,p){const n=PSTEPS[p]||10;let h='';
   for(let i=0;i<n;i++)h+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';
