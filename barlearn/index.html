@@ -531,7 +531,8 @@ function sifter(y){
 const PSTAGE={'פנקייק קלאסי':'pc'},PSTEPS={pc:10};
 /* Arnon, 18.12.2026: each item falls onto the plate and bounces, powdered sugar snows down, and the card stops on the final photo */
 /* Arnon, 18.12.2026: "קח את של גמיני, נראה פשוט מעולה". The classic pancake card plays the Gemini video and stops on its last frame */
-const PVID={'פנקייק קלאסי':'pv_classic'};
+/* Arnon, 18.12.2026: "ג'מיני, תכין את כל הפנקייקים". Every pancake card plays its own Gemini video, with the Benedict leaf on the plate */
+const PVID={'פנקייק קלאסי':'pv_classic','פנקייק אוכמניות ושוקולד לבן':'pv_blueb','פנקייק פיסטוק ושוקולד לבן':'pv_pist','פנקייק קינדר':'pv_kinder','פנקייק קרמל בננות':'pv_caramel'};
 function dishVideo(v){return '<div class="pvid" title="לראות שוב"><video muted playsinline preload="auto" poster="img/s/'+v+(still()?'1':'0')+'.webp" src="img/s/'+v+'.mp4"></video></div>';}
 function runVid(w){const v=w.querySelector('video');if(!v)return;if(still()){v.removeAttribute('src');return;}try{v.currentTime=0;}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{});}
 function dishStages(k,p){const n=PSTEPS[p]||10;let h='';
