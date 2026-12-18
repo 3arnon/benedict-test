@@ -90,7 +90,7 @@
     function usable(b) { return b && !b.disabled && b.style.display !== 'none' && b.style.visibility !== 'hidden'; }
     stage.addEventListener('pointerdown', function (e) {
       if (e.button > 0 || e.pointerType === 'mouse') return;   /* fingers only; a mouse keeps the buttons */
-      if (e.target.closest('button,a,input,textarea,select,.ex,.bld,[data-noswipe]')) return;
+      if (e.target.closest('button,a,input,textarea,select,[data-noswipe]')) return;
       card = stage.firstElementChild; if (!card) return;
       on = true; lock = null; sx = e.clientX; sy = e.clientY; dx = 0; rtl = rtlOf(stage); pid = e.pointerId;
     });

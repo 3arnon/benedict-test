@@ -123,10 +123,10 @@ h1.hey span{color:var(--fire);display:block}
 .ex{position:relative;height:560px;margin-top:6px}
 .ly{position:absolute;right:8px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));opacity:0;transform:translateY(-40px)}
 .ly svg{width:100%;display:block}
-.ly.on{opacity:1;transform:none;transition:opacity .45s,transform .55s cubic-bezier(.2,1.4,.4,1)}
-.pl{position:absolute;right:0;bottom:24px;width:216px;height:72px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff 0 55%,#e6e6e6 56% 60%,#fff 61%);box-shadow:0 12px 18px rgba(0,0,0,.3)}
+.ly.on{opacity:1;transform:none;transition:opacity .22s,transform .28s cubic-bezier(.2,1.4,.4,1)}
+.pl{position:absolute;right:0;bottom:24px;width:216px;height:72px;border-radius:50%;background:radial-gradient(ellipse at 50% 46%,#fff 0 47%,#e9e6df 48% 52%,#fff 53% 61%,#C8141B 61.4% 62.9%,#fff 63.3%);box-shadow:0 12px 18px rgba(0,0,0,.3)}
 .tg{position:absolute;left:0;background:#fff;border-radius:14px;padding:7px 11px;font:700 14px Rubik;box-shadow:0 3px 8px rgba(0,0,0,.18);display:flex;gap:8px;align-items:center;white-space:nowrap;opacity:0;transform:translateX(-14px)}
-.tg.on{opacity:1;transform:none;transition:all .4s}
+.tg.on{opacity:1;transform:none;transition:all .2s}
 .tg b{background:var(--fire);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
 .tg i{font-style:normal;color:var(--fire)}
 [dir=ltr] .ly,[dir=ltr] .pl{right:auto;left:8px}[dir=ltr] .pl{left:0}[dir=ltr] .tg{left:auto;right:0}
@@ -472,7 +472,7 @@ function stack(layers){
   stackT.forEach(clearTimeout);stackT=[];
   const ex=document.querySelector('.ex');if(!ex)return;
   ex.querySelectorAll('.ly,.tg').forEach(e=>e.classList.remove('on'));
-  for(let i=0;i<layers.length;i++)stackT.push(setTimeout(()=>ex.querySelectorAll('[data-i="'+i+'"]').forEach(e=>e.classList.add('on')),still()?0:250+i*520));
+  for(let i=0;i<layers.length;i++)stackT.push(setTimeout(()=>ex.querySelectorAll('[data-i="'+i+'"]').forEach(e=>e.classList.add('on')),still()?0:120+i*260));
 }
 function plate(){
   const D=S.content.sample,u=U();
