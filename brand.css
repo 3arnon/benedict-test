@@ -1,0 +1,180 @@
+/* =====================================================================
+   Benedict brand layer for every trainee page (lomdas, tests).
+   One file, linked after each page's own <style>, so the brand wins.
+
+   Source of every value: the live site https://www.benedict.co.il/ (its Shopify theme variables, read 18.12.2026):
+     --colorBody            #FDF8DF  cream page background
+     --colorBodyDim         #FCF3C7  dimmer cream
+     --colorTextBody        #75401C  brown body text and links
+     --colorSalePrice /
+     --colorAnnouncement    #462000  deep brown (announcement bar, newsletter)
+     --colorBtnPrimary      #D20F17  red buttons, text #FDF8DF
+     --colorBtnPrimaryActive#F3545B  red on press
+     --colorSaleTag         #F8BD15  yellow tag
+     --colorAlt             #D4EDED  pale blue sections
+     --colorCartDot         #B8DCED  light blue dot
+   Fonts on the site: Assistant (all Hebrew text), Abril Fatface (Latin display).
+   Buttons on the site: full pill, radius 35px, padding 10px 25px.
+   Logo: the brown BENEDICT wordmark from the site's own CDN (Arnon allowed the logo and name).
+
+   Pages opt in with <body data-brand="kitchen"> (or host, bar, ...). Page sections are below.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Assistant:wght@400;500;600;700;800&display=swap");
+
+:root{
+  --b-cream:#FDF8DF; --b-cream-2:#FCF3C7; --b-paper:#FFFDF4;
+  --b-brown:#75401C; --b-deep:#462000;
+  --b-red:#D20F17;   --b-red-2:#F3545B;
+  --b-yellow:#F8BD15; --b-sky:#D4EDED; --b-sky-2:#B8DCED;
+  --b-line:rgba(117,64,28,.16); --b-line-2:rgba(117,64,28,.28);
+  --b-shadow:0 1px 2px rgba(70,32,0,.06),0 10px 28px rgba(70,32,0,.08);
+  --b-shadow-up:0 2px 4px rgba(70,32,0,.08),0 18px 40px rgba(70,32,0,.14);
+  --b-r:22px; --b-r-sm:14px; --b-pill:999px;
+  --b-ease:cubic-bezier(.22,.7,.2,1); --b-t:.32s;
+  --b-font:"Assistant",system-ui,sans-serif; --b-display:"Abril Fatface","Assistant",serif;
+  --b-logo:url("https://www.benedict.co.il/cdn/shop/files/Benedict_logo_26_Brown_300x.png?v=1778137643");
+}
+
+/* ---------- shared pieces any page can use ---------- */
+.b-logo{display:block;width:132px;height:58px;margin:0 auto;background:var(--b-logo) center/contain no-repeat;font-size:0;color:transparent}
+.b-eyebrow{display:block;text-align:center;font:600 12px/1 var(--b-font);letter-spacing:.28em;color:var(--b-brown);opacity:.75;margin-top:4px}
+.b-rule{height:1px;background:var(--b-line);border:0;margin:18px 0}
+@keyframes bRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bFade{from{opacity:0}to{opacity:1}}
+
+/* =====================================================================
+   KITCHEN lomda  (kitchen/index.html)
+   ===================================================================== */
+[data-brand=kitchen]{
+  --ink:var(--b-deep); --fire:var(--b-red); --gold:var(--b-yellow); --steel:var(--b-cream); --card:var(--b-paper); --muted:var(--b-brown);
+  font-family:var(--b-font);color:var(--b-deep);background:var(--b-cream);-webkit-font-smoothing:antialiased;
+}
+[data-brand=kitchen] button:focus-visible{outline:2px solid var(--b-red);outline-offset:3px}
+[data-brand=kitchen] .screen.on{animation:bFade .28s var(--b-ease)}
+
+/* every emoji used as decoration goes away; the text carries the meaning */
+[data-brand=kitchen] .dot,[data-brand=kitchen] .dh .em,[data-brand=kitchen] .rows .e,
+[data-brand=kitchen] .modal .em,[data-brand=kitchen] .hero .flame{display:none!important}
+
+/* logo strip above everything on the home and line screens */
+[data-brand=kitchen] #home .top::before{content:"";display:block;width:128px;height:56px;margin:4px auto 2px;background:var(--b-logo) center/contain no-repeat}
+[data-brand=kitchen] #home .top::after{content:"KITCHEN ACADEMY";display:block;text-align:center;font:600 11px/1 var(--b-font);letter-spacing:.32em;color:var(--b-brown);opacity:.7;margin:2px 0 0}
+[data-brand=kitchen] .top{padding-top:0;text-align:center;display:flex;flex-direction:column}
+[data-brand=kitchen] .top::before{order:-2}[data-brand=kitchen] .top::after{order:-1}
+
+/* language switch: quiet text pills */
+[data-brand=kitchen] .lang{margin-top:16px;gap:2px}
+[data-brand=kitchen] .lang button{background:none;color:var(--b-brown);font:600 13px var(--b-font);padding:4px 9px;border-radius:var(--b-pill);transition:background var(--b-t) var(--b-ease),color var(--b-t) var(--b-ease)}
+[data-brand=kitchen] .lang button[aria-pressed=true]{background:var(--b-deep);color:var(--b-cream)}
+[data-brand=kitchen] .lang button.soon{opacity:.4}
+
+/* greeting */
+[data-brand=kitchen] h1.hey{font:800 34px/1.05 var(--b-font);color:var(--b-deep);margin-top:22px;letter-spacing:-.5px}
+[data-brand=kitchen] h1.hey span{display:inline;color:var(--b-red);margin-inline-start:.25em}
+[data-brand=kitchen] .streak{background:none;box-shadow:none;color:var(--b-brown);font:600 14px var(--b-font);padding:0;margin-top:10px}
+[data-brand=kitchen] .chip{background:var(--b-sky);color:var(--b-deep);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:5px 14px;margin:12px auto 0;letter-spacing:.02em}
+
+/* the big "next chapter" card: deep brown, calm, no tilt */
+[data-brand=kitchen] .hero{transform:none;margin:24px 0 22px;width:100%;min-height:0;border-radius:var(--b-r);
+  background:var(--b-deep)!important;color:var(--b-cream);padding:26px 24px 30px;box-shadow:var(--b-shadow-up);overflow:hidden;
+  transition:transform var(--b-t) var(--b-ease),box-shadow var(--b-t) var(--b-ease)}
+[data-brand=kitchen] .hero::after{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(253,248,223,.14);box-shadow:0 0 0 22px rgba(253,248,223,.04)}
+[data-brand=kitchen] .hero:active{transform:scale(.985)}
+[data-brand=kitchen] .hero b{font:800 30px/1.1 var(--b-font);max-width:100%;letter-spacing:-.3px}
+[data-brand=kitchen] .hero small{max-width:100%;font:500 15px/1.4 var(--b-font);opacity:.8;margin-top:6px}
+[data-brand=kitchen] .hero .go{position:static;display:inline-block;transform:none;margin-top:20px;background:var(--b-red);color:var(--b-cream);font:700 16px var(--b-font);border-radius:var(--b-pill);padding:10px 26px;letter-spacing:.03em}
+[data-brand=kitchen] .hero .pb{left:24px;right:24px;bottom:14px;height:3px;background:rgba(253,248,223,.18);border-radius:2px}
+[data-brand=kitchen] .hero .pb i{background:var(--b-yellow);border-radius:2px}
+
+/* chapter and line tiles: cream paper cards with a numbered index instead of colour blocks */
+[data-brand=kitchen] .grid{gap:12px;counter-reset:tile}
+[data-brand=kitchen] .t{background:var(--b-paper)!important;color:var(--b-deep);border:1px solid var(--b-line);box-shadow:var(--b-shadow);
+  border-radius:var(--b-r);min-height:142px;padding:46px 16px 16px;font:700 18px/1.2 var(--b-font);
+  transition:transform var(--b-t) var(--b-ease),box-shadow var(--b-t) var(--b-ease),border-color var(--b-t) var(--b-ease);animation:bRise .5s var(--b-ease) both}
+[data-brand=kitchen] .t::before{counter-increment:tile;content:counter(tile,decimal-leading-zero);position:absolute;top:14px;inset-inline-start:16px;font:400 22px/1 var(--b-display);color:var(--b-red)}
+[data-brand=kitchen] .t:nth-child(2){animation-delay:.04s}[data-brand=kitchen] .t:nth-child(3){animation-delay:.08s}[data-brand=kitchen] .t:nth-child(4){animation-delay:.12s}
+[data-brand=kitchen] .t:nth-child(5){animation-delay:.16s}[data-brand=kitchen] .t:nth-child(6){animation-delay:.2s}[data-brand=kitchen] .t:nth-child(n+7){animation-delay:.24s}
+[data-brand=kitchen] .t:hover{border-color:var(--b-line-2);box-shadow:var(--b-shadow-up);transform:translateY(-2px)}
+[data-brand=kitchen] .t:active{transform:scale(.98)}
+[data-brand=kitchen] .t small{font:500 13px/1.35 var(--b-font);color:var(--b-brown);opacity:1;margin-top:6px}
+[data-brand=kitchen] .t.lk{filter:none;opacity:.55;background:var(--b-cream-2)!important}
+[data-brand=kitchen] .t.dark{color:var(--b-deep)}
+[data-brand=kitchen] .t .stk{top:14px;inset-inline-end:14px;transform:none;background:var(--b-sky);color:var(--b-deep);font:600 11px var(--b-font);letter-spacing:.04em;padding:4px 10px;border-radius:var(--b-pill)}
+[data-brand=kitchen] .t .stk.go{background:var(--b-yellow);color:var(--b-deep)}
+[data-brand=kitchen] .foot{color:var(--b-brown);font:500 13px var(--b-font);margin-top:34px;letter-spacing:.02em}
+[data-brand=kitchen] .credit{color:var(--b-brown);opacity:.6}
+
+/* line screen header */
+[data-brand=kitchen] .ubar{justify-content:center;margin:14px 0 6px}
+[data-brand=kitchen] .uh{flex-direction:column;text-align:center;gap:2px;margin:8px 0 18px}
+[data-brand=kitchen] .uh h1{font:800 30px/1.1 var(--b-font);color:var(--b-deep)}
+[data-brand=kitchen] .uh small{font:500 14px var(--b-font);color:var(--b-brown)}
+[data-brand=kitchen] #home .draft{display:table;margin:-8px auto 16px;background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
+
+/* buttons: the site's red pill, and a brown outline pill */
+[data-brand=kitchen] .btn{background:var(--b-red);color:var(--b-cream);font:700 17px var(--b-font);letter-spacing:.03em;border-radius:var(--b-pill);padding:14px 22px;box-shadow:none;
+  transition:background var(--b-t) var(--b-ease),transform .15s var(--b-ease)}
+[data-brand=kitchen] .btn:active{background:var(--b-red-2);transform:scale(.98)}
+[data-brand=kitchen] .btn.ghost{background:transparent;color:var(--b-deep);box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
+[data-brand=kitchen] .ubar .btn{padding:8px 18px;font-size:14px}
+
+/* chapter ("story") screen */
+[data-brand=kitchen] #s-story{background:var(--b-cream)}
+[data-brand=kitchen] .bar-top{background:linear-gradient(var(--b-cream) 70%,rgba(253,248,223,0))}
+[data-brand=kitchen] .x{background:var(--b-paper);color:var(--b-deep);font:500 16px var(--b-font);box-shadow:inset 0 0 0 1px var(--b-line-2)}
+[data-brand=kitchen] .segs{gap:3px}
+[data-brand=kitchen] .segs i{height:3px;border-radius:2px;background:var(--b-line-2);transition:background .4s var(--b-ease)}
+[data-brand=kitchen] .segs i.on{background:var(--b-red)}
+[data-brand=kitchen] .card{background:var(--b-paper);border:1px solid var(--b-line);border-radius:var(--b-r);box-shadow:var(--b-shadow);padding:24px 20px}
+[data-brand=kitchen] .card.in{animation:bRise .38s var(--b-ease)}
+[data-brand=kitchen] .kicker{background:none;color:var(--b-red);font:700 13px var(--b-font);letter-spacing:.04em;padding:0;margin-bottom:14px;border-radius:0}
+[data-brand=kitchen] .card h2{font:800 26px/1.15 var(--b-font);color:var(--b-deep);letter-spacing:-.3px}
+[data-brand=kitchen] .card .p{color:var(--b-brown);font-size:17px;line-height:1.6}
+[data-brand=kitchen] .card.hero2{padding-top:34px}
+[data-brand=kitchen] .card .draft{background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px;margin-top:14px}
+[data-brand=kitchen] .card.hero2::before{content:"";display:block;width:44px;height:2px;background:var(--b-red);margin:0 auto 18px}
+[data-brand=kitchen] .card.fact .big{font:400 76px/1 var(--b-display);color:var(--b-red)}
+
+/* dish card */
+[data-brand=kitchen] .dimg{border-radius:16px;box-shadow:none;margin:0 0 18px;background:var(--b-cream-2)}
+[data-brand=kitchen] .dh{margin-bottom:12px}
+[data-brand=kitchen] .dh .pth{border-radius:12px;box-shadow:none;border:1px solid var(--b-line)}
+[data-brand=kitchen] .sub{font:700 13px var(--b-font);letter-spacing:.04em;color:var(--b-red);margin:18px 0 10px}
+[data-brand=kitchen] .rows{gap:0}
+[data-brand=kitchen] .rows li{background:none;border-radius:0;padding:12px 0;border-bottom:1px solid var(--b-line);font-size:17px;line-height:1.45;color:var(--b-deep)}
+[data-brand=kitchen] .rows li:last-child{border-bottom:0}
+[data-brand=kitchen] .rows .n{background:none;color:var(--b-red);font:400 20px/1 var(--b-display);width:30px;height:auto;margin-top:1px}
+[data-brand=kitchen] .ing td{border-bottom:1px solid var(--b-line);color:var(--b-deep)}
+[data-brand=kitchen] .ing td.q{color:var(--b-red);font:700 15px var(--b-font)}
+[data-brand=kitchen] .note{background:var(--b-sky);color:var(--b-deep);font:500 13px var(--b-font);border-radius:var(--b-r-sm)}
+
+/* "say / don't say", quiz and answers */
+[data-brand=kitchen] .say .b{background:#EAF3E6;color:#2F5A2A;font:700 18px var(--b-font);border-radius:var(--b-r-sm)}
+[data-brand=kitchen] .say .b.no{background:#FBE7E3;color:#9C1A14}
+[data-brand=kitchen] .opt{background:var(--b-paper);border:1px solid var(--b-line-2);border-radius:var(--b-r-sm);font:600 17px var(--b-font);color:var(--b-deep);transition:border-color var(--b-t) var(--b-ease),background var(--b-t) var(--b-ease)}
+[data-brand=kitchen] .opt .m{background:var(--b-cream);color:var(--b-brown);box-shadow:none;font:700 14px var(--b-font)}
+[data-brand=kitchen] .opt.ok{background:#EAF3E6;border-color:#3E7B3A}[data-brand=kitchen] .opt.ok .m{background:#3E7B3A;color:#fff}
+[data-brand=kitchen] .opt.no{background:#FBE7E3;border-color:var(--b-red)}[data-brand=kitchen] .opt.no .m{background:var(--b-red);color:#fff}
+[data-brand=kitchen] .why{background:var(--b-cream-2);border-radius:var(--b-r-sm);color:var(--b-deep)}
+[data-brand=kitchen] .why b{font:800 16px var(--b-font)}
+[data-brand=kitchen] .disc{background:var(--b-deep);color:var(--b-cream);font:400 36px var(--b-display);box-shadow:0 0 0 6px var(--b-cream),0 0 0 7px var(--b-line-2)}
+
+/* bottom bar */
+[data-brand=kitchen] .bar{background:linear-gradient(rgba(253,248,223,0),var(--b-cream) 45%)}
+
+/* build-the-plate */
+[data-brand=kitchen] .tg{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:var(--b-shadow);font:600 14px var(--b-font);color:var(--b-deep)}
+[data-brand=kitchen] .tg b{background:var(--b-red)}[data-brand=kitchen] .tg i{color:var(--b-red)}
+[data-brand=kitchen] .dchip{background:var(--b-deep);font:600 14px var(--b-font)}
+
+/* dialogs and simple panels */
+[data-brand=kitchen] .modal{background:rgba(70,32,0,.45);animation:bFade .2s var(--b-ease)}
+[data-brand=kitchen] .modal .box,[data-brand=kitchen] .panel{background:var(--b-paper);border-radius:var(--b-r);box-shadow:var(--b-shadow-up);animation:bRise .3s var(--b-ease)}
+[data-brand=kitchen] .modal h2,[data-brand=kitchen] .panel h1{font:800 22px var(--b-font);color:var(--b-deep)}
+[data-brand=kitchen] .modal p,[data-brand=kitchen] .panel p{color:var(--b-brown)}
+
+/* loading screen (chef flips an egg): words in brand colours */
+[data-brand=kitchen] .cl-hi span{background:none;color:var(--b-deep);-webkit-text-fill-color:var(--b-deep);filter:none;font-family:var(--b-font);font-weight:800}
+[data-brand=kitchen] #load-t{color:var(--b-brown);font:500 15px var(--b-font)}
+
+@media (prefers-reduced-motion:reduce){[data-brand] *{animation:none!important;transition:none!important}}
