@@ -193,8 +193,7 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 <link rel="stylesheet" href="../brand.css">
 </head>
 <body data-brand="lomda deck bar">
-<section class="screen on" id="s-load"><div class="center"><div class="ld"><h1 aria-label="יאללה!"><span>י</span><span style="animation-delay:.06s">א</span><span style="animation-delay:.12s">ל</span><span style="animation-delay:.18s">ל</span><span style="animation-delay:.24s">ה</span><span style="animation-delay:.3s">!</span></h1>
-  <div class="cup" aria-hidden="true"><i class="st"></i><i class="st"></i><i class="st"></i><div class="sc"></div><div class="body"></div><div class="hd"></div></div><p id="load-t">מחממים את המכונה…</p></div></div></section>
+<section class="screen on" id="s-load"><div class="center"><div id="chef-ld"></div><p id="load-t">מחממים את המכונה…</p></div></section>
 <section class="screen" id="s-bad"><div class="center"><div class="panel"><h1>הקישור לא נפתח</h1><p>כדאי לבקש מעידן קישור חדש.</p></div></div></section>
 <section class="screen" id="s-err"><div class="center"><div class="panel"><h1>אין חיבור כרגע</h1><p>כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
 <section class="screen" id="s-home"><div class="wrap" id="home"></div></section>
@@ -204,6 +203,7 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
   <div class="bar"><button class="btn ghost" id="prev">הקודם</button><button class="btn" id="next">הבא</button></div>
 </section>
 <noscript><p style="padding:30px;text-align:center">צריך להפעיל JavaScript בדפדפן.</p></noscript>
+<script src="../kitchen/loader.js"></script>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
 const QS=new URLSearchParams(location.search),TOKEN=(QS.get('t')||'').trim();
@@ -218,7 +218,7 @@ const tx=v=>esc(L(v));
 /* loading lines, one every 1.6 seconds */
 const LINES=['מחממים את המכונה…','טוחנים פולים טריים…','מקציפים חלב…','מסדרים את הכוסות…','סוחטים תפוזים…'];
 let ldT=null;
-function loadLines(){let i=0;clearInterval(ldT);ldT=setInterval(()=>{const p=$('load-t');p.style.opacity=0;setTimeout(()=>{i=(i+1)%LINES.length;p.textContent=LINES[i];p.style.opacity=1;},250);},1600);}
+function loadLines(){clearInterval(ldT);try{chefLoader($('chef-ld'),{lang:'he',lineEl:$('load-t'),lines:LINES,only:true});}catch(e){}}
 
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id!=='s-load')clearInterval(ldT);}
 function theme(t){document.body.className=t==='sun'?'sun':t==='night'?'night':'';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='night'?'#3A1A02':'#FDF8DF';}

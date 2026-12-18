@@ -70,6 +70,7 @@ h2.sec{font:900 21px Rubik;margin:24px 0 10px;color:var(--gold)}
 </head>
 <body data-brand="board bboard">
 <div class="wrap" id="app"></div>
+<script src="../../kitchen/loader.js"></script>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
 const QS=new URLSearchParams(location.search),TOKEN=(QS.get('t')||'').trim();
@@ -82,7 +83,7 @@ function call(fn,args){
     .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error('server');return j.r;});
 }
 function msg(h,p){$('app').innerHTML='<div class="center"><div class="panel"><h1>'+h+'</h1><p>'+p+'</p></div></div>';}
-function loading(){$('app').innerHTML='<div class="center"><div><span class="glass" aria-hidden="true">🍸</span><p class="sub" style="margin-top:10px">סופרים פרקים ומבחנים…</p></div></div>';}
+function loading(){$('app').innerHTML='<div class="center" id="chef-ld"></div>';try{chefLoader($('chef-ld'),{lang:'he',lines:['סופרים פרקים ומבחנים…','בודקים מי הכי מתקדם בבר'],only:true});}catch(e){}}
 function ago(t,now){
   if(!t)return 'עוד לא התחיל';
   const h=(now-t)/3600000;

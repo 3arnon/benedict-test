@@ -628,3 +628,7 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 [data-brand~=lomda] .t .b-ic-lock{position:absolute;top:12px;inset-inline-end:12px;width:30px;height:30px;padding:8px;border-radius:50%;background:var(--b-paper);border:1px solid var(--b-line-2);color:var(--b-brown)}
 
 @media (prefers-reduced-motion:reduce){[data-brand] *,[data-brand] *::before,[data-brand] *::after{animation:none!important;transition:none!important}}
+
+/* loading screen on a dark page (bar board): cream wordmark and line */
+[data-brand~=bboard] .cl-wm{background:#FCF3C7}[data-brand~=bboard] .cl-ln{color:#FCF3C7;opacity:.85}
+[data-brand~=bboard] .cl-lf{background:linear-gradient(180deg,#C2454C,#8E242A)}
