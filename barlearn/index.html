@@ -576,7 +576,7 @@ function sceneHTML(layers){
     '</defs><rect x="-40" y="190" width="420" height="160" fill="url(#wood)" opacity="0"/>'+body+'</svg><ol class="bsteps">'+steps+'</ol>';
 }
 let stackT=[];
-const DUR={ps:100,sq:2700,sift:1900,rain:1000,spread:700,fade:500,drop:750};
+const DUR={ps:300,sq:2700,sift:1900,rain:1000,spread:700,fade:500,drop:750};
 function stack(){
   stackT.forEach(clearTimeout);stackT=[];
   const sc=document.querySelector('.scene');if(!sc)return;
