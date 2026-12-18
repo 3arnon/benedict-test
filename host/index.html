@@ -221,6 +221,16 @@ h1,h2,p{margin:0}
 .map .t.hi text{fill:#fff}
 .map .t.pick circle{fill:#FFD43B}
 .mapinfo{min-height:24px;margin-top:9px;font-weight:700;font-size:15.5px}
+.mapbox{position:relative}
+.mapbox svg.zm{max-height:62vh}
+.mapback{position:absolute;top:10px;inset-inline-start:10px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12),inset 0 0 0 1.5px var(--line);font-weight:800;font-size:13.5px;display:none}
+.mapbox.zm .mapback{display:block}
+.tinfo{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tinfo b{flex-basis:100%;font-size:17px}
+.tinfo span{padding:4px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:700}
+.tinfo span.no{background:#FDECEA;box-shadow:inset 0 0 0 1.5px #F2B8B0}
+.tinfo span.ok{background:#EAF6EE;box-shadow:inset 0 0 0 1.5px #B7DFC3}
+.areas button[aria-pressed="true"]{background:#3a2310;color:#fff}
 .areas{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .areas button{padding:6px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:14.5px}
 .areas button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
@@ -480,7 +490,7 @@ function card(k,idx){
   if(k.t==='steps')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows '+(k.items.length>5?'tight':'')+'">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';
   if(k.t==='say')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2><div class="say">'+k.yes.map(s=>'<div class="b"><small>✓ אומרים</small>'+tx(s)+'</div>').join('')+k.no.map(s=>'<div class="b no"><small>✕ לא אומרים</small><s>'+tx(s)+'</s></div>').join('')+'</div>'+p+'</div>';
   if(k.t==='chat')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2><div class="chat">'+k.lines.map(l=>'<div class="b '+l[0]+'"><span class="who">'+(l[0]==='h'?'מארחת':'אורח')+'</span>'+tx(l[1])+'</div>').join('')+'</div>'+p+'</div>';
-  if(k.t==='map')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2>'+p+'<div class="mapbox">'+mapSvg(k)+'</div><p class="mapinfo" id="mapinfo">'+(k.mode==='areas'?'':'לחיצה על שולחן מראה את המספר שלו')+'</p>'+(k.mode==='areas'?'<div class="areas" id="areas"><button aria-pressed="true" data-k="">כל המסעדה</button>'+S.content.areas.map(a=>'<button aria-pressed="false" data-k="'+a.k+'"><i style="background:'+a.c+'"></i>'+esc(a.n)+'</button>').join('')+'</div>':'')+'</div>';
+  if(k.t==='map')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2>'+p+'<div class="mapbox" id="mapbox">'+mapSvg(k)+(k.mode==='areas'?'<button class="mapback" id="mapback">כל המפה</button>':'')+'</div><p class="mapinfo" id="mapinfo">'+(k.mode==='areas'?'':'לחיצה על שולחן מראה את המספר שלו')+'</p>'+(k.mode==='areas'?'<div class="areas" id="areas"><button aria-pressed="true" data-k="">כל המסעדה</button>'+S.content.areas.map(a=>'<button aria-pressed="false" data-k="'+a.k+'"><i style="background:'+a.c+'"></i>'+esc(a.n)+'</button>').join('')+'</div>':'')+'</div>';
   return '';
 }
 
@@ -493,7 +503,7 @@ function mapSvg(k){
     '<path class="wall" d="M497 6V500M715 6V500M322 512H1164M322 512V598H216V1250M497 524V800H372V948H228M50 1258H1164M216 1258V1524M480 1270V1524"/>'+
     '<rect class="blk" x="472" y="902" width="516" height="324" rx="26"/><text class="lbl" x="730" y="1080">בר</text>'+
     '<rect class="blk" x="548" y="338" width="110" height="124" rx="22"/><text class="lbl s" x="603" y="408">העמדה</text>'+
-    '<text class="lbl" x="392" y="322">300</text><text class="lbl" x="930" y="452">200</text><text class="lbl" x="930" y="588">פנים</text><text class="lbl s" x="352" y="566">במה</text><text class="lbl" x="106" y="1092">400</text><text class="lbl" x="112" y="1310">500</text><text class="lbl s" x="344" y="1298">VIP</text>';
+    '<text class="lbl" x="392" y="322">300</text><text class="lbl" x="930" y="452">200</text><text class="lbl s" x="930" y="588">פנים דרומי</text><text class="lbl s" x="380" y="566">פנים צפוני</text><text class="lbl" x="106" y="1092">400</text><text class="lbl" x="112" y="1310">500</text><text class="lbl s" x="344" y="1298">חדר VIP</text>';
   T.forEach(t=>{
     const r=t[3]==='bar'?22:t[4]>=6?32:27,on=hi.has(t[0]);
     s+='<g class="t'+(String(t[0]).length>2?' b3':'')+(on?' on hi':'')+'" data-n="'+t[0]+'" data-a="'+t[3]+'"><circle cx="'+t[1]+'" cy="'+t[2]+'" r="'+(on?r+3:r)+'" stroke="'+area(t[3]).c+'"/><text x="'+t[1]+'" y="'+t[2]+'">'+t[0]+'</text></g>';
@@ -516,25 +526,46 @@ function zoom(svg,to){
   setTimeout(()=>{if(id===zoomId)set(to);},400);
   (function f(t){if(id!==zoomId)return;const k=Math.min(1,(t-t0)/340),e=k*(2-k);set(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)requestAnimationFrame(f);})(t0);
 }
+/* tables a wheelchair cannot reach: taken from the accessibility map card */
+function noAccess(){const out=new Set();(S.content.chapters||[]).forEach(c=>(c.cards||[]).forEach(k=>(k.sets||[]).forEach(z=>{if(/לא נגיש/.test(z.n||''))z.tables.forEach(t=>out.add(t));})));return out;}
+function tableInfo(t){
+  const a=area(t[3]),bar=t[3]==='bar',seats=t[4]===1?'מקום אחד':t[4]===2?'שני מקומות':t[4]+' מקומות';
+  let h='<span class="tinfo"><b>'+(bar?'כיסא '+t[0]+' על הבר':'שולחן '+t[0]+' · '+esc(/^\d/.test(a.n)?'אזור '+a.n:a.n))+'</b>';
+  if(!bar)h+='<span>🪑 '+seats+'</span>';
+  h+=noAccess().has(t[0])?'<span class="no">♿ לא נגיש לכיסא גלגלים</span>':'<span class="ok">♿ נגיש</span>';
+  if(t[3]==='g500')h+='<span>🚭 ללא עישון</span>';
+  return h+'</span>';
+}
 function wireMap(k){
   const svg=$('map');if(!svg)return;
-  const info=$('mapinfo'),T=S.content.tables;
-  svg.querySelectorAll('.t').forEach(g=>g.onclick=()=>{
-    svg.querySelectorAll('.pick').forEach(x=>x.classList.remove('pick'));g.classList.add('pick');
-    const t=T.find(x=>x[0]===+g.dataset.n),a=area(t[3]);
-    info.textContent=t[3]==='bar'?('כיסא '+t[0]+' על הבר'):('שולחן '+t[0]+', '+(/^\d/.test(a.n)?'אזור '+a.n:a.n)+', '+(t[4]===2?'שני מקומות':t[4]+' מקומות'));
-  });
-  if(k.sets&&k.sets.length){const hi=new Set(k.sets.flatMap(s=>s.tables));zoom(svg,boxOf(T.filter(t=>hi.has(t[0]))));}
-  const ar=$('areas');if(!ar)return;
-  ar.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    ar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-    const key=b.dataset.k;
-    svg.classList.toggle('sel',!!key);
-    svg.querySelectorAll('.t').forEach(g=>g.classList.toggle('on',g.dataset.a===key));
+  const info=$('mapinfo'),T=S.content.tables,box=$('mapbox'),ar=$('areas'),areasMode=k.mode==='areas';
+  let cur='';
+  const pickArea=key=>{
+    cur=key||'';
+    if(ar)ar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===cur?'true':'false'));
+    svg.classList.toggle('sel',!!cur);svg.classList.toggle('zm',!!cur);if(box)box.classList.toggle('zm',!!cur&&areasMode);
+    svg.querySelectorAll('.t').forEach(g=>g.classList.toggle('on',g.dataset.a===cur));
     svg.querySelectorAll('.pick').forEach(x=>x.classList.remove('pick'));
-    zoom(svg,key?boxOf(T.filter(t=>t[3]===key)):FULL);
-    info.textContent=key?area(key).d:'';
+    zoom(svg,cur?boxOf(T.filter(t=>t[3]===cur)):FULL);
+    info.innerHTML=cur?esc(area(cur).n)+': '+esc(area(cur).d):'';
+  };
+  svg.querySelectorAll('.t').forEach(g=>g.onclick=e=>{
+    e.stopPropagation();
+    const t=T.find(x=>x[0]===+g.dataset.n);
+    if(areasMode&&cur!==t[3])pickArea(t[3]);
+    svg.querySelectorAll('.pick').forEach(x=>x.classList.remove('pick'));g.classList.add('pick');
+    info.innerHTML=tableInfo(t);
   });
+  if(areasMode)svg.onclick=e=>{
+    if(cur)return;
+    const r=svg.getBoundingClientRect(),vb=svg.getAttribute('viewBox').split(' ').map(Number);
+    const x=vb[0]+(e.clientX-r.left)/r.width*vb[2],y=vb[1]+(e.clientY-r.top)/r.height*vb[3];
+    let best=null,bd=1e12;T.forEach(t=>{const d=(t[1]-x)**2+(t[2]-y)**2;if(d<bd){bd=d;best=t;}});
+    if(best)pickArea(best[3]);
+  };
+  if(k.sets&&k.sets.length){const hi=new Set(k.sets.flatMap(s=>s.tables));zoom(svg,boxOf(T.filter(t=>hi.has(t[0]))));}
+  const back=$('mapback');if(back)back.onclick=()=>pickArea('');
+  if(ar)ar.querySelectorAll('button').forEach(b=>b.onclick=()=>pickArea(b.dataset.k));
 }
 
 /* ---------- quiz ---------- */
