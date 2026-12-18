@@ -163,7 +163,7 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 .pscene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
 .pscene.dst{margin:0 0 12px;overflow:hidden;cursor:pointer}
 .pscene img.dp{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:3}
-.pscene img.dp.fall{animation:dfall .56s cubic-bezier(.35,0,.6,1) both}
+.pscene img.dp.fall{animation:dfall .82s cubic-bezier(.35,0,.6,1) both}
 @keyframes dfall{0%{opacity:1;transform:translateY(-105%)}58%{transform:translateY(0)}72%{transform:translateY(-7%)}84%{transform:translateY(0)}92%{transform:translateY(-1.8%)}100%{opacity:1;transform:none}}
 .pscene img.dp.sug{animation:dsug 1s ease-in both}@keyframes dsug{0%,35%{opacity:0}100%{opacity:1}}
 .pscene .snow{position:absolute;inset:0;z-index:4;pointer-events:none}
@@ -541,12 +541,12 @@ function runDish(sc){
   base.forEach(e=>e.classList.remove('on'));drops.forEach(e=>e.classList.remove('fall','sug'));snow.classList.remove('go');
   if(still()){base[n-1].classList.add('on');return;}
   base[0].classList.add('on');
-  const GAP=400,FALL=560;let t=250;
+  const GAP=650,FALL=820;let t=250;
   for(let i=1;i<n;i++){const d=drops[i-1],sugar=i===n-2;
     dishT.push(setTimeout(()=>{if(sugar){d.classList.add('sug');snow.classList.add('go');}else d.classList.add('fall');},t));
     dishT.push(setTimeout(()=>{base[i].classList.add('on');},t+(sugar?900:FALL)));
     dishT.push(setTimeout(()=>{d.classList.remove('fall','sug');},t+(sugar?1100:FALL+120)));
-    t+=sugar?1000:GAP;}
+    t+=sugar?1300:GAP;}
 }
 function photoScene(layers,p){let im='',steps='',num=0;
   layers.forEach((l,i)=>{im+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';
