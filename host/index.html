@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#2F8BFF">
+<meta name="theme-color" content="#B8DCED">
 <title>לומדת המארחות</title>
 <meta name="description" content="כל מה שצריך לדעת לפני ההתלמדות הראשונה בדלת. בוקר טוב! 🐣">
 <meta property="og:type" content="website">
@@ -270,8 +270,9 @@ h1,h2,p{margin:0}
 @keyframes s-bang{0%{opacity:0;transform:scale(0) rotate(40deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../brand.css">
 </head>
-<body>
+<body data-brand="deck host">
 
 <div id="splash" aria-hidden="true"><i class="bg"></i><div class="in"><i class="rays"></i><i class="s-sun"></i><p class="s-hi"><span>בוקר</span> <span>טוב</span><span>!</span></p><p class="s-wait">רגע, השמש כבר עולה</p></div></div>
 <section class="screen on" id="s-load"><div class="center"><div><div class="spin"></div><p>רגע, השמש כבר עולה</p></div></div></section>
@@ -343,7 +344,7 @@ function splashOut(){
     fly.onfinish=land;setTimeout(land,1200);
   },Math.max(0,SPLASH_MIN-(Date.now()-SPLASH_T0)));
 }
-function tint(c){document.querySelector('meta[name=theme-color]').content=c;}
+function tint(c){document.querySelector('meta[name=theme-color]').content=/^#[0-3]/.test(c)?'#2B1300':'#B8DCED';}
 
 /* ---------- server ---------- */
 function call(fn,args){
@@ -686,5 +687,6 @@ function localBonus(B,state){
 boot();
 </script>
 <script src="../all/back.js"></script>
+<script src="../brand.js"></script>
 </body>
 </html>

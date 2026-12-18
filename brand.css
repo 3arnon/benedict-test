@@ -43,138 +43,473 @@
 @keyframes bFade{from{opacity:0}to{opacity:1}}
 
 /* =====================================================================
-   KITCHEN lomda  (kitchen/index.html)
+   LOMDAS: kitchen, bar, host (shared parts first, then each page)
    ===================================================================== */
-[data-brand=kitchen]{
+[data-brand~=lomda]{
   --ink:var(--b-deep); --fire:var(--b-red); --gold:var(--b-yellow); --steel:var(--b-cream); --card:var(--b-paper); --muted:var(--b-brown);
   font-family:var(--b-font);color:var(--b-deep);background:var(--b-cream);-webkit-font-smoothing:antialiased;
 }
-[data-brand=kitchen] button:focus-visible{outline:2px solid var(--b-red);outline-offset:3px}
-[data-brand=kitchen] .screen.on{animation:bFade .28s var(--b-ease)}
+[data-brand~=lomda] button:focus-visible{outline:2px solid var(--b-red);outline-offset:3px}
+[data-brand~=lomda] .screen.on{animation:bFade .28s var(--b-ease)}
 
 /* every emoji used as decoration goes away; the text carries the meaning */
-[data-brand=kitchen] .dot,[data-brand=kitchen] .dh .em,[data-brand=kitchen] .rows .e,
-[data-brand=kitchen] .modal .em,[data-brand=kitchen] .hero .flame{display:none!important}
+[data-brand~=lomda] .dot,[data-brand~=lomda] .dh .em,[data-brand~=lomda] .rows .e,
+[data-brand~=lomda] .modal .em,[data-brand~=lomda] .hero .flame{display:none!important}
 
 /* logo strip above everything on the home and line screens */
-[data-brand=kitchen] #home .top::before{content:"";display:block;width:128px;height:56px;margin:4px auto 2px;background:var(--b-logo) center/contain no-repeat}
-[data-brand=kitchen] #home .top::after{content:"KITCHEN ACADEMY";display:block;text-align:center;font:600 11px/1 var(--b-font);letter-spacing:.32em;color:var(--b-brown);opacity:.7;margin:2px 0 0}
-[data-brand=kitchen] .top{padding-top:0;text-align:center;display:flex;flex-direction:column}
-[data-brand=kitchen] .top::before{order:-2}[data-brand=kitchen] .top::after{order:-1}
+[data-brand~=lomda] #home .top::before{content:"";display:block;width:128px;height:56px;margin:4px auto 2px;background:var(--b-logo) center/contain no-repeat}
+[data-brand~=lomda] #home .top::after{content:"KITCHEN ACADEMY";display:block;text-align:center;font:600 11px/1 var(--b-font);letter-spacing:.32em;color:var(--b-brown);opacity:.7;margin:2px 0 0}
+[data-brand~=lomda] .top{padding-top:0;text-align:center;display:flex;flex-direction:column}
+[data-brand~=lomda] .top::before{order:-2}[data-brand~=lomda] .top::after{order:-1}
 
 /* language switch: quiet text pills */
-[data-brand=kitchen] .lang{margin-top:16px;gap:2px}
-[data-brand=kitchen] .lang button{background:none;color:var(--b-brown);font:600 13px var(--b-font);padding:4px 9px;border-radius:var(--b-pill);transition:background var(--b-t) var(--b-ease),color var(--b-t) var(--b-ease)}
-[data-brand=kitchen] .lang button[aria-pressed=true]{background:var(--b-deep);color:var(--b-cream)}
-[data-brand=kitchen] .lang button.soon{opacity:.4}
+[data-brand~=lomda] .lang{margin-top:16px;gap:2px}
+[data-brand~=lomda] .lang button{background:none;color:var(--b-brown);font:600 13px var(--b-font);padding:4px 9px;border-radius:var(--b-pill);transition:background var(--b-t) var(--b-ease),color var(--b-t) var(--b-ease)}
+[data-brand~=lomda] .lang button[aria-pressed=true]{background:var(--b-deep);color:var(--b-cream)}
+[data-brand~=lomda] .lang button.soon{opacity:.4}
 
 /* greeting */
-[data-brand=kitchen] h1.hey{font:800 34px/1.05 var(--b-font);color:var(--b-deep);margin-top:22px;letter-spacing:-.5px}
-[data-brand=kitchen] h1.hey span{display:inline;color:var(--b-red);margin-inline-start:.25em}
-[data-brand=kitchen] .streak{background:none;box-shadow:none;color:var(--b-brown);font:600 14px var(--b-font);padding:0;margin-top:10px}
-[data-brand=kitchen] .chip{background:var(--b-sky);color:var(--b-deep);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:5px 14px;margin:12px auto 0;letter-spacing:.02em}
+[data-brand~=lomda] h1.hey{font:800 34px/1.05 var(--b-font);color:var(--b-deep);margin-top:22px;letter-spacing:-.5px}
+[data-brand~=lomda] h1.hey span{display:inline;color:var(--b-red);margin-inline-start:.25em}
+[data-brand~=lomda] .streak{background:none;box-shadow:none;color:var(--b-brown);font:600 14px var(--b-font);padding:0;margin-top:10px}
+[data-brand~=lomda] .chip{background:var(--b-sky);color:var(--b-deep);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:5px 14px;margin:12px auto 0;letter-spacing:.02em}
 
 /* the big "next chapter" card: deep brown, calm, no tilt */
-[data-brand=kitchen] .hero{transform:none;margin:24px 0 22px;width:100%;min-height:0;border-radius:var(--b-r);
+[data-brand~=lomda] .hero{transform:none;margin:24px 0 22px;width:100%;min-height:0;border-radius:var(--b-r);
   background:var(--b-deep)!important;color:var(--b-cream);padding:26px 24px 30px;box-shadow:var(--b-shadow-up);overflow:hidden;
   transition:transform var(--b-t) var(--b-ease),box-shadow var(--b-t) var(--b-ease)}
-[data-brand=kitchen] .hero::after{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(253,248,223,.14);box-shadow:0 0 0 22px rgba(253,248,223,.04)}
-[data-brand=kitchen] .hero:active{transform:scale(.985)}
-[data-brand=kitchen] .hero b{font:800 30px/1.1 var(--b-font);max-width:100%;letter-spacing:-.3px}
-[data-brand=kitchen] .hero small{max-width:100%;font:500 15px/1.4 var(--b-font);opacity:.8;margin-top:6px}
-[data-brand=kitchen] .hero .go{position:static;display:inline-block;transform:none;margin-top:20px;background:var(--b-red);color:var(--b-cream);font:700 16px var(--b-font);border-radius:var(--b-pill);padding:10px 26px;letter-spacing:.03em}
-[data-brand=kitchen] .hero .pb{left:24px;right:24px;bottom:14px;height:3px;background:rgba(253,248,223,.18);border-radius:2px}
-[data-brand=kitchen] .hero .pb i{background:var(--b-yellow);border-radius:2px}
+[data-brand~=lomda] .hero::after{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(253,248,223,.14);box-shadow:0 0 0 22px rgba(253,248,223,.04)}
+[data-brand~=lomda] .hero:active{transform:scale(.985)}
+[data-brand~=lomda] .hero b{font:800 30px/1.1 var(--b-font);max-width:100%;letter-spacing:-.3px}
+[data-brand~=lomda] .hero small{max-width:100%;font:500 15px/1.4 var(--b-font);opacity:.8;margin-top:6px}
+[data-brand~=lomda] .hero .go{position:static;display:inline-block;transform:none;margin-top:20px;background:var(--b-red);color:var(--b-cream);font:700 16px var(--b-font);border-radius:var(--b-pill);padding:10px 26px;letter-spacing:.03em}
+[data-brand~=lomda] .hero .pb{left:24px;right:24px;bottom:14px;height:3px;background:rgba(253,248,223,.18);border-radius:2px}
+[data-brand~=lomda] .hero .pb i{background:var(--b-yellow);border-radius:2px}
 
 /* chapter and line tiles: cream paper cards with a numbered index instead of colour blocks */
-[data-brand=kitchen] .grid{gap:12px;counter-reset:tile}
-[data-brand=kitchen] .t{background:var(--b-paper)!important;color:var(--b-deep);border:1px solid var(--b-line);box-shadow:var(--b-shadow);
+[data-brand~=lomda] .grid{gap:12px;counter-reset:tile}
+[data-brand~=lomda] .t{background:var(--b-paper)!important;color:var(--b-deep);border:1px solid var(--b-line);box-shadow:var(--b-shadow);
   border-radius:var(--b-r);min-height:142px;padding:46px 16px 16px;font:700 18px/1.2 var(--b-font);
   transition:transform var(--b-t) var(--b-ease),box-shadow var(--b-t) var(--b-ease),border-color var(--b-t) var(--b-ease);animation:bRise .5s var(--b-ease) both}
-[data-brand=kitchen] .t::before{counter-increment:tile;content:counter(tile,decimal-leading-zero);position:absolute;top:14px;inset-inline-start:16px;font:400 22px/1 var(--b-display);color:var(--b-red)}
-[data-brand=kitchen] .t:nth-child(2){animation-delay:.04s}[data-brand=kitchen] .t:nth-child(3){animation-delay:.08s}[data-brand=kitchen] .t:nth-child(4){animation-delay:.12s}
-[data-brand=kitchen] .t:nth-child(5){animation-delay:.16s}[data-brand=kitchen] .t:nth-child(6){animation-delay:.2s}[data-brand=kitchen] .t:nth-child(n+7){animation-delay:.24s}
-[data-brand=kitchen] .t:hover{border-color:var(--b-line-2);box-shadow:var(--b-shadow-up);transform:translateY(-2px)}
-[data-brand=kitchen] .t:active{transform:scale(.98)}
-[data-brand=kitchen] .t small{font:500 13px/1.35 var(--b-font);color:var(--b-brown);opacity:1;margin-top:6px}
-[data-brand=kitchen] .t.lk{filter:none;opacity:.55;background:var(--b-cream-2)!important}
-[data-brand=kitchen] .t.dark{color:var(--b-deep)}
-[data-brand=kitchen] .t .stk{top:14px;inset-inline-end:14px;transform:none;background:var(--b-sky);color:var(--b-deep);font:600 11px var(--b-font);letter-spacing:.04em;padding:4px 10px;border-radius:var(--b-pill)}
-[data-brand=kitchen] .t .stk.go{background:var(--b-yellow);color:var(--b-deep)}
-[data-brand=kitchen] .foot{color:var(--b-brown);font:500 13px var(--b-font);margin-top:34px;letter-spacing:.02em}
-[data-brand=kitchen] .credit{color:var(--b-brown);opacity:.6}
+[data-brand~=lomda] .t::before{counter-increment:tile;content:counter(tile,decimal-leading-zero);position:absolute;top:14px;inset-inline-start:16px;font:400 22px/1 var(--b-display);color:var(--b-red)}
+[data-brand~=lomda] .t:nth-child(2){animation-delay:.04s}[data-brand~=lomda] .t:nth-child(3){animation-delay:.08s}[data-brand~=lomda] .t:nth-child(4){animation-delay:.12s}
+[data-brand~=lomda] .t:nth-child(5){animation-delay:.16s}[data-brand~=lomda] .t:nth-child(6){animation-delay:.2s}[data-brand~=lomda] .t:nth-child(n+7){animation-delay:.24s}
+[data-brand~=lomda] .t:hover{border-color:var(--b-line-2);box-shadow:var(--b-shadow-up);transform:translateY(-2px)}
+[data-brand~=lomda] .t:active{transform:scale(.98)}
+[data-brand~=lomda] .t small{font:500 13px/1.35 var(--b-font);color:var(--b-brown);opacity:1;margin-top:6px}
+[data-brand~=lomda] .t.lk{filter:none;opacity:.55;background:var(--b-cream-2)!important}
+[data-brand~=lomda] .t.dark{color:var(--b-deep)}
+[data-brand~=lomda] .t .stk{top:14px;inset-inline-end:14px;transform:none;background:var(--b-sky);color:var(--b-deep);font:600 11px var(--b-font);letter-spacing:.04em;padding:4px 10px;border-radius:var(--b-pill)}
+[data-brand~=lomda] .t .stk.go{background:var(--b-yellow);color:var(--b-deep)}
+[data-brand~=lomda] .foot{color:var(--b-brown);font:500 13px var(--b-font);margin-top:34px;letter-spacing:.02em}
+[data-brand~=lomda] .credit{color:var(--b-brown);opacity:.6}
 
 /* line screen header */
-[data-brand=kitchen] .ubar{justify-content:center;margin:14px 0 6px}
-[data-brand=kitchen] .uh{flex-direction:column;text-align:center;gap:2px;margin:8px 0 18px}
-[data-brand=kitchen] .uh h1{font:800 30px/1.1 var(--b-font);color:var(--b-deep)}
-[data-brand=kitchen] .uh small{font:500 14px var(--b-font);color:var(--b-brown)}
-[data-brand=kitchen] #home .draft{display:table;margin:-8px auto 16px;background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
+[data-brand~=lomda] .ubar{justify-content:center;margin:14px 0 6px}
+[data-brand~=lomda] .uh{flex-direction:column;text-align:center;gap:2px;margin:8px 0 18px}
+[data-brand~=lomda] .uh h1{font:800 30px/1.1 var(--b-font);color:var(--b-deep)}
+[data-brand~=lomda] .uh small{font:500 14px var(--b-font);color:var(--b-brown)}
+[data-brand~=lomda] #home .draft{display:table;margin:-8px auto 16px;background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
 
 /* buttons: the site's red pill, and a brown outline pill */
-[data-brand=kitchen] .btn{background:var(--b-red);color:var(--b-cream);font:700 17px var(--b-font);letter-spacing:.03em;border-radius:var(--b-pill);padding:14px 22px;box-shadow:none;
+[data-brand~=lomda] .btn{background:var(--b-red);color:var(--b-cream);font:700 17px var(--b-font);letter-spacing:.03em;border-radius:var(--b-pill);padding:14px 22px;box-shadow:none;
   transition:background var(--b-t) var(--b-ease),transform .15s var(--b-ease)}
-[data-brand=kitchen] .btn:active{background:var(--b-red-2);transform:scale(.98)}
-[data-brand=kitchen] .btn.ghost{background:transparent;color:var(--b-deep);box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
-[data-brand=kitchen] .ubar .btn{padding:8px 18px;font-size:14px}
+[data-brand~=lomda] .btn:active{background:var(--b-red-2);transform:scale(.98)}
+[data-brand~=lomda] .btn.ghost{background:transparent;color:var(--b-deep);box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
+[data-brand~=lomda] .ubar .btn{padding:8px 18px;font-size:14px}
 
 /* chapter ("story") screen */
-[data-brand=kitchen] #s-story{background:var(--b-cream)}
-[data-brand=kitchen] .bar-top{background:linear-gradient(var(--b-cream) 70%,rgba(253,248,223,0))}
-[data-brand=kitchen] .x{background:var(--b-paper);color:var(--b-deep);font:500 16px var(--b-font);box-shadow:inset 0 0 0 1px var(--b-line-2)}
-[data-brand=kitchen] .segs{gap:3px}
-[data-brand=kitchen] .segs i{height:3px;border-radius:2px;background:var(--b-line-2);transition:background .4s var(--b-ease)}
-[data-brand=kitchen] .segs i.on{background:var(--b-red)}
-[data-brand=kitchen] .card{background:var(--b-paper);border:1px solid var(--b-line);border-radius:var(--b-r);box-shadow:var(--b-shadow);padding:24px 20px}
-[data-brand=kitchen] .card.in{animation:bRise .38s var(--b-ease)}
-[data-brand=kitchen] .kicker{background:none;color:var(--b-red);font:700 13px var(--b-font);letter-spacing:.04em;padding:0;margin-bottom:14px;border-radius:0}
-[data-brand=kitchen] .card h2{font:800 26px/1.15 var(--b-font);color:var(--b-deep);letter-spacing:-.3px}
-[data-brand=kitchen] .card .p{color:var(--b-brown);font-size:17px;line-height:1.6}
-[data-brand=kitchen] .card.hero2{padding-top:34px}
-[data-brand=kitchen] .card .draft{background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px;margin-top:14px}
-[data-brand=kitchen] .card.hero2::before{content:"";display:block;width:44px;height:2px;background:var(--b-red);margin:0 auto 18px}
-[data-brand=kitchen] .card.fact .big{font:400 76px/1 var(--b-display);color:var(--b-red)}
+[data-brand~=lomda] #s-story{background:var(--b-cream)}
+[data-brand~=lomda] .bar-top{background:linear-gradient(var(--b-cream) 70%,rgba(253,248,223,0))}
+[data-brand~=lomda] .x{background:var(--b-paper);color:var(--b-deep);font:500 16px var(--b-font);box-shadow:inset 0 0 0 1px var(--b-line-2)}
+[data-brand~=lomda] .segs{gap:3px}
+[data-brand~=lomda] .segs i{height:3px;border-radius:2px;background:var(--b-line-2);transition:background .4s var(--b-ease)}
+[data-brand~=lomda] .segs i.on{background:var(--b-red)}
+[data-brand~=lomda] .card{background:var(--b-paper);border:1px solid var(--b-line);border-radius:var(--b-r);box-shadow:var(--b-shadow);padding:24px 20px}
+[data-brand~=lomda] .card.in{animation:bRise .38s var(--b-ease)}
+[data-brand~=lomda] .kicker{background:none;color:var(--b-red);font:700 13px var(--b-font);letter-spacing:.04em;padding:0;margin-bottom:14px;border-radius:0}
+[data-brand~=lomda] .card h2{font:800 26px/1.15 var(--b-font);color:var(--b-deep);letter-spacing:-.3px}
+[data-brand~=lomda] .card .p{color:var(--b-brown);font-size:17px;line-height:1.6}
+[data-brand~=lomda] .card.hero2{padding-top:34px}
+[data-brand~=lomda] .card .draft{background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px;margin-top:14px}
+[data-brand~=lomda] .card.hero2::before{content:"";display:block;width:44px;height:2px;background:var(--b-red);margin:0 auto 18px}
+[data-brand~=lomda] .card.fact .big{font:400 76px/1 var(--b-display);color:var(--b-red)}
 
 /* dish card */
-[data-brand=kitchen] .dimg{border-radius:16px;box-shadow:none;margin:0 0 18px;background:var(--b-cream-2)}
-[data-brand=kitchen] .dh{margin-bottom:12px}
-[data-brand=kitchen] .dh .pth{border-radius:12px;box-shadow:none;border:1px solid var(--b-line)}
-[data-brand=kitchen] .sub{font:700 13px var(--b-font);letter-spacing:.04em;color:var(--b-red);margin:18px 0 10px}
-[data-brand=kitchen] .rows{gap:0}
-[data-brand=kitchen] .rows li{background:none;border-radius:0;padding:12px 0;border-bottom:1px solid var(--b-line);font-size:17px;line-height:1.45;color:var(--b-deep)}
-[data-brand=kitchen] .rows li:last-child{border-bottom:0}
-[data-brand=kitchen] .rows .n{background:none;color:var(--b-red);font:400 20px/1 var(--b-display);width:30px;height:auto;margin-top:1px}
-[data-brand=kitchen] .ing td{border-bottom:1px solid var(--b-line);color:var(--b-deep)}
-[data-brand=kitchen] .ing td.q{color:var(--b-red);font:700 15px var(--b-font)}
-[data-brand=kitchen] .note{background:var(--b-sky);color:var(--b-deep);font:500 13px var(--b-font);border-radius:var(--b-r-sm)}
+[data-brand~=lomda] .dimg{border-radius:16px;box-shadow:none;margin:0 0 18px;background:var(--b-cream-2)}
+[data-brand~=lomda] .dh{margin-bottom:12px}
+[data-brand~=lomda] .dh .pth{border-radius:12px;box-shadow:none;border:1px solid var(--b-line)}
+[data-brand~=lomda] .sub{font:700 13px var(--b-font);letter-spacing:.04em;color:var(--b-red);margin:18px 0 10px}
+[data-brand~=lomda] .rows{gap:0}
+[data-brand~=lomda] .rows li{background:none;border-radius:0;padding:12px 0;border-bottom:1px solid var(--b-line);font-size:17px;line-height:1.45;color:var(--b-deep)}
+[data-brand~=lomda] .rows li:last-child{border-bottom:0}
+[data-brand~=lomda] .rows .n{background:none;color:var(--b-red);font:400 20px/1 var(--b-display);width:30px;height:auto;margin-top:1px}
+[data-brand~=lomda] .ing td{border-bottom:1px solid var(--b-line);color:var(--b-deep)}
+[data-brand~=lomda] .ing td.q{color:var(--b-red);font:700 15px var(--b-font)}
+[data-brand~=lomda] .note{background:var(--b-sky);color:var(--b-deep);font:500 13px var(--b-font);border-radius:var(--b-r-sm)}
 
 /* "say / don't say", quiz and answers */
-[data-brand=kitchen] .say .b{background:#EAF3E6;color:#2F5A2A;font:700 18px var(--b-font);border-radius:var(--b-r-sm)}
-[data-brand=kitchen] .say .b.no{background:#FBE7E3;color:#9C1A14}
-[data-brand=kitchen] .opt{background:var(--b-paper);border:1px solid var(--b-line-2);border-radius:var(--b-r-sm);font:600 17px var(--b-font);color:var(--b-deep);transition:border-color var(--b-t) var(--b-ease),background var(--b-t) var(--b-ease)}
-[data-brand=kitchen] .opt .m{background:var(--b-cream);color:var(--b-brown);box-shadow:none;font:700 14px var(--b-font)}
-[data-brand=kitchen] .opt.ok{background:#EAF3E6;border-color:#3E7B3A}[data-brand=kitchen] .opt.ok .m{background:#3E7B3A;color:#fff}
-[data-brand=kitchen] .opt.no{background:#FBE7E3;border-color:var(--b-red)}[data-brand=kitchen] .opt.no .m{background:var(--b-red);color:#fff}
-[data-brand=kitchen] .why{background:var(--b-cream-2);border-radius:var(--b-r-sm);color:var(--b-deep)}
-[data-brand=kitchen] .why b{font:800 16px var(--b-font)}
-[data-brand=kitchen] .disc{background:var(--b-deep);color:var(--b-cream);font:400 36px var(--b-display);box-shadow:0 0 0 6px var(--b-cream),0 0 0 7px var(--b-line-2)}
+[data-brand~=lomda] .say .b{background:#EAF3E6;color:#2F5A2A;font:700 18px var(--b-font);border-radius:var(--b-r-sm)}
+[data-brand~=lomda] .say .b.no{background:#FBE7E3;color:#9C1A14}
+[data-brand~=lomda] .opt{background:var(--b-paper);border:1px solid var(--b-line-2);border-radius:var(--b-r-sm);font:600 17px var(--b-font);color:var(--b-deep);transition:border-color var(--b-t) var(--b-ease),background var(--b-t) var(--b-ease)}
+[data-brand~=lomda] .opt .m{background:var(--b-cream);color:var(--b-brown);box-shadow:none;font:700 14px var(--b-font)}
+[data-brand~=lomda] .opt.ok{background:#EAF3E6;border-color:#3E7B3A}[data-brand~=lomda] .opt.ok .m{background:#3E7B3A;color:#fff}
+[data-brand~=lomda] .opt.no{background:#FBE7E3;border-color:var(--b-red)}[data-brand~=lomda] .opt.no .m{background:var(--b-red);color:#fff}
+[data-brand~=lomda] .why{background:var(--b-cream-2);border-radius:var(--b-r-sm);color:var(--b-deep)}
+[data-brand~=lomda] .why b{font:800 16px var(--b-font)}
+[data-brand~=lomda] .disc{background:var(--b-deep);color:var(--b-cream);font:400 36px var(--b-display);box-shadow:0 0 0 6px var(--b-cream),0 0 0 7px var(--b-line-2)}
 
 /* bottom bar */
-[data-brand=kitchen] .bar{background:linear-gradient(rgba(253,248,223,0),var(--b-cream) 45%)}
+[data-brand~=lomda] .bar{background:linear-gradient(rgba(253,248,223,0),var(--b-cream) 45%)}
 
 /* build-the-plate */
-[data-brand=kitchen] .tg{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:var(--b-shadow);font:600 14px var(--b-font);color:var(--b-deep)}
-[data-brand=kitchen] .tg b{background:var(--b-red)}[data-brand=kitchen] .tg i{color:var(--b-red)}
-[data-brand=kitchen] .dchip{background:var(--b-deep);font:600 14px var(--b-font)}
+[data-brand~=lomda] .tg{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:var(--b-shadow);font:600 14px var(--b-font);color:var(--b-deep)}
+[data-brand~=lomda] .tg b{background:var(--b-red)}[data-brand~=lomda] .tg i{color:var(--b-red)}
+[data-brand~=lomda] .dchip{background:var(--b-deep);font:600 14px var(--b-font)}
 
 /* dialogs and simple panels */
-[data-brand=kitchen] .modal{background:rgba(70,32,0,.45);animation:bFade .2s var(--b-ease)}
-[data-brand=kitchen] .modal .box,[data-brand=kitchen] .panel{background:var(--b-paper);border-radius:var(--b-r);box-shadow:var(--b-shadow-up);animation:bRise .3s var(--b-ease)}
-[data-brand=kitchen] .modal h2,[data-brand=kitchen] .panel h1{font:800 22px var(--b-font);color:var(--b-deep)}
-[data-brand=kitchen] .modal p,[data-brand=kitchen] .panel p{color:var(--b-brown)}
+[data-brand~=lomda] .modal{background:rgba(70,32,0,.45);animation:bFade .2s var(--b-ease)}
+[data-brand~=lomda] .modal .box,[data-brand~=lomda] .panel{background:var(--b-paper);border-radius:var(--b-r);box-shadow:var(--b-shadow-up);animation:bRise .3s var(--b-ease)}
+[data-brand~=lomda] .modal h2,[data-brand~=lomda] .panel h1{font:800 22px var(--b-font);color:var(--b-deep)}
+[data-brand~=lomda] .modal p,[data-brand~=lomda] .panel p{color:var(--b-brown)}
 
 /* loading screen (chef flips an egg): words in brand colours */
-[data-brand=kitchen] .cl-hi span{background:none;color:var(--b-deep);-webkit-text-fill-color:var(--b-deep);filter:none;font-family:var(--b-font);font-weight:800}
-[data-brand=kitchen] #load-t{color:var(--b-brown);font:500 15px var(--b-font)}
+[data-brand~=lomda] .cl-hi span{background:none;color:var(--b-deep);-webkit-text-fill-color:var(--b-deep);filter:none;font-family:var(--b-font);font-weight:800}
+[data-brand~=lomda] #load-t{color:var(--b-brown);font:500 15px var(--b-font)}
 
-@media (prefers-reduced-motion:reduce){[data-brand] *{animation:none!important;transition:none!important}}
+
+
+/* =====================================================================
+   BAR lomda (barlearn/index.html): its three worlds stay, in brand colours.
+   Morning bar = cream. Cold drinks ("sun") = cream into pale blue. Alcohol ("night") = deep brown.
+   ===================================================================== */
+[data-brand~=bar]{--ink:var(--b-deep);--hl:var(--b-red);--mint:var(--b-sky);--mintInk:var(--b-deep);--muted:var(--b-brown);--gold:var(--b-yellow)}
+body[data-brand~=bar]{background:var(--b-cream)}
+body[data-brand~=bar].sun{background:linear-gradient(180deg,var(--b-cream) 0%,#EAF5F0 45%,var(--b-sky) 100%) fixed;color:var(--b-deep)}
+body[data-brand~=bar].night{background:radial-gradient(circle at 85% 0%,rgba(248,189,21,.14),transparent 40%),linear-gradient(170deg,#4A2302,#2B1300 75%) fixed;color:var(--b-cream)}
+[data-brand~=bar] #home::before{content:"BAR ACADEMY";display:block;text-align:center;padding-top:62px;margin-bottom:14px;background:var(--b-logo) center top/128px 56px no-repeat;font:600 11px/1 var(--b-font);letter-spacing:.32em;color:var(--b-brown);opacity:.85}
+[data-brand~=bar].night #home::before{filter:brightness(0) invert(.93) sepia(.25);opacity:1}
+[data-brand~=bar] .hi{display:block;background:none;color:var(--b-brown);font:600 16px var(--b-font);padding:0;margin-top:4px;text-align:center}
+[data-brand~=bar] .streak{display:table;margin:8px auto 0}
+[data-brand~=bar] h1.hey{text-align:center;margin-top:8px}
+[data-brand~=bar] h1.hey span{display:inline}
+[data-brand~=bar] .chip{display:table;margin:12px auto 0}
+[data-brand~=bar] .hero .ic,[data-brand~=bar] .t .e{display:none}
+[data-brand~=bar] .hero b{font:800 28px/1.1 var(--b-font)}
+[data-brand~=bar] .t{overflow:visible;padding:46px 16px 16px}
+[data-brand~=bar] .t b{font:700 18px/1.2 var(--b-font)}
+[data-brand~=bar] .t .tag{top:14px;inset-inline-end:14px;background:var(--b-sky);color:var(--b-deep);font:600 11px var(--b-font);letter-spacing:.04em;padding:4px 10px;border-radius:var(--b-pill)}
+[data-brand~=bar] .t .tag.go{background:var(--b-yellow)}
+[data-brand~=bar] .t .tag .b-ic-lock{position:static;width:12px;height:12px;padding:0;border:0;background:none;color:var(--b-brown);vertical-align:-1px}
+[data-brand~=bar] .t.lk .tag{background:var(--b-paper);border:1px solid var(--b-line-2)}
+[data-brand~=lomda] .t.pop{background:linear-gradient(160deg,var(--b-paper),var(--b-sky))!important}
+[data-brand~=lomda] .t.nt{background:linear-gradient(160deg,#5A2C06,var(--b-deep))!important;color:var(--b-cream);border-color:rgba(248,189,21,.45)}
+[data-brand~=lomda] .t.nt b{color:var(--b-yellow)}[data-brand~=lomda] .t.nt small{color:rgba(253,248,223,.8)}
+[data-brand~=lomda] .t.nt::before{color:var(--b-yellow)}
+[data-brand~=lomda] .t.nt .tag{background:rgba(253,248,223,.14);color:var(--b-cream);border-color:transparent}
+[data-brand~=lomda] .t.nt .tag .b-ic-lock{color:var(--b-cream)}
+[data-brand~=bar] .exams{gap:10px;margin-top:14px}
+[data-brand~=bar] .xm{border-radius:var(--b-r);padding:14px 16px;background:var(--b-deep);color:var(--b-cream);font:700 16px/1.2 var(--b-font);box-shadow:var(--b-shadow)}
+[data-brand~=bar] .xm em{display:none}
+[data-brand~=bar] .xm small{font:500 12px var(--b-font);color:rgba(253,248,223,.75)}
+[data-brand~=bar] .xm .st{font:600 12px var(--b-font);color:var(--b-yellow)}
+[data-brand~=bar] .xm.x100{background:var(--b-paper);color:var(--b-deep);border:1px solid var(--b-line)}
+[data-brand~=bar] .xm.x100 small{color:var(--b-brown)}[data-brand~=bar] .xm.x100 .st{color:var(--b-red)}
+[data-brand~=bar] .foot{color:var(--b-brown)}
+/* a unit page */
+[data-brand~=bar] .back{font:600 15px var(--b-font);color:var(--b-brown);opacity:1}
+[data-brand~=bar] .ut{font:800 34px/1.1 var(--b-font);text-align:center;color:var(--b-deep);text-shadow:none!important}
+[data-brand~=bar] .us{font:500 15px var(--b-font);text-align:center;color:var(--b-brown);opacity:1}
+[data-brand~=bar] .big{width:132px;height:132px;font-size:60px;background-color:var(--b-paper)!important;box-shadow:0 0 0 1px var(--b-line),0 0 0 8px var(--b-cream),0 0 0 9px var(--b-line-2)!important}
+[data-brand~=bar] .big.ph{width:170px!important;height:170px!important}
+[data-brand~=bar] .l{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:none;border-radius:var(--b-r-sm);padding:13px 14px;transition:transform .5s cubic-bezier(.2,1.25,.35,1)}
+[data-brand~=bar] .l:active{transform:scale(.98)}
+[data-brand~=bar] .l i{background:none;color:var(--b-red);font:400 20px/1 var(--b-display);width:28px}
+[data-brand~=bar] .l.dn i{background:var(--b-sky);color:var(--b-deep);font:700 14px var(--b-font);border-radius:50%}
+[data-brand~=bar] .l span{font:700 16px/1.25 var(--b-font)}[data-brand~=bar] .l em{font:600 12px var(--b-font);color:var(--b-brown)}
+/* night (alcohol) */
+[data-brand~=bar].night .ut{color:var(--b-yellow)}[data-brand~=bar].night .us,[data-brand~=bar].night .back{color:rgba(253,248,223,.8)}
+[data-brand~=bar].night .big{background-color:#5A2C06!important;box-shadow:0 0 0 1px rgba(248,189,21,.5),0 0 0 8px #3A1A02,0 0 0 9px rgba(248,189,21,.35)!important}
+[data-brand~=bar].night .l{background:rgba(253,248,223,.06);border-color:rgba(253,248,223,.16);color:var(--b-cream)}
+[data-brand~=bar].night .l i{background:none;color:var(--b-yellow)}[data-brand~=bar].night .l.dn i{background:rgba(248,189,21,.2)}[data-brand~=bar].night .l em{color:rgba(253,248,223,.7)}
+[data-brand~=bar].night #s-story{background:transparent}
+[data-brand~=bar].night .bar-top{background:linear-gradient(#3A1A02 70%,rgba(58,26,2,0))}
+[data-brand~=bar].night .bar{background:linear-gradient(rgba(43,19,0,0),#2B1300 45%)}
+[data-brand~=bar].night .segs i{background:rgba(253,248,223,.2)}[data-brand~=bar].night .segs i.on{background:var(--b-yellow)}
+[data-brand~=bar].night .card{background:#3B1B04;color:var(--b-cream);border-color:rgba(248,189,21,.3);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+[data-brand~=bar].night .card h2{color:var(--b-cream)}[data-brand~=bar].night .card .p{color:rgba(253,248,223,.82)}
+[data-brand~=bar].night .kicker,[data-brand~=bar].night .sub{color:var(--b-yellow)}
+[data-brand~=bar].night .card.hero2::before{background:var(--b-yellow)}
+[data-brand~=bar].night .card.fact .big2,[data-brand~=bar].night .rows .n,[data-brand~=bar].night .ing td.q{color:var(--b-yellow);background:none}
+[data-brand~=bar].night .b-hint{color:rgba(253,248,223,.75);border-color:rgba(253,248,223,.16)}
+[data-brand~=bar].night .rows li,[data-brand~=bar].night .ing td{color:var(--b-cream);border-color:rgba(253,248,223,.14)}
+[data-brand~=bar].night .opt{background:rgba(253,248,223,.06);border-color:rgba(253,248,223,.22);color:var(--b-cream)}
+[data-brand~=bar].night .opt .m2{background:rgba(253,248,223,.12);color:var(--b-cream)}
+[data-brand~=bar].night .opt.ok{background:#EAF3E6;color:#2F5A2A}[data-brand~=bar].night .opt.no{background:#FBE7E3;color:#9C1A14}
+[data-brand~=bar].night .why{background:rgba(248,189,21,.14);color:var(--b-cream)}
+[data-brand~=bar].night .glass{background:rgba(248,189,21,.16);color:var(--b-yellow)}
+[data-brand~=bar].night .btn.ghost{color:var(--b-cream);box-shadow:inset 0 0 0 1.5px rgba(253,248,223,.35)}
+[data-brand~=bar].night .x{background:rgba(253,248,223,.1);color:var(--b-cream)}
+[data-brand~=bar].night .card.end .disc{color:var(--b-yellow);border-color:var(--b-yellow);box-shadow:inset 0 0 0 5px #3B1B04,inset 0 0 0 6.5px var(--b-yellow)}
+[data-brand~=bar].night .card.end .disc::after{border-color:var(--b-yellow)}
+/* sun (cold drinks) */
+[data-brand~=bar].sun #s-story{background:transparent}
+[data-brand~=bar].sun .bar-top{background:linear-gradient(var(--b-cream) 70%,rgba(253,248,223,0))}
+[data-brand~=bar].sun .bar{background:linear-gradient(rgba(212,237,237,0),var(--b-sky) 45%)}
+[data-brand~=bar].sun .segs i{background:var(--b-line-2)}[data-brand~=bar].sun .segs i.on{background:var(--b-red)}
+/* chapter pieces only the bar has */
+[data-brand~=bar] .opt .m2{background:var(--b-cream);color:var(--b-brown);box-shadow:none;font:700 14px var(--b-font)}
+[data-brand~=bar] .opt.ok .m2{background:#3E7B3A;color:#fff}[data-brand~=bar] .opt.no .m2{background:var(--b-red);color:#fff}
+[data-brand~=bar] .card.fact .big2{font:400 64px/1 var(--b-display);color:var(--b-red)}
+[data-brand~=bar] .glass{background:var(--b-cream-2);color:var(--b-brown);font:600 13px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
+[data-brand~=bar] .dh .th,[data-brand~=bar] .dimg{box-shadow:none;border:1px solid var(--b-line)}
+[data-brand~=bar] .card.hero2 .ico{background:var(--b-cream-2);border:0;box-shadow:0 0 0 1px var(--b-line)}
+[data-brand~=bar] .bsteps li{background:var(--b-cream-2);font:600 15px var(--b-font);border-radius:var(--b-r-sm)}
+[data-brand~=bar] .bsteps li.now{box-shadow:0 0 0 2px var(--b-red)}
+[data-brand~=bar] .bsteps b{background:var(--b-red)}[data-brand~=bar] .bsteps i{color:var(--b-red)}
+[data-brand~=bar] .ld h1{font:800 50px/1 var(--b-font);color:var(--b-red)}
+[data-brand~=bar] .ld p{font:600 16px var(--b-font);background:var(--b-paper);color:var(--b-brown);box-shadow:var(--b-shadow)}
+
+/* =====================================================================
+   HOST lomda (host/index.html): the morning sky and the rising sun stay (Arnon asked for them),
+   in the brand's pale blue, cream and yellow. Cards are cream paper, buttons the red pill.
+   The drinks chapter keeps its golden glass; its night parts turn deep brown.
+   ===================================================================== */
+[data-brand~=host]{--ink:var(--b-deep);--soft:var(--b-brown);--muted:rgba(117,64,28,.85);--line:var(--b-line);--glass:var(--b-paper);
+  --grad:linear-gradient(90deg,var(--b-red),#E0461B);--good:#3E7B3A;--bad:var(--b-red);--font:var(--b-font);
+  --b-skyg:linear-gradient(180deg,#B8DCED 0%,#D4EDED 34%,#FDF8DF 70%,#FCF3C7 100%);
+  --b-nightg:radial-gradient(circle at 80% 0%,rgba(248,189,21,.16),transparent 42%),linear-gradient(175deg,#4A2302,#2B1300 75%);
+  background:var(--b-cream);color:var(--b-deep);-webkit-font-smoothing:antialiased}
+[data-brand~=host] .screen::before{background:var(--b-skyg)!important}
+[data-brand~=host] #splash .bg{background:var(--b-skyg)}
+[data-brand~=host] #splash .s-hi{color:var(--b-deep);font-weight:800;text-shadow:0 2px 0 rgba(253,248,223,.8)}
+[data-brand~=host] #splash .s-wait,[data-brand~=host] #s-load p{color:var(--b-brown);text-shadow:none;font-weight:600}
+[data-brand~=host] .glass{background:var(--b-paper);border:1px solid var(--b-line);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--b-shadow)}
+[data-brand~=host] .btn{min-height:52px;border-radius:var(--b-pill);background:var(--b-red);color:var(--b-cream);font:700 17.5px var(--b-font);letter-spacing:.02em;box-shadow:none;transition:background var(--b-t) var(--b-ease),transform .15s var(--b-ease)}
+[data-brand~=host] .btn:active{background:var(--b-red-2);transform:scale(.97);box-shadow:none}
+[data-brand~=host] .btn.ghost{background:transparent;color:var(--b-deep);box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
+[data-brand~=host] .btn.ghost:active{box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
+[data-brand~=host] .logo{width:128px;height:56px;margin:0 auto;background:var(--b-logo) center/contain no-repeat;-webkit-mask:none;mask:none}
+[data-brand~=host] .logo::after{content:"HOST ACADEMY";display:block;padding-top:60px;text-align:center;font:600 11px/1 var(--b-font);letter-spacing:.32em;color:var(--b-brown);opacity:.85;white-space:nowrap}
+[data-brand~=host] .hello{margin-top:44px;color:var(--b-deep);font-weight:800;font-size:clamp(40px,12.5vw,56px);letter-spacing:-1px;text-shadow:none}
+[data-brand~=host] .hello span:last-child{color:var(--b-red)}
+[data-brand~=host] .lead{color:var(--b-brown);font-weight:500}
+[data-brand~=host] .chip{background:var(--b-sky);color:var(--b-deep);font:600 12.5px var(--b-font)}
+[data-brand~=host] .prog{border-radius:var(--b-r)}
+[data-brand~=host] .prog b{font:700 18px var(--b-font)}
+[data-brand~=host] .arc .d.on{fill:var(--b-yellow);stroke:#D99A00}
+[data-brand~=host] .ch{border-radius:var(--b-r);padding:14px 16px}
+[data-brand~=host] .ch .no{width:46px;height:46px;border-radius:50%;background:var(--b-cream-2)!important;color:var(--b-red);font:400 22px/1 var(--b-display);text-shadow:none;box-shadow:none}
+[data-brand~=host] .ch .no.done::after{background:var(--b-sky);color:var(--b-deep);box-shadow:0 0 0 2px var(--b-paper)}
+[data-brand~=host] .ch .nm{font:700 18px/1.2 var(--b-font)}
+[data-brand~=host] .ch .sb{font:500 14px var(--b-font);color:var(--b-brown)}
+[data-brand~=host] .tag{background:var(--b-sky);color:var(--b-deep);font:600 12px var(--b-font);letter-spacing:.03em}
+[data-brand~=host] .tag.go{background:var(--b-yellow);color:var(--b-deep);box-shadow:none}
+[data-brand~=host] .tag .b-ic-lock{width:12px;height:12px;vertical-align:-1px;margin-inline-end:3px}
+[data-brand~=host] .grad h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--b-red);font-weight:800}
+[data-brand~=host] .foot{color:var(--b-brown)}
+/* the drinks chapter: a night bar in deep brown, the golden glass stays */
+[data-brand~=host] .ch.bonus{background:linear-gradient(125deg,#2B1300,var(--b-deep) 60%,#6B3A0E);border:1px solid rgba(248,189,21,.6);color:var(--b-cream);box-shadow:var(--b-shadow-up)}
+[data-brand~=host] .ch.bonus .sb{color:rgba(253,248,223,.78)}
+[data-brand~=host] .ch.bonus .tag{background:var(--b-yellow);color:var(--b-deep)}
+[data-brand~=host] .ch.bonus .tag.lk{background:rgba(253,248,223,.16);color:var(--b-cream)}
+[data-brand~=host] #s-bonus{color:var(--b-cream)}
+[data-brand~=host] #s-bonus::before{background:var(--b-nightg)!important}
+[data-brand~=host] #s-bonus .foot{color:rgba(253,248,223,.7)}
+[data-brand~=host] #s-bonus .ch:not(.bonus) .no{background:rgba(70,32,0,.08)!important}
+[data-brand~=host] .bhero h1{font-weight:800;text-shadow:0 0 30px rgba(248,189,21,.35)}
+[data-brand~=host] .bhero p{color:rgba(253,248,223,.82)}
+[data-brand~=host] .tst b{font:800 22px/1.2 var(--b-font)}
+[data-brand~=host] .tst.win b{background:none;color:var(--b-red);-webkit-background-clip:border-box;background-clip:border-box}
+/* chapter screen */
+[data-brand~=host] .x{background:var(--b-paper);color:var(--b-deep);box-shadow:inset 0 0 0 1px var(--b-line-2);font-weight:500}
+[data-brand~=host] .segs i{height:3px;background:var(--b-line-2)}
+[data-brand~=host] .segs i.on{background:var(--b-red);box-shadow:none}
+[data-brand~=host] .card{border-radius:var(--b-r)}
+[data-brand~=host] .kicker{background:none;padding:0;color:var(--b-red);font:700 13px var(--b-font);letter-spacing:.04em}
+[data-brand~=host] .card h2{font-weight:800;color:var(--b-deep)}
+[data-brand~=host] .card .p{color:var(--b-brown)}
+[data-brand~=host] .hero .ico{background:var(--b-cream-2);box-shadow:none;border-radius:50%}
+[data-brand~=host] .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--b-red);font-family:var(--b-font);font-weight:800;letter-spacing:-1px}
+[data-brand~=host] .rows .e{display:none}
+[data-brand~=host] .rows li{gap:10px}
+[data-brand~=host] .rows .n{background:none;color:var(--b-red);font:400 20px/1 var(--b-display);width:26px}
+[data-brand~=host] .say .b{background:var(--b-deep);color:var(--b-cream);box-shadow:none}
+[data-brand~=host] .say .b small{color:var(--b-yellow)}
+[data-brand~=host] .say .no{background:#FBE7E3;color:#9C1A14}
+[data-brand~=host] .chat .h{background:var(--b-deep);color:var(--b-cream)}
+[data-brand~=host] .chat .h .who{color:var(--b-yellow)}
+[data-brand~=host] .chat .g{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:none}
+[data-brand~=host] .bar{background:linear-gradient(180deg,rgba(252,243,199,0),var(--b-cream-2) 45%)}
+[data-brand~=host] .quiz h2{font-weight:800}
+[data-brand~=host] .opt{background:var(--b-paper);box-shadow:inset 0 0 0 1px var(--b-line-2);color:var(--b-deep)}
+[data-brand~=host] .opt .m{background:var(--b-cream);color:var(--b-brown)}
+[data-brand~=host] .opts.lock .opt.ok{background:#EAF3E6}
+[data-brand~=host] .opts.lock .opt.no{background:#FBE7E3}
+[data-brand~=host] .why{background:var(--b-cream-2);color:var(--b-brown)}
+[data-brand~=host] .mapbox{background:var(--b-paper)}
+[data-brand~=host] .map .t.pick circle{fill:var(--b-yellow)}
+[data-brand~=host] .areas button{background:var(--b-paper);font:600 14px var(--b-font)}
+[data-brand~=host] .modal{background:rgba(70,32,0,.45)}
+[data-brand~=host] .modal .box{background:var(--b-paper);box-shadow:var(--b-shadow-up)}
+[data-brand~=host] .modal h2{font-weight:800}
+/* night parts inside the drinks chapter (the bar-test look) */
+[data-brand~=host] #s-story.barn::before,[data-brand~=host] #s-story.night::before{background:var(--b-nightg)!important}
+[data-brand~=host] #s-story.barn .card,[data-brand~=host] #s-story.night .card{--soft:rgba(253,248,223,.82);--muted:rgba(253,248,223,.7);--line:rgba(253,248,223,.14);background:#3B1B04;color:var(--b-cream);border-color:rgba(248,189,21,.3)}
+[data-brand~=host] #s-story:is(.barn,.night) .card h2{color:var(--b-cream)}
+[data-brand~=host] #s-story:is(.barn,.night) .kicker,[data-brand~=host] #s-story:is(.barn,.night) .rows .n,[data-brand~=host] #s-story:is(.barn,.night) .big{color:var(--b-yellow)}
+[data-brand~=host] #s-story:is(.barn,.night) .opt{background:rgba(253,248,223,.06);box-shadow:inset 0 0 0 1px rgba(253,248,223,.22);color:var(--b-cream)}
+[data-brand~=host] #s-story:is(.barn,.night) .opt .m{background:rgba(253,248,223,.12);color:var(--b-cream);box-shadow:none}
+[data-brand~=host] #s-story:is(.barn,.night) .opts.lock .opt.ok{background:#EAF3E6;color:#2F5A2A}
+[data-brand~=host] #s-story:is(.barn,.night) .opts.lock .opt.no{background:#FBE7E3;color:#9C1A14}
+[data-brand~=host] #s-story:is(.barn,.night) .why{background:rgba(248,189,21,.14);color:var(--b-cream)}
+[data-brand~=host] #s-story:is(.barn,.night) .why b{color:var(--b-cream)}
+[data-brand~=host] #s-story:is(.barn,.night) .say .b:not(.no),[data-brand~=host] #s-story:is(.barn,.night) .chat .h{background:rgba(253,248,223,.12)}
+[data-brand~=host] #s-story:is(.barn,.night) .bar{background:linear-gradient(180deg,rgba(43,19,0,0),#2B1300 45%)}
+[data-brand~=host] #s-story:is(.barn,.night) .segs i{background:rgba(253,248,223,.2)}
+[data-brand~=host] #s-story:is(.barn,.night) .segs i.on{background:var(--b-yellow)}
+[data-brand~=host] #s-story:is(.barn,.night) .btn.ghost{color:var(--b-cream);box-shadow:inset 0 0 0 1.5px rgba(253,248,223,.35)}
+[data-brand~=host] #s-story:is(.barn,.night) .b-hint{color:rgba(253,248,223,.75);border-color:rgba(253,248,223,.16)}
+[data-brand~=host] #s-story:is(.barn,.night) .card.end .disc{color:var(--b-yellow);border-color:var(--b-yellow);box-shadow:inset 0 0 0 5px #3B1B04,inset 0 0 0 6.5px var(--b-yellow)}
+[data-brand~=host] #s-story:is(.barn,.night) .card.end .disc::after{border-color:var(--b-yellow)}
+
+/* =====================================================================
+   TESTS (index.html): waiters (html.day, cream), bartenders and drinks (deep brown night).
+   The timers Arnon chose stay: the egg for waiters, the lemon on the glass for the bar.
+   ===================================================================== */
+body[data-brand~=test]{--font:var(--b-font);--muted:rgba(253,248,223,.72);--soft:rgba(253,248,223,.86);--glass:rgba(253,248,223,.06);--glass-2:rgba(253,248,223,.08);--line:rgba(253,248,223,.16);
+  --pink:var(--b-yellow);--amber:var(--b-yellow);--grad:linear-gradient(90deg,var(--b-yellow),#F08A24);--good:#7CC48A;--bad:#FF8A80;color:var(--b-cream);-webkit-font-smoothing:antialiased}
+html:not(.day):has(body[data-brand~=test]){background:#2B1300}
+body[data-brand~=test]::before{background:radial-gradient(55% 32% at 88% 6%,rgba(248,189,21,.2),transparent 70%),radial-gradient(60% 40% at 6% 96%,rgba(210,15,23,.16),transparent 70%),linear-gradient(175deg,#4A2302,#2B1300 70%)}
+html.day:has(body[data-brand~=test]){background:var(--b-cream)}
+html.day body[data-brand~=test]{--muted:var(--b-brown);--soft:var(--b-brown);--ink:var(--b-deep);--glass:var(--b-paper);--glass-2:var(--b-paper);--line:var(--b-line);
+  --pink:var(--b-red);--amber:var(--b-red);--grad:linear-gradient(90deg,var(--b-red),#E0461B);--good:#3E7B3A;--bad:var(--b-red);color:var(--b-deep)}
+html.day body[data-brand~=test]::before{background:radial-gradient(70% 30% at 50% 8%,rgba(255,255,255,.9),transparent 72%),linear-gradient(180deg,var(--b-cream) 0%,var(--b-cream-2) 100%)}
+/* the logo: the brown wordmark from benedict.co.il, cream on the night pages */
+[data-brand~=test] header.bar img{width:92px;height:40px;object-fit:none;object-position:-9999px 0;background:var(--b-logo) center/contain no-repeat;filter:brightness(0) invert(.94) sepia(.25);opacity:1}
+html.day [data-brand~=test] header.bar img{filter:none}
+[data-brand~=test] .chip{color:var(--b-cream);border-color:rgba(253,248,223,.4);font:600 12.5px var(--b-font)}
+[data-brand~=test] .chip.dark{background:var(--b-yellow);color:var(--b-deep);box-shadow:none;border:0}
+html.day [data-brand~=test] .chip{color:var(--b-brown);border-color:var(--b-line-2)}
+/* type */
+[data-brand~=test] h1{font:800 44px/1.08 var(--b-font);letter-spacing:-.8px;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--b-cream)!important}
+html.day [data-brand~=test] h1{color:var(--b-deep)!important}
+[data-brand~=test] h2{font-weight:800}
+[data-brand~=test] .kick,[data-brand~=test] .topic{color:var(--b-yellow);letter-spacing:.04em;font-weight:700}
+html.day [data-brand~=test] .kick,html.day [data-brand~=test] .topic{color:var(--b-red)}
+[data-brand~=test] .hello{font-weight:600;color:var(--soft)}
+/* rules card */
+[data-brand~=test] .rules{background:var(--glass-2);border:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:var(--b-r)}
+html.day [data-brand~=test] .rules{box-shadow:var(--b-shadow);border-color:var(--b-line)}
+[data-brand~=test] .rules li{border-bottom-color:var(--line)}
+[data-brand~=test] .rules b{font:400 30px/1 var(--b-display);color:var(--b-yellow)}
+html.day [data-brand~=test] .rules b{color:var(--b-red)}
+[data-brand~=test] .rules strong{font-weight:700}
+/* the button: the site's red pill */
+[data-brand~=test] .btn{border-radius:var(--b-pill);background:var(--b-red);color:var(--b-cream);font:700 19px/1 var(--b-font);letter-spacing:.02em;padding:18px 20px;box-shadow:none;animation:none;transition:background var(--b-t) var(--b-ease),transform .15s var(--b-ease)}
+[data-brand~=test] .btn:active{background:var(--b-red-2);transform:scale(.97);filter:none;box-shadow:none}
+[data-brand~=test] .btn:focus-visible,[data-brand~=test] .opt:focus-visible{outline-color:var(--b-yellow)}
+html.day [data-brand~=test] .btn{color:var(--b-cream);background:var(--b-red);box-shadow:none}
+html.day [data-brand~=test] .btn:active{transform:scale(.97);box-shadow:none}
+html.day [data-brand~=test] .btn:focus-visible,html.day [data-brand~=test] .opt:focus-visible{outline-color:var(--b-deep)}
+/* question */
+[data-brand~=test] .count b{color:var(--b-cream);font-family:var(--b-display);font-weight:400}
+html.day [data-brand~=test] .count b{color:var(--b-deep)}
+[data-brand~=test] .dots i{background:rgba(253,248,223,.16)}
+[data-brand~=test] .dots i.done{background:rgba(248,189,21,.6)}
+[data-brand~=test] .dots i.now{background:var(--b-yellow);box-shadow:none}
+html.day [data-brand~=test] .dots i{background:var(--b-line-2)}
+html.day [data-brand~=test] .dots i.done{background:var(--b-brown)}
+html.day [data-brand~=test] .dots i.now{background:var(--b-red);box-shadow:none}
+[data-brand~=test] .qtext{font-weight:800}
+[data-brand~=test] .qtext b{color:var(--b-yellow)}
+html.day [data-brand~=test] .qtext b{color:var(--b-red)}
+[data-brand~=test] .opt{background:rgba(253,248,223,.06);border:1.5px solid rgba(253,248,223,.22);border-radius:var(--b-r-sm);font:600 18px/1.3 var(--b-font);color:var(--b-cream);box-shadow:none}
+[data-brand~=test] .opt .k{border:1.5px solid rgba(248,189,21,.6);color:var(--b-yellow);background:none;font:700 16px var(--b-font)}
+[data-brand~=test] .opt.sel{background:var(--b-yellow);border-color:var(--b-yellow);color:var(--b-deep);box-shadow:none}
+[data-brand~=test] .opt.sel .k{background:var(--b-deep);border-color:var(--b-deep);color:var(--b-yellow)}
+html.day [data-brand~=test] .opt{background:var(--b-paper);border:1px solid var(--b-line-2);color:var(--b-deep);font-weight:600;box-shadow:none}
+html.day [data-brand~=test] .opt .k{border:0;background:var(--b-cream);color:var(--b-brown)}
+html.day [data-brand~=test] .opt.sel{background:var(--b-deep);border-color:var(--b-deep);color:var(--b-cream);box-shadow:none}
+html.day [data-brand~=test] .opt.sel .k{background:var(--b-red);color:var(--b-cream)}
+[data-brand~=test] .flash{color:var(--b-yellow)}
+html.day [data-brand~=test] .flash{color:var(--b-red)}
+/* the lemon timer's glass: an orange spritz in brand yellow and orange */
+[data-brand~=test] #liq stop:nth-child(1){stop-color:#F8BD15}
+[data-brand~=test] #liq stop:nth-child(2){stop-color:#F08A24}
+[data-brand~=test] #liq stop:nth-child(3){stop-color:#D2541A}
+[data-brand~=test] #ringg stop{stop-color:var(--b-yellow)}
+html:not(.day) [data-brand~=test] .clock svg.glass{filter:drop-shadow(0 0 6px rgba(248,189,21,.45))}
+/* done: a red Benedict stamp (yellow at night) */
+[data-brand~=test] .seal{position:relative;width:132px;height:132px;background:transparent;color:var(--b-yellow);font:400 0/1 var(--b-display);border:3px solid var(--b-yellow);
+  box-shadow:inset 0 0 0 5px #2B1300,inset 0 0 0 6.5px var(--b-yellow);transform:rotate(-8deg);animation:bStamp .7s .1s cubic-bezier(.2,1.25,.35,1) both}
+[data-brand~=test] .seal::before{content:"BENEDICT";position:absolute;top:30px;left:0;right:0;text-align:center;font:400 14px/1 var(--b-display);letter-spacing:.12em}
+[data-brand~=test] .seal::after{content:"";position:absolute;top:58px;left:50%;width:26px;height:14px;margin-left:-13px;border:solid currentColor;border-width:0 0 3.5px 3.5px;transform:rotate(-45deg)}
+html.day [data-brand~=test] .seal{color:var(--b-red);border-color:var(--b-red);box-shadow:inset 0 0 0 5px var(--b-cream),inset 0 0 0 6.5px var(--b-red)}
+@keyframes bStamp{0%{opacity:0;transform:scale(1.7) rotate(-26deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+/* manager summary */
+[data-brand~=test] .score .big{font:400 76px/.95 var(--b-display);background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--b-yellow)!important}
+html.day [data-brand~=test] .score .big{color:var(--b-red)!important}
+[data-brand~=test] .facts div,[data-brand~=test] .miss{border-radius:var(--b-r-sm)}
+[data-brand~=test] .facts b{font:400 26px var(--b-display);color:var(--b-yellow)}
+html.day [data-brand~=test] .facts b{color:var(--b-red)}
+[data-brand~=test] .tag{background:var(--b-red);color:var(--b-cream)}
+[data-brand~=test] .demo-note{border-inline-start-color:var(--b-yellow)}
+html.day [data-brand~=test] .demo-note{border-inline-start-color:var(--b-red)}
+[data-brand~=test] .spin{border-color:rgba(253,248,223,.16);border-top-color:var(--b-yellow)}
+html.day [data-brand~=test] .spin{border-color:var(--b-line);border-top-color:var(--b-red)}
+
+/* =====================================================================
+   MOTION (brand.js) – Arnon approved the feel on 18.12.2026
+   ===================================================================== */
+/* press: the tile sinks and leans toward the finger, then springs back */
+[data-brand] :is(.t,button.hero,.ch,.l,.xm){will-change:transform}
+[data-brand] :is(.t,button.hero,.ch,.l,.xm):not(.b-press){transition:transform .55s cubic-bezier(.2,1.25,.35,1),box-shadow var(--b-t) var(--b-ease),border-color var(--b-t) var(--b-ease),background var(--b-t) var(--b-ease)}
+[data-brand] .b-press{transition:transform .12s var(--b-ease)!important;transform:perspective(600px) rotateX(var(--b-rx,0)) rotateY(var(--b-ry,0)) scale(.97)!important}
+
+/* chapter cards: follow the finger; the next card comes in from the side the reader is heading to */
+[data-brand~=deck] #stage{touch-action:pan-y}
+[data-brand~=deck] #s-story{overflow-x:clip}
+[data-brand~=deck] #stage>.card{transition:transform .5s cubic-bezier(.2,1.25,.35,1),opacity .2s;will-change:transform}
+[data-brand~=deck] #stage>.card.b-drag{transition:none;user-select:none;-webkit-user-select:none}
+[data-brand~=deck] #stage>.card.b-no{animation:bNo .42s var(--b-ease)}
+@keyframes bNo{25%{transform:translateX(6px)}55%{transform:translateX(-5px)}80%{transform:translateX(2px)}}
+/* RTL: the next card arrives from the left (pages run right to left), the previous one from the right */
+[dir=rtl] [data-brand~=deck][data-bdir=next] #stage>.card.in,[dir=ltr] [data-brand~=deck][data-bdir=prev] #stage>.card.in{animation:bFromL .42s var(--b-ease)}
+[dir=rtl] [data-brand~=deck][data-bdir=prev] #stage>.card.in,[dir=ltr] [data-brand~=deck][data-bdir=next] #stage>.card.in{animation:bFromR .42s var(--b-ease)}
+@keyframes bFromL{from{opacity:0;transform:translateX(-36px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+@keyframes bFromR{from{opacity:0;transform:translateX(36px) rotate(1.2deg)}to{opacity:1;transform:none}}
+[data-brand~=deck] .b-hint{display:flex;align-items:center;gap:10px;margin:22px 0 0;padding-top:14px;border-top:1px solid var(--b-line);color:var(--b-brown);font:600 14px/1.35 var(--b-font)}
+[data-brand~=deck] .b-hint svg{width:30px;height:16px;flex:none;animation:bNudge 1.8s var(--b-ease) infinite}
+[dir=ltr] [data-brand~=deck] .b-hint svg{animation-name:bNudgeL}
+@keyframes bNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes bNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+
+/* progress ring on the big card */
+[data-brand~=lomda] .hero.b-has-ring{padding-inline-end:132px;min-height:150px}
+[data-brand~=lomda] .hero.b-has-ring .pb{display:none}
+[data-brand~=lomda] .b-ring{position:absolute;inset-inline-end:22px;top:50%;width:92px;height:92px;margin-top:-46px;pointer-events:none}
+[data-brand~=lomda] .b-ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+[data-brand~=lomda] .b-ring circle{fill:none;stroke-width:6}
+[data-brand~=lomda] .b-ring-bg{stroke:rgba(253,248,223,.16)}
+[data-brand~=lomda] .b-ring-fg{stroke:var(--b-yellow);stroke-linecap:round;transition:stroke-dashoffset 1.4s var(--b-ease)}
+[data-brand~=lomda] .b-ring-n{position:absolute;inset:0;display:grid;place-items:center;font:400 24px/1 var(--b-display);color:var(--b-cream);direction:ltr;unicode-bidi:isolate}
+@media (max-width:370px){[data-brand~=lomda] .hero.b-has-ring{padding-inline-end:112px}[data-brand~=lomda] .b-ring{inset-inline-end:16px;width:80px;height:80px;margin-top:-40px}[data-brand~=lomda] .b-ring svg{width:80px;height:80px}[data-brand~=lomda] .b-ring-n{font-size:21px}}
+
+/* end of a chapter: the score becomes a red Benedict stamp */
+[data-brand~=deck] .card.end .disc{position:relative;width:138px;height:138px;margin:8px auto 18px;background:transparent;color:var(--b-red);font:400 38px/1 var(--b-display);
+  border:3px solid var(--b-red);box-shadow:inset 0 0 0 5px var(--b-paper),inset 0 0 0 6.5px var(--b-red);transform:rotate(-8deg);animation:bStamp .7s .15s cubic-bezier(.2,1.25,.35,1) both;padding-top:10px}
+[data-brand~=deck] .card.end .disc::before{content:"BENEDICT";position:absolute;top:24px;left:0;right:0;text-align:center;font:400 13px/1 var(--b-display);letter-spacing:.12em}
+[data-brand~=deck] .card.end .disc::after{content:"";position:absolute;bottom:24px;left:50%;width:22px;height:12px;margin-left:-11px;border:solid var(--b-red);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+@keyframes bStamp{0%{opacity:0;transform:scale(1.7) rotate(-26deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+[data-brand~=deck] .card.end h2,[data-brand~=deck] .card.end .p{animation:bRise .5s .45s var(--b-ease) both}
+
+/* drawn icons in place of the flame and lock emoji */
+.b-ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em}
+.b-ic svg{width:100%;height:100%;display:block}
+[data-brand~=lomda] .streak .b-ic-flame{color:var(--b-red);margin-inline-end:4px}
+[data-brand~=lomda] .streak .b-fl{transform-origin:50% 90%;animation:bFlick 2.4s ease-in-out infinite}
+@keyframes bFlick{0%,100%{transform:scale(1)}50%{transform:scale(1.08,1.13)}}
+[data-brand~=lomda] .t .b-ic-lock{position:absolute;top:12px;inset-inline-end:12px;width:30px;height:30px;padding:8px;border-radius:50%;background:var(--b-paper);border:1px solid var(--b-line-2);color:var(--b-brown)}
+
+@media (prefers-reduced-motion:reduce){[data-brand] *,[data-brand] *::before,[data-brand] *::after{animation:none!important;transition:none!important}}

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#FDF8DF">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap">
 <title>רגע, מתקנים את הקישור</title>
 <script>
 // Links pasted into WhatsApp sometimes pick up invisible direction marks or stray
@@ -29,11 +31,14 @@
 })();
 </script>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #fff8ec; color: #3a2a12; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
-  p { font-size: 18px; line-height: 1.6; max-width: 32ch; }
+  body { font-family: Assistant, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #FDF8DF; color: #462000; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
+  .box { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  [hidden] { display: none !important; }
+  .logo { width: 128px; height: 56px; background: url("https://www.benedict.co.il/cdn/shop/files/Benedict_logo_26_Brown_300x.png?v=1778137643") center/contain no-repeat; }
+  p { font-size: 18px; line-height: 1.6; max-width: 32ch; margin: 0; color: #75401C; }
 </style>
 </head>
 <body>
-<p id="msg" hidden>🐣 הקישור הזה לא נפתח. כדאי לבקש מביצי בקבוצה קישור חדש.</p>
+<div class="box" id="msg" hidden><div class="logo" role="img" aria-label="Benedict"></div><p>🐣 הקישור הזה לא נפתח. כדאי לבקש מביצי בקבוצה קישור חדש.</p></div>
 </body>
 </html>
