@@ -65,7 +65,7 @@ const Q=new URLSearchParams(location.search);
 const SITES=[
   {k:'kitchen',cls:'kitchen',fn:'apiKitchenBoard',t:Q.get('k'),e:'👨‍🍳',n:'המטבח',mgr:'אבי',board:'../kitchen/board/'},
   {k:'bar',cls:'bw',fn:'apiBarBoard',t:Q.get('b'),e:'🍸',n:'הבר',mgr:'עידן',board:'../barlearn/board/'},
-  {k:'host',cls:'host',fn:'apiHostBoard',t:Q.get('h'),e:'🌅',n:'האירוח',mgr:'סוזן',board:'../host/board/'}
+  {k:'host',cls:'host',fn:'apiHostBoard',t:Q.get('h'),e:'🛎️',n:'האירוח',mgr:'סוזן',board:'../host/board/'}
 ];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okTok=t=>/^[A-Za-z0-9]{8,40}$/.test(t||'');
