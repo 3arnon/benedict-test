@@ -108,7 +108,7 @@ h1.hey span{color:var(--fire);display:block}
 .ing td{padding:8px 4px;border-bottom:1px dashed #e6dccf;font-size:17px;line-height:1.3;vertical-align:top}
 .ing td.q{font:800 16px Rubik;color:var(--cc,var(--fire));text-align:end;white-space:nowrap}
 .sub{font:800 14px Rubik;color:#6b6b6b;margin:10px 0 6px}
-.pvid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#3b2a1d;margin:2px 0 12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18)}.pvid video{width:100%;height:100%;object-fit:cover;display:block}
+.pvid.t43{aspect-ratio:4/3}.pvid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#3b2a1d;margin:2px 0 12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18)}.pvid video{width:100%;height:100%;object-fit:cover;display:block}
 .dimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:2px 0 12px;background:#eee;box-shadow:0 6px 14px rgba(0,0,0,.18)}
 .dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dh .em{font-size:38px;line-height:1}
 .dh .pth{margin-inline-start:auto;width:92px;height:92px;flex:none;object-fit:cover;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.18);background:#eee}
@@ -398,8 +398,11 @@ $('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
 /* Arnon, 17.12.2026: when a dish has a build screen, its card does not repeat the ingredients. It lists only what the build did not show. */
 /* ארנון, 19.12.2026: סרטון הרכבה לבנדיקטים. כשיש סרטון, הוא מחליף את התמונה ואת מסך ההרכבה של אותה מנה */
 const KVID={ben_salmon:'bv_salmon',ben_avocado:'bv_avocado',ben_bacon:'bv_bacon',ben_florentine:'bv_florentine'};
-function vidPrune(c){if(c._vp)return;c._vp=1;const ns=c.cards.filter(k=>k.t==='dish'&&KVID[k.img]).map(k=>nmH(k.n));if(ns.length)c.cards=c.cards.filter(k=>!(k.t==='build'&&ns.some(n=>nmH(k.n).indexOf(n)===0)));}
-function dishVideo(v){return '<div class="pvid"><video muted playsinline preload="auto" poster="img/v/'+v+(still()?'1':'0')+'.webp" src="img/v/'+v+'.mp4"></video></div>';}
+/* פנקייק צ'דר בייקון: אין לו תמונה בנתוני השרת, ולכן הסרטון לפי השם באנגלית. הסרטון ביחס 4:3 (ארנון, 19.12.2026: "תתחיל לעבוד על הפנקייק צ'דר אין לו סרטון") */
+const KVN={'Cheddar bacon pancake':'bv_ched'},K43={bv_ched:1};
+function kv(k){return KVID[k.img]||KVN[k.n&&k.n.en]||'';}
+function vidPrune(c){if(c._vp)return;c._vp=1;const ns=c.cards.filter(k=>k.t==='dish'&&kv(k)).map(k=>nmH(k.n));if(ns.length)c.cards=c.cards.filter(k=>!(k.t==='build'&&ns.some(n=>nmH(k.n).indexOf(n)===0)));}
+function dishVideo(v){return '<div class="pvid'+(K43[v]?' t43':'')+'"><video muted playsinline preload="auto" poster="img/v/'+v+(still()?'1':'0')+'.webp" src="img/v/'+v+'.mp4"></video></div>';}
 function runVid(w){const v=w.querySelector('video');if(!v)return;if(still()){v.removeAttribute('src');return;}try{v.currentTime=0;}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{});}
 const nmH=x=>x&&typeof x==='object'?(x.he||''):String(x||'');
 function builtFor(k){
@@ -423,7 +426,7 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
-  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(KVID[k.img]?dishVideo(KVID[k.img]):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2>'+(PREPIMG[k.n&&k.n.en]?'<img class="pth" alt="" src="img/d/'+PREPIMG[k.n.en]+'.webp">':'')+'</div>'+
+  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(kv(k)?dishVideo(kv(k)):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2>'+(PREPIMG[k.n&&k.n.en]?'<img class="pth" alt="" src="img/d/'+PREPIMG[k.n.en]+'.webp">':'')+'</div>'+
     (B.length&&!R.length?'':'<p class="sub">'+(B.length?u.also:u.ing)+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
     (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
