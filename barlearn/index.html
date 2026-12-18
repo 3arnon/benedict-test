@@ -161,6 +161,7 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 .scene .L{opacity:0}.scene .L.on{opacity:1}
 .pscene{position:relative;aspect-ratio:1/1;border-radius:16px;background:#3b2a1d}
 .pscene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+.pscene.dst{margin:0 0 12px}
 .pscene img.L{transition:opacity .08s linear}.pscene img.L.on{opacity:1}
 .scene .L.drop.on{animation:sdrop .65s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes sdrop{from{transform:translateY(-90px);opacity:0}to{transform:none;opacity:1}}
@@ -281,7 +282,8 @@ async function boot(){
 $('retry').onclick=boot;
 
 /* ---------- order of the course: the intro, then each open unit, chapter after chapter ---------- */
-const UNITS=()=>S.content.units;
+/* Arnon, 18.12.2026: a dish with step photos builds itself on its own card, so its separate build card is dropped */
+const UNITS=()=>{const u=S.content.units;if(!S._pf){S._pf=1;u.forEach(x=>(x.chapters||[]).forEach(c=>{c.cards=c.cards.filter(k=>!(k.t==='build'&&PSTAGE[nmH(k.n)]));}));}return u;};
 const unitOpen=u=>S.units[u.id]==='open'||S.demo;
 function nextUp(){
   for(let i=0;i<S.content.chapters.length;i++)if(!S.done[S.content.chapters[i].id])return {u:null,ci:i,c:S.content.chapters[i]};
@@ -384,7 +386,7 @@ function draw(){
   $('segs').innerHTML=[...Array(nc+nq).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
   const st=$('stage');
   if(end){st.innerHTML=endCard();wireEnd();}
-  else if(i<nc){st.innerHTML=card(c.cards[i]);if(c.cards[i].t==='build'){stack();$('b-again').onclick=stack;}}
+  else if(i<nc){st.innerHTML=card(c.cards[i]);if(c.cards[i].t==='build'){stack();$('b-again').onclick=stack;}else if(st.querySelector('.pscene'))stack();}
   else{st.innerHTML=quiz(i-nc);wireQuiz(i-nc);}
   if(!still())st.firstElementChild.classList.add('in');
   $('prev').disabled=i===0;$('prev').style.visibility=end?'hidden':'';
@@ -418,7 +420,7 @@ function card(k){
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big2">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';
-  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
+  if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(PSTAGE[nmH(k.n)]?dishStages(k,PSTAGE[nmH(k.n)]):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
     (k.glass?'<span class="glass">🥂 כוס: '+tx(k.glass)+'</span>':'')+
     (B.length&&!R.length?'':'<p class="sub">'+(B.length?'עוד בצלחת':'מה נכנס')+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
     (k.steps&&k.steps.length?'<p class="sub">איך מכינים</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
@@ -518,7 +520,8 @@ function sifter(y){
   return h;
 }
 /* real step photos, one per build step (Arnon, 18.12.2026) */
-const PSTAGE={'פנקייק קלאסי':'pc'};
+const PSTAGE={'פנקייק קלאסי':'pc'},PSTEPS={pc:10};
+function dishStages(k,p){let n=PSTEPS[p]||10,h='';for(let i=0;i<n;i++)h+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';return '<div class="scene pscene dst">'+h+'</div>';}
 function photoScene(layers,p){let im='',steps='',num=0;
   layers.forEach((l,i)=>{im+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';
     if(i===0){steps+='<li data-i="0"><b>✓</b><span>'+tx(l.n)+'</span></li>';return;}
