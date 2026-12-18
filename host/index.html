@@ -280,7 +280,7 @@ h1,h2,p{margin:0}
 @keyframes s-bang{0%{opacity:0;transform:scale(0) rotate(40deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ארנון, 19.12.2026: חץ אחורה בפינה השמאלית העליונה */
-.backb{position:absolute;top:10px;right:12px;left:auto;z-index:6;width:44px;height:44px;border-radius:50%;background:#4a2c17;border:none;font:800 22px/1 Assistant,Rubik,sans-serif;color:#fdf6e0;display:grid;place-items:center;box-shadow:0 3px 8px rgba(74,44,23,.3)}
+.backb{position:absolute;top:10px;right:12px;left:auto;z-index:6;width:44px;height:44px;padding:0;border-radius:50%;background:#4a2c17;border:none;font:800 22px/1 Assistant,Rubik,sans-serif;color:#fdf6e0;display:grid;place-items:center;box-shadow:0 3px 8px rgba(74,44,23,.3)}
 .hasback{position:relative;padding-top:56px!important}
 </style>
 <link rel="stylesheet" href="../brand.css">
@@ -663,7 +663,7 @@ function goHub(){history.pushState({v:'hub'},'');hub();}
 function hub(){
   cur=null;view='hub';
   const B=S.content.bonus,P=B.parts,n=P.filter(c=>S.done[c.id]).length,all=n===P.length,next=P.findIndex(c=>!S.done[c.id]);
-  let h='<button class="backb" id="b-back" aria-label="חזרה">→</button><div class="bhero">'+goblet('b')+'<h1>'+tx(B.n)+'</h1><p>'+tx(B.intro)+'</p></div>';
+  let h='<button class="backb" id="b-back" aria-label="חזרה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="bhero">'+goblet('b')+'<h1>'+tx(B.n)+'</h1><p>'+tx(B.intro)+'</p></div>';
   if(S.demo)h+='<p style="text-align:center"><span class="chip">הדגמה למנהלים: ההתקדמות והמבחן לא נשמרים</span></p>';
   h+='<ol class="chs">'+P.map((c,i)=>{
     const d=S.done[c.id];
