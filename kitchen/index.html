@@ -33,7 +33,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* ארנון, 19.12.2026: חץ אחורה ובורר שפות קטן, שניהם בפינה השמאלית העליונה. הבורר נפתח בלחיצה */
 .tl{position:absolute;top:6px;left:2px;display:flex;align-items:center;gap:8px;z-index:6;direction:ltr}
 html .top:has(> .tl),[data-brand] .top:has(> .tl){padding-top:52px}
-.backb{width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #e3d6bd;font:800 22px/1 Assistant;color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.top>.backb{top:6px;right:2px}
+.backb{position:absolute;top:10px;right:12px;left:auto;z-index:6;width:44px;height:44px;border-radius:50%;background:#4a2c17;border:none;font:800 22px/1 Assistant,Rubik,sans-serif;color:#fdf6e0;display:grid;place-items:center;box-shadow:0 3px 8px rgba(74,44,23,.3)}
 .lsel{position:relative}
 .lsel>.cur{height:42px;padding:0 14px;border-radius:21px;background:#fff;border:1.5px solid #e3d6bd;font:700 15px Assistant;color:var(--ink);display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .lsel .lang{display:none;position:absolute;top:48px;left:0;flex-direction:column;align-items:stretch;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.18);gap:3px;min-width:96px;flex-wrap:nowrap}
@@ -246,7 +247,7 @@ function setLang(l){
 }
 function langBar(back){
   const cur=(LANGS.find(l=>l[0]===LANG)||LANGS[0])[1];
-  return '<div class="tl">'+(back?'<button class="backb" id="u-back" aria-label="'+esc(U().lines)+'">←</button>':'')+'<div class="lsel"><button class="cur" aria-haspopup="true" aria-label="Language">🌐 '+cur+' ▾</button><div class="lang" role="group" aria-label="Language">'+LANGS.map(l=>'<button data-l="'+l[0]+'" class="'+(l[2]?'':'soon')+'" aria-pressed="'+(l[0]===LANG)+'" lang="'+l[0]+'">'+l[1]+'</button>').join('')+'</div></div></div>';
+  return (back?'<button class="backb" id="u-back" aria-label="'+esc(U().lines)+'">→</button>':'')+'<div class="tl"><div class="lsel"><button class="cur" aria-haspopup="true" aria-label="Language">🌐 '+cur+' ▾</button><div class="lang" role="group" aria-label="Language">'+LANGS.map(l=>'<button data-l="'+l[0]+'" class="'+(l[2]?'':'soon')+'" aria-pressed="'+(l[0]===LANG)+'" lang="'+l[0]+'">'+l[1]+'</button>').join('')+'</div></div></div>';
 }
 function wireLang(root,redraw){
   root.querySelectorAll('.lsel>.cur').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open');});

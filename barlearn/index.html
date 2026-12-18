@@ -205,7 +205,7 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 .modal .em{font-size:54px;display:block}.modal h2{font:900 22px Rubik;margin:6px 0}.modal p{color:var(--muted);font-size:17px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ly,.tg{opacity:1;transform:none}}
 /* ארנון, 19.12.2026: חץ אחורה בפינה השמאלית העליונה */
-.backb{position:absolute;top:10px;left:12px;z-index:6;width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #e3d6bd;font:800 22px/1 Assistant,Rubik,sans-serif;color:#3a2a1a;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.backb{position:absolute;top:10px;right:12px;left:auto;z-index:6;width:44px;height:44px;border-radius:50%;background:#4a2c17;border:none;font:800 22px/1 Assistant,Rubik,sans-serif;color:#fdf6e0;display:grid;place-items:center;box-shadow:0 3px 8px rgba(74,44,23,.3)}
 .hasback{position:relative;padding-top:56px!important}
 </style>
 <link rel="stylesheet" href="../brand.css">
@@ -371,7 +371,7 @@ function unitView(id){
   if(view!=='unit'&&view!=='story'&&(!history.state||history.state.v!=='unit'))history.pushState({v:'unit'},'');
   view='unit';
   const next=ch.findIndex(c=>!S.done[c.id]),img=id==='cold'?'juice':'';
-  let h='<button class="backb" id="u-back" aria-label="חזרה לבר">←</button><h1 class="ut">'+tx(u.n)+'</h1><p class="us">'+tx(u.s)+' · '+ch.filter(c=>S.done[c.id]).length+' מתוך '+ch.length+' פרקים</p>'+
+  let h='<button class="backb" id="u-back" aria-label="חזרה לבר">→</button><h1 class="ut">'+tx(u.n)+'</h1><p class="us">'+tx(u.s)+' · '+ch.filter(c=>S.done[c.id]).length+' מתוך '+ch.length+' פרקים</p>'+
     '<div class="dot big'+(img?' ph':'')+'" aria-hidden="true" '+icon(u.e,img)+'>'+(img?'':u.e)+'</div><div class="ls">'+
     ch.map((c,i)=>{const d=S.done[c.id];return '<button class="l'+(d?' dn':'')+'" data-c="'+i+'"><i>'+(d?'✓':i+1)+'</i><span>'+tx(c.n)+'<small>'+tx(c.s)+'</small></span><em>'+(d?'הושלם':(i===next?'הבא בתור':''))+'</em></button>';}).join('')+'</div>';
   $('home').innerHTML=h;
