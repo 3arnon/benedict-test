@@ -544,6 +544,9 @@ function sceneHTML(layers){
     else if(flat&&(k==='banana'||k==='rasp'||k==='blueb')){
       const pos={banana:[[60,278],[80,284],[100,287],[120,288],[140,287]],rasp:[[52,262],[250,284],[268,260]],blueb:[[74,266],[234,290],[262,290],[256,250]]}[k];
       g=pos.map(p=>k==='banana'?'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="11" ry="6" fill="#f7eabf" stroke="#e5d08e"/><ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="3" ry="1.6" fill="#d9c27a"/>':berry(p[0],p[1],k==='rasp'?8:6.5,k==='rasp'?'rsG':'bbG',k==='blueb'?'#2a2f5c':'')).join('');}
+    /* strawberries cut in half and a bunch of red grapes (chef's email, 12.12.2026) */
+    else if(flat&&k==='straw'){g=[[158,294,-8],[250,284,10],[268,260,-6]].map(p=>'<g transform="rotate('+p[2]+' '+p[0]+' '+p[1]+')"><path d="M'+p[0]+','+(p[1]+11)+' C'+(p[0]-12)+','+(p[1]+2)+' '+(p[0]-11)+','+(p[1]-9)+' '+p[0]+','+(p[1]-8)+' C'+(p[0]+11)+','+(p[1]-9)+' '+(p[0]+12)+','+(p[1]+2)+' '+p[0]+','+(p[1]+11)+'Z" fill="#d9283a"/><path d="M'+p[0]+','+(p[1]+7)+' C'+(p[0]-7)+','+(p[1]+1)+' '+(p[0]-7)+','+(p[1]-5)+' '+p[0]+','+(p[1]-5)+' C'+(p[0]+7)+','+(p[1]-5)+' '+(p[0]+7)+','+(p[1]+1)+' '+p[0]+','+(p[1]+7)+'Z" fill="#ffb3b0"/><path d="M'+(p[0]-7)+','+(p[1]-9)+' l4,2 l3,-4 l3,4 l4,-2 l-2,4 h-10z" fill="#3f8f2e"/></g>').join('');}
+    else if(flat&&k==='grapes'){const c=[[52,238],[64,240],[76,242],[46,248],[58,250],[70,252],[82,252],[52,259],[64,261],[76,262],[58,270],[70,271]];g='<path d="M64,234 Q70,222 84,216" stroke="#6f8a2e" stroke-width="2.4" fill="none"/>'+c.map(q=>berry(q[0],q[1],6.6,'grG','')).join('');}
     else if(k==='maple'){g='<ellipse cx="290" cy="290" rx="24" ry="8" fill="#e9e5dc"/><path d="M268,274 L270,290 Q290,299 310,290 L312,274Z" fill="#f4f1ea" stroke="#e2ddd1"/><ellipse cx="290" cy="274" rx="22" ry="6.5" fill="#6e360a"/><ellipse cx="284" cy="273" rx="8" ry="2" fill="#a4561a" opacity=".7"/>';}
     body+='<g class="L '+cls+'" data-i="'+i+'">'+g+'</g>';
     num++;steps+='<li data-i="'+i+'"><b>'+num+'</b><span>'+tx(l.n)+'</span>'+(l.q?'<i>'+tx(l.q)+'</i>':'')+'</li>';
@@ -555,6 +558,7 @@ function sceneHTML(layers){
     '<linearGradient id="bwS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3eee3"/><stop offset="1" stop-color="#d8d0bf"/></linearGradient>'+
     '<radialGradient id="bwI" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e4dccb"/></radialGradient>'+
     '<radialGradient id="bbG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5a62a8"/><stop offset=".6" stop-color="#2c3270"/><stop offset="1" stop-color="#191c45"/></radialGradient>'+
+    '<radialGradient id="grG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c0566e"/><stop offset=".6" stop-color="#7d1e3a"/><stop offset="1" stop-color="#4e0f24"/></radialGradient>'+
     '<radialGradient id="rsG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff6b7f"/><stop offset="1" stop-color="#b0122e"/></radialGradient>'+
     '</defs><rect x="-40" y="190" width="420" height="160" fill="url(#wood)" opacity="0"/>'+body+'</svg><ol class="bsteps">'+steps+'</ol>';
 }

@@ -249,7 +249,7 @@ async function boot(){
     let r;
     if(LOCAL){
       const c=await fetch('../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json());
-      const st={cold:'soon',hot:'locked',check:'locked',prep:'locked'};(QS.get('open')||'').split(',').forEach(k=>{if(st[k])st[k]='open';});
+      const st={cold:'soon',hot:'locked',check:'locked',prep:'locked',special:'open'};(QS.get('open')||'').split(',').forEach(k=>{if(st[k])st[k]='open';});
       r={ok:true,name:QS.get('n')||'מוחמד',demo:QS.get('demo')!=='0',done:{},units:st,content:c};
     }else{
       if(!/^[A-Za-z0-9-]{6,40}$/.test(TOKEN)){show('s-bad');return;}
@@ -451,7 +451,7 @@ const DRAW={
 /* [width, side offset]; the height of each layer comes from its place in the stack */
 const GEO={toast:[175,22],salmon:[185,14],eggs:[225,0],holl:[175,18],dill:[110,50],avocado:[190,12],bacon:[192,10],spinach:[195,8],curl:[120,48],salt:[110,52],chives:[140,40],bun:[200,6],patty:[190,11],cheddar:[195,8],fegg:[185,14],aioli:[190,10],lettuce:[200,6],tomato:[185,14],onion:[170,22],crispy:[195,8],bagel:[200,6],cream:[178,17],avospread:[182,14],scram:[196,8],gouda:[150,30],ponion:[160,26]};
 /* photo layers made in Gemini (16.12.2026): they replace the drawing of the same name */
-const PHOTO={dill:[120,46],salt:[104,54],toast:[200,6],salmon:[186,13],eggs:[200,6],holl:[186,13],bun:[190,10],patty:[182,14],cheddar:[188,10],fegg:[182,14],lettuce:[196,8],tomato:[182,14],onion:[170,22],aioli:[176,18],bagel:[196,8],cream:[178,17],avospread:[182,14],avofan:[190,10],scram:[196,8],gouda:[150,30],ponion:[160,26],crispy:[192,10],avocado:[186,13],bacon:[188,12],spinach:[190,11],curl:[130,44],chives:[130,44],croque:[196,8],parm:[150,30],ftoast:[200,6],banana:[170,22],blueb:[110,50],rasp:[120,46],maple:[170,22]};
+const PHOTO={dill:[120,46],salt:[104,54],toast:[200,6],salmon:[186,13],eggs:[200,6],holl:[186,13],bun:[190,10],patty:[182,14],cheddar:[188,10],fegg:[182,14],lettuce:[196,8],tomato:[182,14],onion:[170,22],aioli:[176,18],bagel:[196,8],cream:[178,17],avospread:[182,14],avofan:[190,10],scram:[196,8],gouda:[150,30],ponion:[160,26],crispy:[192,10],avocado:[186,13],bacon:[188,12],spinach:[190,11],curl:[130,44],chives:[130,44],croque:[196,8],parm:[150,30],ftoast:[200,6],banana:[170,22],blueb:[110,50],rasp:[120,46],maple:[170,22],straw:[130,40],grapes:[120,46]};
 const BOT6=[0,82,168,262,338,446],TAGS6=[20,100,190,290,385,475];
 function stageHTML(layers){
   let h='<div class="ex">';
