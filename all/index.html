@@ -55,8 +55,9 @@ body{font-family:Assistant,sans-serif;background:#f3efe8;color:#1d1a16;min-heigh
 .host .r,.host .empty,.host .err,.host .skel{background:rgba(255,255,255,.82)}.host .bar{background:#fbe5c8}.host .bar b{background:#f08a3c}
 .foot{text-align:center;font-size:13px;color:#8a7d6b;margin-top:6px}
 </style>
+<link rel="stylesheet" href="../brand.css">
 </head>
-<body>
+<body data-brand="board aboard">
 <div class="wrap" id="app"></div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
@@ -123,7 +124,7 @@ function render(){
   const loaded=SITES.map(s=>state[s.k]).filter(x=>x&&x.rows);
   const rows=[].concat(...loaded.map(x=>x.rows));
   const demo=loaded.some(x=>x.demo);
-  let h='<div class="top"><h1><span>'+hi+' ארנון</span>דשבורד התלמדויות<br>בנדיקט בילו</h1>'+(demo?'<span class="demo">הדגמה: שמות לדוגמה</span>':'')+'</div>';
+  let h='<span class="b-top" role="img" aria-label="Benedict" style="margin:0 0 10px"></span><div class="top"><h1><span>'+hi+' ארנון</span>דשבורד התלמדויות<br>בנדיקט בילו</h1>'+(demo?'<span class="demo">הדגמה: שמות לדוגמה</span>':'')+'</div>';
   h+='<div class="sum"><div><b>'+rows.length+'</b><small>מתלמדים</small></div><div><b style="color:#d23b2d">'+rows.filter(x=>x.st==='stuck'||x.st==='new').length+'</b><small>צריכים דחיפה</small></div><div><b style="color:#1f8a46">'+rows.filter(x=>x.st==='done').length+'</b><small>סיימו</small></div></div>';
   h+=SITES.map(s=>siteHtml(s,state[s.k]&&state[s.k].rows?state[s.k]:null,state[s.k]&&state[s.k].err)).join('');
   h+='<p class="foot">מתעדכן בכל כניסה לדף. "לא מתקדם": לא נכנס יומיים ומעלה.</p>';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#22282c">
+<meta name="theme-color" content="#FDF8DF">
 <meta name="robots" content="noindex,nofollow">
 <title>הדשבורד של המטבח | בנדיקט</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,8 +60,9 @@ h2.sec{font:900 20px Rubik;margin:22px 0 10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .fix{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);font-size:14px;line-height:1.5;max-width:520px}
 </style>
+<link rel="stylesheet" href="../../brand.css">
 </head>
-<body>
+<body data-brand="board kboard">
 <div class="wrap" id="app"></div>
 <script src="../loader.js"></script>
 <script>
@@ -106,7 +107,7 @@ function draw(R){
   const ch=R.chapters,P=R.people.filter(p=>!p.cut).concat(R.people.filter(p=>p.cut));
   const nDone=p=>ch.filter(c=>p.done[c.id]).length;
   const live=P.filter(p=>!p.cut),notS=live.filter(p=>!nDone(p)).length,all=live.filter(p=>nDone(p)===ch.length).length,mid=live.length-notS-all;
-  let h='<div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהעובד רואה אותה"><span class="pan">🍳</span><svg viewBox="0 0 148 148" aria-hidden="true"><path id="goArc" d="M 17.0,74.0 A 57.0,57.0 0 0 1 131.0,74.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="pan">🍳</span>')+
+  let h='<span class="b-top" role="img" aria-label="Benedict"></span><div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהעובד רואה אותה"><span class="pan">🍳</span><svg viewBox="0 0 148 148" aria-hidden="true"><path id="goArc" d="M 17.0,74.0 A 57.0,57.0 0 0 1 131.0,74.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="pan">🍳</span>')+
     '<div><h1 class="hi">בוקר טוב<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת המטבח.</p><p class="fix">🐣 מצאת טעות או משהו חסר במנה? שלח לביצי הודעה בוואטסאפ, והוא יתקן. אם זה נוגע לכל המטבח ולא רק למנה אחת, כתוב את זה בהודעה.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+all+'</b><small>סיימו את הפרקים</small></div></div>';
   if(!P.length)h+='<div class="how">עוד אין עובדים בלומדה. כשביצי ישלח קישור לעובד חדש, הוא יופיע כאן.</div>';

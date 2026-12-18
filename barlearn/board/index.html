@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141a27">
+<meta name="theme-color" content="#2B1300">
 <meta name="robots" content="noindex,nofollow">
 <title>הדשבורד של הבר | בנדיקט</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,8 +66,9 @@ h2.sec{font:900 21px Rubik;margin:24px 0 10px;color:var(--gold)}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<link rel="stylesheet" href="../../brand.css">
 </head>
-<body>
+<body data-brand="board bboard">
 <div class="wrap" id="app"></div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
@@ -116,7 +117,7 @@ function draw(R){
   const live=P.filter(p=>!p.cut);
   const notS=live.filter(p=>!nDone(p)).length,full=live.filter(p=>nDone(p)===scope(p).length).length,mid=live.length-notS-full;
   const passed=live.filter(p=>p.exams&&p.exams.x80&&p.exams.x80.st==='passed').length;
-  let h='<div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="cup">🍸</span><svg viewBox="0 0 152 152" aria-hidden="true"><path id="goArc" d="M 17.0,76.0 A 59.0,59.0 0 0 1 135.0,76.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="cup">🍸</span>')+
+  let h='<span class="b-top" role="img" aria-label="Benedict"></span><div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="cup">🍸</span><svg viewBox="0 0 152 152" aria-hidden="true"><path id="goArc" d="M 17.0,76.0 A 59.0,59.0 0 0 1 135.0,76.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="cup">🍸</span>')+
     '<div><h1 class="hi">היי<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת הבר.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>'+
     '<p class="fix">🐣 מצאת טעות או משהו חסר במשקה או במנה? כתוב לביצי בקבוצה "בר מעל הכל", והוא יתקן.</p>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+full+'</b><small>סיימו מה שפתוח</small></div><div class="x"><b>'+passed+'</b><small>עברו מבחן 80</small></div></div>';

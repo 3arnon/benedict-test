@@ -460,6 +460,121 @@ html.day [data-brand~=test] .demo-note{border-inline-start-color:var(--b-red)}
 html.day [data-brand~=test] .spin{border-color:var(--b-line);border-top-color:var(--b-red)}
 
 /* =====================================================================
+   MANAGER DASHBOARDS (kitchen/board, barlearn/board, host/board, all): same brand, calm.
+   Reading comes first: strong contrast, nothing moves or hides. Only a soft press on tap.
+   Arnon's sun on the hosts' dashboard keeps its pulse (he asked for it), in brand yellow.
+   ===================================================================== */
+body[data-brand~=board]{font-family:var(--b-font);-webkit-font-smoothing:antialiased}
+[data-brand~=board] :is(.p,.btn,.btns a,.go,.sun){transition:transform .18s var(--b-ease),box-shadow var(--b-t) var(--b-ease),background var(--b-t) var(--b-ease)}
+[data-brand~=board] :is(.p,.btn,.btns a):active{transform:scale(.985)}
+[data-brand~=board] .b-top{display:block;width:120px;height:52px;margin:0 auto 6px;background:var(--b-logo) center/contain no-repeat}
+
+/* kitchen dashboard (cream) */
+body[data-brand~=kboard]{--ink:var(--b-deep);--fire:var(--b-red);--gold:#C98A00;--muted:var(--b-brown);background:var(--b-cream);color:var(--b-deep)}
+[data-brand~=kboard] .panel,[data-brand~=kboard] .cnt div,[data-brand~=kboard] .p,[data-brand~=kboard] .how{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:var(--b-shadow);border-radius:var(--b-r)}
+[data-brand~=kboard] .panel h1,[data-brand~=kboard] h1.hi,[data-brand~=kboard] h2.sec,[data-brand~=kboard] .p .nm,[data-brand~=kboard] .how b{font-family:var(--b-font);font-weight:800}
+[data-brand~=kboard] h1.hi span{color:var(--b-red)}
+[data-brand~=kboard] .sub{color:var(--b-brown)}
+[data-brand~=kboard] .pan{background:var(--b-yellow);border-color:var(--b-paper);box-shadow:0 6px 16px rgba(70,32,0,.18);animation:none}
+[data-brand~=kboard] .go svg text{fill:var(--b-red);font-family:var(--b-font)}
+[data-brand~=kboard] .chip{background:var(--b-deep);color:var(--b-cream);font:700 12px var(--b-font)}
+[data-brand~=kboard] .fix{background:var(--b-cream-2);border:1px solid var(--b-line);color:var(--b-deep)}
+[data-brand~=kboard] .cnt b{font:400 34px/1 var(--b-display)}
+[data-brand~=kboard] .cnt small,[data-brand~=kboard] .dots span,[data-brand~=kboard] .flag{font-family:var(--b-font);font-weight:700}
+[data-brand~=kboard] .cnt .a b{color:var(--b-brown)}[data-brand~=kboard] .cnt .m b{color:#C98A00}[data-brand~=kboard] .cnt .d b{color:#2F7A34}
+[data-brand~=kboard] .lg{background:var(--b-cream-2);color:var(--b-deep)}
+[data-brand~=kboard] .dots span{background:var(--b-cream-2);color:var(--b-brown)}
+[data-brand~=kboard] .dots span.on{background:var(--b-deep);color:var(--b-cream)}
+[data-brand~=kboard] .dots span.u{background:var(--b-paper);box-shadow:inset 0 0 0 1.5px var(--b-line-2);color:var(--b-brown)}
+[data-brand~=kboard] .dots span.u.open{box-shadow:inset 0 0 0 2px #2F7A34;color:#1d6b2a}
+[data-brand~=kboard] .det{border-top-color:var(--b-line-2)}
+[data-brand~=kboard] .how q{background:var(--b-cream-2);font-family:var(--b-font);font-weight:700}
+[data-brand~=kboard] .btn{background:var(--b-red);color:var(--b-cream);font:700 17px var(--b-font);border-radius:var(--b-pill);box-shadow:none}
+[data-brand~=kboard] .btn.ghost{background:transparent;color:var(--b-deep);box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
+[data-brand~=kboard] .foot{color:var(--b-brown)}
+
+/* bar dashboard (the bar after the shift: deep brown night, brand yellow) */
+body[data-brand~=bboard]{--gold:var(--b-yellow);--ink:var(--b-cream);--muted:rgba(253,248,223,.74);--card:#3B1B04;--line:rgba(253,248,223,.15);--mint:#8FD19E;
+  background:radial-gradient(circle at 85% 4%,rgba(248,189,21,.18),transparent 30%),linear-gradient(170deg,#4A2302,#2B1300 70%);background-attachment:fixed;color:var(--b-cream)}
+[data-brand~=bboard] .b-top{filter:brightness(0) invert(.94) sepia(.25)}
+[data-brand~=bboard] .panel h1,[data-brand~=bboard] h1.hi,[data-brand~=bboard] h2.sec,[data-brand~=bboard] .p .nm,[data-brand~=bboard] .det h3,[data-brand~=bboard] .how q{font-family:var(--b-font);font-weight:800}
+[data-brand~=bboard] h1.hi span{text-shadow:none}
+[data-brand~=bboard] .cup{background:#2B1300;animation:none;box-shadow:0 0 0 4px var(--b-yellow),0 0 26px rgba(248,189,21,.35)}
+[data-brand~=bboard] .glass{animation:none}
+[data-brand~=bboard] .go svg text{fill:var(--b-yellow);font-family:var(--b-font)}
+[data-brand~=bboard] .chip{color:var(--b-deep);font:700 12px var(--b-font)}
+[data-brand~=bboard] .panel,[data-brand~=bboard] .cnt div,[data-brand~=bboard] .p,[data-brand~=bboard] .how{border-radius:var(--b-r)}
+[data-brand~=bboard] .cnt b{font:400 30px/1 var(--b-display)}
+[data-brand~=bboard] .cnt small,[data-brand~=bboard] .dots span,[data-brand~=bboard] .flag{font-family:var(--b-font);font-weight:700}
+[data-brand~=bboard] .cnt .a b{color:rgba(253,248,223,.7)}[data-brand~=bboard] .cnt .x b{color:#FF9A9E}
+[data-brand~=bboard] .dots span{color:rgba(253,248,223,.72)}
+[data-brand~=bboard] .dots span.full{color:var(--b-deep)}
+[data-brand~=bboard] .dots span.ex.fail,[data-brand~=bboard] .flag{background:#5A1712;color:#FFC2C4}
+[data-brand~=bboard] .flag.ok,[data-brand~=bboard] .dots span.ex.pass{background:#1F4A26;color:var(--mint)}
+[data-brand~=bboard] .flag.cut{background:rgba(253,248,223,.1);color:rgba(253,248,223,.75)}
+[data-brand~=bboard] .bar i{background:linear-gradient(90deg,var(--b-yellow),#F08A24)}
+[data-brand~=bboard] .det .no{color:rgba(253,248,223,.55)}
+[data-brand~=bboard] .how q{color:var(--b-yellow);background:rgba(248,189,21,.12)}
+[data-brand~=bboard] .btn{font:700 17px var(--b-font);border-radius:var(--b-pill);background:var(--b-red);color:var(--b-cream);box-shadow:none}
+
+/* hosts' dashboard (the brand's morning sky) */
+body[data-brand~=hboard]{--ink:var(--b-deep);--soft:var(--b-brown);--muted:rgba(117,64,28,.85);--line:var(--b-line);--glass:var(--b-paper);
+  --grad:linear-gradient(90deg,var(--b-red),#E0461B);--good:#2F7A34;--warn:var(--b-red);--font:var(--b-font);
+  --sky:linear-gradient(180deg,#B8DCED 0%,#D4EDED 34%,#FDF8DF 70%,#FCF3C7 100%);background:var(--b-cream)}
+[data-brand~=hboard] .glass{background:var(--b-paper);border:1px solid var(--b-line);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--b-shadow)}
+[data-brand~=hboard] .logo{width:120px;height:52px;background:var(--b-logo) center/contain no-repeat;-webkit-mask:none;mask:none;background-position:right center}
+[data-brand~=hboard] .title{margin-top:30px;color:var(--b-deep);font-weight:800;text-shadow:none}
+[data-brand~=hboard] .sub,[data-brand~=hboard] .h{font-weight:800}
+[data-brand~=hboard] .lead{color:var(--b-brown)}
+[data-brand~=hboard] .chip{background:var(--b-cream-2);color:var(--b-red)}
+[data-brand~=hboard] .sum b{font:400 40px/1 var(--b-display);letter-spacing:0}
+[data-brand~=hboard] .sum .fin b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--b-red)}
+[data-brand~=hboard] .p .nm{font-weight:800}
+[data-brand~=hboard] .tag{background:var(--b-cream-2);color:var(--b-brown)}
+[data-brand~=hboard] .tag.fin{background:#E3F0DF;color:#1F5A26}
+[data-brand~=hboard] .tag.mid{background:var(--b-yellow);color:var(--b-deep)}
+[data-brand~=hboard] .tag.late{background:var(--b-red);color:var(--b-cream)}
+[data-brand~=hboard] .dots i{background:var(--b-line)}
+[data-brand~=hboard] .dots i.on,[data-brand~=hboard] .key i.on{background:var(--b-yellow);box-shadow:none}
+[data-brand~=hboard] .dots i.miss,[data-brand~=hboard] .key i.miss{background:var(--b-red-2)}
+[data-brand~=hboard] .p .bn.op{color:var(--b-brown)}
+[data-brand~=hboard] .btn{border-radius:var(--b-pill);background:var(--b-red);color:var(--b-cream);box-shadow:none;font-weight:700}
+[data-brand~=hboard] .btn:active{box-shadow:none;transform:scale(.97)}
+[data-brand~=hboard] .note{background:var(--b-paper);border:1px solid var(--b-line)}
+[data-brand~=hboard] #splash .bg{background:var(--sky)}
+[data-brand~=hboard] #splash .s-hi{color:var(--b-deep);text-shadow:0 2px 0 rgba(253,248,223,.8)}
+[data-brand~=hboard] #splash .s-wait,[data-brand~=hboard] #s-load p{color:var(--b-brown);text-shadow:none}
+
+/* the one page for all three dashboards */
+body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
+[data-brand~=aboard] .top h1,[data-brand~=aboard] .w h2{font-family:var(--b-font);font-weight:800}
+[data-brand~=aboard] .top h1 span{color:var(--b-brown)}
+[data-brand~=aboard] .top .demo{background:var(--b-yellow);color:var(--b-deep)}
+[data-brand~=aboard] .sum div{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:var(--b-shadow);border-radius:var(--b-r-sm)}
+[data-brand~=aboard] .sum b{font:400 28px var(--b-display)}
+[data-brand~=aboard] .sum small{color:var(--b-brown)}
+[data-brand~=aboard] .w{border-radius:var(--b-r)}
+[data-brand~=aboard] .btns a{border-radius:var(--b-pill)}
+[data-brand~=aboard] .kitchen{background:var(--b-paper);border:1px solid var(--b-line);box-shadow:var(--b-shadow)}
+[data-brand~=aboard] .kitchen h2 i{background:var(--b-yellow)}
+[data-brand~=aboard] .kitchen .btns a{background:var(--b-red);color:var(--b-cream)}
+[data-brand~=aboard] .kitchen .btns a+a{background:transparent;color:var(--b-deep);box-shadow:inset 0 0 0 1.5px var(--b-line-2)}
+[data-brand~=aboard] .kitchen .r,[data-brand~=aboard] .kitchen .empty,[data-brand~=aboard] .kitchen .err,[data-brand~=aboard] .kitchen .skel{background:var(--b-cream)}
+[data-brand~=aboard] .kitchen .bar{background:var(--b-cream-2)}[data-brand~=aboard] .kitchen .bar b{background:var(--b-red)}
+[data-brand~=aboard] .bw{background:linear-gradient(170deg,#4A2302,#2B1300 75%);color:var(--b-cream);box-shadow:var(--b-shadow-up)}
+[data-brand~=aboard] .bw h2 i{background:var(--b-yellow)}
+[data-brand~=aboard] .bw .btns a{background:var(--b-yellow);color:var(--b-deep)}
+[data-brand~=aboard] .bw .btns a+a{background:transparent;color:var(--b-yellow);box-shadow:inset 0 0 0 1.5px var(--b-yellow)}
+[data-brand~=aboard] .bw .bar b{background:linear-gradient(90deg,var(--b-yellow),#F08A24)}
+[data-brand~=aboard] .host{background:linear-gradient(180deg,#B8DCED 0%,#D4EDED 55%,#FDF8DF 100%);box-shadow:var(--b-shadow)}
+[data-brand~=aboard] .host h2 i{background:var(--b-yellow)}
+[data-brand~=aboard] .host .btns a{background:var(--b-red);color:var(--b-cream)}
+[data-brand~=aboard] .host .btns a+a{background:var(--b-paper);color:var(--b-deep)}
+[data-brand~=aboard] .host .r,[data-brand~=aboard] .host .empty,[data-brand~=aboard] .host .err,[data-brand~=aboard] .host .skel{background:rgba(255,253,244,.9)}
+[data-brand~=aboard] .host .bar{background:var(--b-cream-2)}[data-brand~=aboard] .host .bar b{background:#E0461B}
+[data-brand~=aboard] .foot{color:var(--b-brown)}
+
+/* =====================================================================
    MOTION (brand.js) – Arnon approved the feel on 18.12.2026
    ===================================================================== */
 /* press: the tile sinks and leans toward the finger, then springs back */
