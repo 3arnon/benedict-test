@@ -399,7 +399,7 @@ $('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
 /* ארנון, 19.12.2026: סרטון הרכבה לבנדיקטים. כשיש סרטון, הוא מחליף את התמונה ואת מסך ההרכבה של אותה מנה */
 const KVID={ben_salmon:'bv_salmon',ben_avocado:'bv_avocado',ben_bacon:'bv_bacon',ben_florentine:'bv_florentine'};
 /* פנקייק צ'דר בייקון: אין לו תמונה בנתוני השרת, ולכן הסרטון לפי השם באנגלית. הסרטון ביחס 4:3 (ארנון, 19.12.2026: "תתחיל לעבוד על הפנקייק צ'דר אין לו סרטון") */
-const KVN={'Cheddar bacon pancake':'bv_ched'},K43={bv_ched:1};
+const KVN={'Cheddar bacon pancake':'bv_ched'},K43={bv_ched:1,bv_avocado:1};
 function kv(k){return KVID[k.img]||KVN[k.n&&k.n.en]||'';}
 function vidPrune(c){if(c._vp)return;c._vp=1;const ns=c.cards.filter(k=>k.t==='dish'&&kv(k)).map(k=>nmH(k.n));if(ns.length)c.cards=c.cards.filter(k=>!(k.t==='build'&&ns.some(n=>nmH(k.n).indexOf(n)===0)));}
 function dishVideo(v){return '<div class="pvid'+(K43[v]?' t43':'')+'"><video muted playsinline preload="auto" poster="img/v/'+v+(still()?'1':'0')+'.webp" src="img/v/'+v+'.mp4"></video></div>';}
