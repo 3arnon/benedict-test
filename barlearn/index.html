@@ -159,6 +159,9 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 /* build the plate: a drawn scene */
 .scene{display:block;width:100%;height:auto;margin:4px 0 6px;overflow:hidden}
 .scene .L{opacity:0}.scene .L.on{opacity:1}
+.pscene{position:relative;aspect-ratio:1/1;border-radius:16px;background:#3b2a1d}
+.pscene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+.pscene img.L{transition:opacity .7s ease}.pscene img.L.on{opacity:1}
 .scene .L.drop.on{animation:sdrop .65s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes sdrop{from{transform:translateY(-90px);opacity:0}to{transform:none;opacity:1}}
 .scene .L.fade.on{animation:sfade .5s both}@keyframes sfade{from{opacity:0}to{opacity:1}}
@@ -420,7 +423,7 @@ function card(k){
     (B.length&&!R.length?'':'<p class="sub">'+(B.length?'עוד בצלחת':'מה נכנס')+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
     (k.steps&&k.steps.length?'<p class="sub">איך מכינים</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
-  if(k.t==='build')return '<div class="card bld">'+kick+'<h2>בונים: '+tx(k.n)+'</h2>'+sceneHTML(k.layers)+'<button class="btn ghost" id="b-again">לבנות שוב</button></div>';
+  if(k.t==='build')return '<div class="card bld">'+kick+'<h2>בונים: '+tx(k.n)+'</h2>'+(PSTAGE[nmH(k.n)]?photoScene(k.layers,PSTAGE[nmH(k.n)]):sceneHTML(k.layers))+'<button class="btn ghost" id="b-again">לבנות שוב</button></div>';
   return '';
 }
 function quiz(qi){
@@ -514,6 +517,13 @@ function sifter(y){
   h+='<g class="du">'+crumbs(y,['#ffffff','#fbfbfb'],46).replace(/<rect /g,'<rect opacity=".95" ')+'</g>';
   return h;
 }
+/* real step photos, one per build step (Arnon, 18.12.2026) */
+const PSTAGE={'פנקייק קלאסי':'pc'};
+function photoScene(layers,p){let im='',steps='',num=0;
+  layers.forEach((l,i)=>{im+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';
+    if(i===0){steps+='<li data-i="0"><b>✓</b><span>'+tx(l.n)+'</span></li>';return;}
+    num++;steps+='<li data-i="'+i+'"><b>'+num+'</b><span>'+tx(l.n)+'</span>'+(l.q?'<i>'+tx(l.q)+'</i>':'')+'</li>';});
+  return '<div class="scene pscene">'+im+'</div><ol class="bsteps">'+steps+'</ol>';}
 function sceneHTML(layers){
   let yb=258,top=null,body='',steps='',num=0,dish=layers[0]&&layers[0].img;
   const flat=dish==='plate',has=x=>layers.some(l=>l.img===x),fluted=has('maple'),kinder=has('choc');
@@ -563,7 +573,7 @@ function sceneHTML(layers){
     '</defs><rect x="-40" y="190" width="420" height="160" fill="url(#wood)" opacity="0"/>'+body+'</svg><ol class="bsteps">'+steps+'</ol>';
 }
 let stackT=[];
-const DUR={sq:2700,sift:1900,rain:1000,spread:700,fade:500,drop:750};
+const DUR={ps:1400,sq:2700,sift:1900,rain:1000,spread:700,fade:500,drop:750};
 function stack(){
   stackT.forEach(clearTimeout);stackT=[];
   const sc=document.querySelector('.scene');if(!sc)return;
@@ -573,7 +583,7 @@ function stack(){
   Ls.forEach((e,n)=>{
     const i=e.dataset.i,li=items.find(x=>x.dataset.i===i);
     stackT.push(setTimeout(()=>{e.classList.add('on');items.forEach(x=>x.classList.remove('now'));if(li)li.classList.add('on','now');},t));
-    const kind=['sq','sift','rain','spread','fade'].find(c=>e.classList.contains(c))||'drop';
+    const kind=['ps','sq','sift','rain','spread','fade'].find(c=>e.classList.contains(c))||'drop';
     if(!still())t+=DUR[kind];
   });
   stackT.push(setTimeout(()=>items.forEach(x=>x.classList.remove('now')),t+200));
