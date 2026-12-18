@@ -161,7 +161,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Prep unit: a photo of the ingredient on a wooden board, in the empty corner of the recipe card (by the recipe's English name). Arnon, 17.12.2026.
-const PREPIMG={"Pickled onion":"prep_ponion"};
+const PREPIMG={"Hollandaise": "prep_hollandaise", "Tahini": "prep_tahini", "Chipotle aioli": "prep_aioli", "Chili coriander sauce": "prep_chili", "Citrus vinaigrette": "prep_vinaigrette", "Lemon olive oil": "prep_lemonoil", "Chive cream cheese": "prep_chivecream", "Egg batter": "prep_eggbatter", "French toast milk": "prep_ftmilk", "French toast batter": "prep_ftbatter", "Pancake batter": "prep_pancake", "Pickled onion": "prep_ponion", "Fried onion": "prep_friedonion", "Coleslaw": "prep_coleslaw", "Roasted vegetables": "prep_roastveg", "Roasted corn": "prep_corn", "Oven potatoes": "prep_potatoes", "Cooking chickpeas": "prep_chickpeas", "Seasoned chickpeas": "prep_chickseason", "Shakshuka base": "prep_shakbase", "Beef stock": "prep_stock", "Pistachio cream": "prep_pistachio", "Citrus crème fraîche": "prep_cremefraiche", "Apple jam": "prep_applejam", "Whipped cream siphon": "prep_whipped", "Micro croissants": "prep_croissants", "Croque madame (prep)": "prep_croque"};
 
 /* ---------- languages: Hebrew and English are ready; the other four come after Avi approves the Hebrew ---------- */
 const LANGS=[['he','עב',1],['en','EN',1],['ar','عر',0],['th','ไทย',0],['sw','SW',0],['ti','ትግ',0]];
