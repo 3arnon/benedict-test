@@ -279,6 +279,9 @@ h1,h2,p{margin:0}
 @keyframes s-pop{0%{opacity:0;transform:translateY(.7em) scale(.4) rotate(-10deg)}}
 @keyframes s-bang{0%{opacity:0;transform:scale(0) rotate(40deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ארנון, 19.12.2026: חץ אחורה בפינה השמאלית העליונה */
+.backb{position:absolute;top:10px;left:12px;z-index:6;width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #e3d6bd;font:800 22px/1 Assistant,Rubik,sans-serif;color:#3a2a1a;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.hasback{position:relative;padding-top:56px!important}
 </style>
 <link rel="stylesheet" href="../brand.css">
 </head>
@@ -660,7 +663,7 @@ function goHub(){history.pushState({v:'hub'},'');hub();}
 function hub(){
   cur=null;view='hub';
   const B=S.content.bonus,P=B.parts,n=P.filter(c=>S.done[c.id]).length,all=n===P.length,next=P.findIndex(c=>!S.done[c.id]);
-  let h='<button class="x" id="b-back" aria-label="חזרה לכל הפרקים">✕</button><div class="bhero">'+goblet('b')+'<h1>'+tx(B.n)+'</h1><p>'+tx(B.intro)+'</p></div>';
+  let h='<button class="backb" id="b-back" aria-label="חזרה">←</button><div class="bhero">'+goblet('b')+'<h1>'+tx(B.n)+'</h1><p>'+tx(B.intro)+'</p></div>';
   if(S.demo)h+='<p style="text-align:center"><span class="chip">הדגמה למנהלים: ההתקדמות והמבחן לא נשמרים</span></p>';
   h+='<ol class="chs">'+P.map((c,i)=>{
     const d=S.done[c.id];
