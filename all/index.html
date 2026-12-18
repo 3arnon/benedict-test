@@ -142,6 +142,6 @@ if(!SITES.some(s=>okTok(s.t))){
   });
 }
 </script>
-<script>try{sessionStorage.setItem('bzAll',location.href)}catch(e){}</script>
+<script>try{sessionStorage.setItem('bzAll',location.href);SITES.forEach(s=>{if(s.t)sessionStorage.setItem('bzBoard:'+s.board.split('/')[1],new URL(s.board+'?t='+encodeURIComponent(s.t),location.href).href)})}catch(e){}/* ארנון, 19.12.2026: הלוגו בכל דשבורד מחלקה מחזיר לכאן, והלוגו בלומדה מחזיר לדשבורד המחלקה */</script>
 </body>
 </html>
