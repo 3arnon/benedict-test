@@ -161,7 +161,14 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 .scene .L{opacity:0}.scene .L.on{opacity:1}
 .pscene{position:relative;aspect-ratio:1/1;border-radius:16px;background:#3b2a1d}
 .pscene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
-.pscene.dst{margin:0 0 12px}
+.pscene.dst{margin:0 0 12px;overflow:hidden;cursor:pointer}
+.pscene img.dp{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:3}
+.pscene img.dp.fall{animation:dfall .56s cubic-bezier(.35,0,.6,1) both}
+@keyframes dfall{0%{opacity:1;transform:translateY(-105%)}58%{transform:translateY(0)}72%{transform:translateY(-7%)}84%{transform:translateY(0)}92%{transform:translateY(-1.8%)}100%{opacity:1;transform:none}}
+.pscene img.dp.sug{animation:dsug 1s ease-in both}@keyframes dsug{0%,35%{opacity:0}100%{opacity:1}}
+.pscene .snow{position:absolute;inset:0;z-index:4;pointer-events:none}
+.pscene .snow i{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 3px rgba(255,255,255,.9)}
+.pscene .snow.go i{animation:dsnow .75s ease-in both}@keyframes dsnow{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(32vw) translateX(6px)}}
 .pscene img.L{transition:opacity .08s linear}.pscene img.L.on{opacity:1}
 .scene .L.drop.on{animation:sdrop .65s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes sdrop{from{transform:translateY(-90px);opacity:0}to{transform:none;opacity:1}}
@@ -386,7 +393,7 @@ function draw(){
   $('segs').innerHTML=[...Array(nc+nq).keys()].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
   const st=$('stage');
   if(end){st.innerHTML=endCard();wireEnd();}
-  else if(i<nc){st.innerHTML=card(c.cards[i]);if(c.cards[i].t==='build'){stack();$('b-again').onclick=stack;}else if(st.querySelector('.pscene'))stack();}
+  else if(i<nc){st.innerHTML=card(c.cards[i]);if(c.cards[i].t==='build'){stack();$('b-again').onclick=stack;}else{const ds=st.querySelector('.pscene.dst');if(ds){runDish(ds);ds.onclick=()=>runDish(ds);}}}
   else{st.innerHTML=quiz(i-nc);wireQuiz(i-nc);}
   if(!still())st.firstElementChild.classList.add('in');
   $('prev').disabled=i===0;$('prev').style.visibility=end?'hidden':'';
@@ -521,7 +528,26 @@ function sifter(y){
 }
 /* real step photos, one per build step (Arnon, 18.12.2026) */
 const PSTAGE={'פנקייק קלאסי':'pc'},PSTEPS={pc:10};
-function dishStages(k,p){let n=PSTEPS[p]||10,h='';for(let i=0;i<n;i++)h+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';return '<div class="scene pscene dst">'+h+'</div>';}
+/* Arnon, 18.12.2026: each item falls onto the plate and bounces, powdered sugar snows down, and the card stops on the final photo */
+function dishStages(k,p){const n=PSTEPS[p]||10;let h='';
+  for(let i=0;i<n;i++)h+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';
+  for(let i=1;i<n;i++)h+='<img class="dp" data-i="'+i+'" alt="" src="img/s/'+p.replace(/c$/,'d')+i+'.webp">';
+  h+='<div class="snow" aria-hidden="true">'+[...Array(34)].map((_,j)=>'<i style="left:'+(38+((j*37)%38))+'%;animation-delay:'+((j%9)*.05).toFixed(2)+'s;width:'+(3+j%3)+'px;height:'+(3+j%3)+'px"></i>').join('')+'</div>';
+  return '<div class="scene pscene dst" title="לבנות שוב">'+h+'</div>';}
+let dishT=[];
+function runDish(sc){
+  dishT.forEach(clearTimeout);dishT=[];
+  const base=[...sc.querySelectorAll('img.ps')],drops=[...sc.querySelectorAll('img.dp')],snow=sc.querySelector('.snow'),n=base.length;
+  base.forEach(e=>e.classList.remove('on'));drops.forEach(e=>e.classList.remove('fall','sug'));snow.classList.remove('go');
+  if(still()){base[n-1].classList.add('on');return;}
+  base[0].classList.add('on');
+  const GAP=400,FALL=560;let t=250;
+  for(let i=1;i<n;i++){const d=drops[i-1],sugar=i===n-2;
+    dishT.push(setTimeout(()=>{if(sugar){d.classList.add('sug');snow.classList.add('go');}else d.classList.add('fall');},t));
+    dishT.push(setTimeout(()=>{base[i].classList.add('on');},t+(sugar?900:FALL)));
+    dishT.push(setTimeout(()=>{d.classList.remove('fall','sug');},t+(sugar?1100:FALL+120)));
+    t+=sugar?1000:GAP;}
+}
 function photoScene(layers,p){let im='',steps='',num=0;
   layers.forEach((l,i)=>{im+='<img class="L ps" data-i="'+i+'" alt="" src="img/s/'+p+i+'.webp">';
     if(i===0){steps+='<li data-i="0"><b>✓</b><span>'+tx(l.n)+'</span></li>';return;}
