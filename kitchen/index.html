@@ -151,6 +151,7 @@ h1.hey span{color:var(--fire);display:block}
 .modal .box{background:#fff;border-radius:26px;padding:26px 22px;max-width:360px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .modal .em{font-size:54px;display:block}.modal h2{font:900 22px Rubik;margin:6px 0}.modal p{color:var(--muted);font-size:17px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ly,.tg{opacity:1;transform:none}}
+html[data-brand] .card.hero2 .ico.ph,[data-brand] .card.hero2 .dot.ico.ph{display:block!important;background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important}
 </style>
 <link rel="stylesheet" href="../brand.css">
 </head>
@@ -433,11 +434,13 @@ function restIng(k,built){
     return !(w&&words.some(x=>same(x,w)||same(x,w2)));
   });
 }
+/* the opening card of a chapter shows the chapter's first dish: its video's last frame, its photo, or its prep photo (scan for Arnon, 19.12.2026) */
+function heroPic(c){for(const d of c.cards){if(d.t!=='dish')continue;const v=kv(d);if(v)return 'img/v/'+v+'1.webp';if(/^[a-z_]+$/.test(d.img||''))return 'img/d/'+d.img+'.webp';const pi=PREPIMG[d.n&&d.n.en];if(pi)return 'img/d/'+pi+'.webp';}return '';}
 function card(k){
   const u=U(),p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',kick='<span class="kicker">'+tx(cur.c.n)+'</span>';
   const dr='';
-  if(k.t==='hero')return '<div class="card hero2"><div class="dot ico" aria-hidden="true">'+k.e+'</div><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
-  if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
+  if(k.t==='hero'){const ph=heroPic(cur.c);return '<div class="card hero2">'+(ph?'<div class="dot ico ph" aria-hidden="true" style="background-image:url('+ph+')"></div>':'<div class="dot ico" aria-hidden="true">'+k.e+'</div>')+'<h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';}
+  if(k.t==='fact')return '<div class="card fact">'+kick+(k.big?'<span class="big">'+tx(k.big)+'</span>':'')+'<h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
   if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(kv(k)?dishVideo(kv(k)):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2>'+(PREPIMG[k.n&&k.n.en]?'<img class="pth" alt="" src="img/d/'+PREPIMG[k.n.en]+'.webp">':'')+'</div>'+

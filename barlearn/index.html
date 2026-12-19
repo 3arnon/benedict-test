@@ -433,11 +433,11 @@ function restIng(k,built){
 function card(k){
   const p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',kick='<span class="kicker">'+tx(cur.c.n)+'</span>';
   if(k.t==='hero')return '<div class="card hero2">'+(k.vid?dishVideo(k.vid):k.img?'<div class="dot ico ph" aria-hidden="true" style="background-image:url(img/d/'+k.img+'.webp)"></div>':'<div class="dot ico" aria-hidden="true">'+k.e+'</div>')+'<h2>'+tx(k.h)+'</h2>'+p+(k.items?'<ul class="rows hl">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>':'')+'</div>';
-  if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big2">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+'</div>';
+  if(k.t==='fact')return '<div class="card fact">'+kick+(k.big?'<span class="big2">'+tx(k.big)+'</span>':'')+'<h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';
   if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(PVID[nmH(k.n)]?dishVideo(PVID[nmH(k.n)]):PSTAGE[nmH(k.n)]?dishStages(k,PSTAGE[nmH(k.n)]):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
-    (k.glass?'<span class="glass">🥂 כוס: '+tx(k.glass)+'</span>':'')+
+    (k.glass?'<span class="glass">🥂 כוס: '+tx(k.glass)+'</span>':'')+(k.vessel?'<span class="glass">🍽️ מגישים ב'+tx(k.vessel)+'</span>':'')+
     lomdaTabs(B.length&&!R.length?'':'<table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>',
     k.steps&&k.steps.length?'<ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'',B.length?'עוד בצלחת':'מה נכנס','איך מכינים')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
