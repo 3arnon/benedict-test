@@ -426,7 +426,7 @@ function home(){
   let h='<span class="logo" role="img" aria-label="Benedict"></span><h1 class="hello"><span>בוקר טוב,</span><span>'+esc(S.name)+'!</span></h1>'+
     '<p class="lead">'+esc(S.content.sub)+'. בקצב שלך, בלי שעון.</p>';
   if(S.demo)h+='<span class="chip">הדגמה למנהלים: ההתקדמות לא נשמרת</span>';
-  h+='<div class="prog glass"><b>'+(all?'סיימת את כל הפרקים':n?('סיימת '+n+' מתוך '+ch.length+' פרקים'):(ch.length+' פרקים קצרים'))+'</b><small>'+(all?'השמש כבר גבוה בשמיים':n?'השמש עולה איתך מפרק לפרק':'כמה דקות לכל פרק, והשמש עולה איתך')+'</small>'+arc(ch)+'</div>';
+  h+='<div class="prog glass"><b>'+(all?'סיימת את כל הפרקים':n?('סיימת '+n+' מתוך '+ch.length+' פרקים'):(ch.length+' פרקים קצרים'))+'</b><small>'+(all?'השמש כבר גבוה בשמיים':n?'השמש עולה איתך מפרק לפרק':'כמה דקות לכל פרק, והשמש עולה איתך')+'</small>'+arc(ch)+(next>=0?'<button class="go" id="prog-go">'+(n?'ממשיכים: ':'מתחילים: ')+tx(ch[next].n)+' ←</button>':'')+'</div>';
   if(all)h+='<div class="grad glass"><h2>את מוכנה להתלמדות!</h2><p>עברת על הכול. נתראה בדלת, '+esc(S.name)+'.</p></div>';
   h+='<ol class="chs">'+ch.map((c,i)=>{
     const d=S.done[c.id];
@@ -442,6 +442,7 @@ function home(){
   h+='<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
   $('home').innerHTML=h;
   $('home').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  if($('prog-go'))$('prog-go').onclick=()=>open(next);
   if(B)$('bonus-go').onclick=bonusTap;
   tint(HOME_SKY);
   show('s-home');

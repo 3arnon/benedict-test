@@ -673,3 +673,18 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 [data-brand~=host] .mapbox .map{max-height:46vh;max-height:46dvh}
 /* the chosen area chip was white on white */
 [data-brand~=host] .areas button[aria-pressed="true"]{background:#3a2310!important;color:#fdf8df!important;box-shadow:none}
+
+/* one home for the three lomdas (א9, the CEO's scan for Arnon, 19.12.2026):
+   the big "continue" card on top, then the chapters as one full-width list, like the hosting lomda.
+   Each lomda keeps its own colours. */
+[data-brand~=lomda] .grid{grid-template-columns:1fr;gap:10px;margin-top:16px}
+[data-brand~=lomda] .t,[data-brand~=lomda] .t.wide{grid-column:auto;min-height:78px;padding:15px 104px 15px 16px;padding-inline-start:78px;padding-inline-end:104px;display:flex;flex-direction:column;justify-content:center}
+[data-brand~=lomda] .t::before{top:50%;inset-inline-start:16px;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--b-cream-2);font:400 21px/1 var(--b-display)}
+[data-brand~=lomda] .t.nt::before{background:rgba(253,248,223,.12)}
+[data-brand~=lomda] .t small{margin-top:3px}
+[data-brand~=lomda] .t .stk,[data-brand~=bar] .t .tag{top:50%;inset-inline-end:14px;transform:translateY(-50%)}
+[data-brand~=lomda] .t .ic{display:none}
+[data-brand~=lomda] .t:hover{transform:translateY(-1px)}
+[data-brand~=lomda] .t .b-ic-lock{top:50%;transform:translateY(-50%)}
+[data-brand~=host] .prog .go{display:inline-block;margin-top:12px;background:var(--b-red);color:var(--b-cream);font:700 16px var(--b-font);border-radius:var(--b-pill);padding:10px 22px;letter-spacing:.02em;box-shadow:var(--b-shadow)}
+[data-brand~=host] .prog .go:active{transform:scale(.97)}
