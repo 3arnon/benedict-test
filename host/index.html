@@ -492,7 +492,7 @@ const himg=k=>HIMG[String(k.h||'')]||null,thumbs=a=>'<div class="thumbs n'+Math.
 function card(k,idx){
   const p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',im=cur.c&&/^d\d$/.test(cur.c.id||'')?himg(k):null;
   const kick='<span class="kicker">'+tx(cur.c.n)+'</span>'+(im&&k.t!=='hero'?thumbs(im):'');
-  if(k.t==='hero')return '<div class="card glass hero">'+(im?'<div class="ico ph" aria-hidden="true" style="background-image:url(../barlearn/img/d/'+im[0]+'.webp)"></div>':'<div class="ico" aria-hidden="true">'+k.e+'</div>')+'<h2>'+tx(k.h)+'</h2>'+p+'</div>';
+  if(k.t==='hero')return '<div class="card glass hero'+(k.img?' wph':'')+'">'+(k.img?'<img class="hph" alt="" src="img/'+k.img+'.webp">':im?'<div class="ico ph" aria-hidden="true" style="background-image:url(../barlearn/img/d/'+im[0]+'.webp)"></div>':'<div class="ico" aria-hidden="true">'+k.e+'</div>')+'<h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='fact'){const L=k.big.length,fs=L<=6?92:L<=10?70:L<=13?56:46;return '<div class="card glass fact">'+kick+'<span class="big" style="font-size:min('+fs+'px,'+(Math.round(128/L*10)/10)+'vw)">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+'</div>';}
   if(k.t==='list')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2>'+rows(k.items,k.items.length>5?'tight':'')+p+'</div>';
   if(k.t==='steps')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows '+(k.items.length>5?'tight':'')+'">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';

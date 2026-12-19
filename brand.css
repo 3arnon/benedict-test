@@ -688,3 +688,6 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 [data-brand~=lomda] .t .b-ic-lock{top:50%;transform:translateY(-50%)}
 [data-brand~=host] .prog .go{display:inline-block;margin-top:12px;background:var(--b-red);color:var(--b-cream);font:700 16px var(--b-font);border-radius:var(--b-pill);padding:10px 22px;letter-spacing:.02em;box-shadow:var(--b-shadow)}
 [data-brand~=host] .prog .go:active{transform:scale(.97)}
+
+/* opener photos in the hosting lomda (א2, 19.12.2026) */
+[data-brand~=host] .card.hero .hph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:0 0 18px;box-shadow:0 8px 20px rgba(70,32,0,.14)}
