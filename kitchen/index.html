@@ -160,12 +160,13 @@ h1.hey span{color:var(--fire);display:block}
 <section class="screen" id="s-err"><div class="center"><div class="panel"><h1 id="err-t">אין חיבור כרגע</h1><p id="err-p">כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
 <section class="screen" id="s-home"><div class="wrap" id="home"></div></section>
 <section class="screen" id="s-story">
-  <div class="bar-top"><div class="row"><button class="x" id="close" aria-label="close">✕</button><div class="segs" id="segs"></div></div></div>
+  <div class="bar-top"><div class="row"><button class="x" id="close" aria-label="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="segs" id="segs"></div></div></div>
   <div class="stage" id="stage"></div>
   <div class="bar"><button class="btn ghost" id="prev"></button><button class="btn" id="next"></button></div>
 </section>
 <section class="screen" id="s-plate"><div class="wrap" id="plate"></div></section>
 <noscript><p style="padding:30px;text-align:center">צריך להפעיל JavaScript בדפדפן.</p></noscript>
+<script src="../all/ux.js"></script>
 <script src="loader.js"></script>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
@@ -321,7 +322,7 @@ function home(){
   cur=null;view='home';UNIT=null;
   const C=S.content,ch=C.chapters,n=ch.filter(c=>S.done[c.id]).length,next=ch.findIndex(c=>!S.done[c.id]),u=U();
   const first=String(S.name).split(' ')[0],sk=streak();
-  let h='<div class="top">'+langBar()+(sk?'<div class="streak">'+u.streak(sk)+'</div>':'')+'<h1 class="hey">'+u.hey+'<span>'+esc(first)+'!</span></h1>'+(S.demo?'<span class="chip">'+u.demo+'</span>':'')+(u.mt?'<p class="mt">'+esc(u.mt)+'</p>':'')+'</div>';
+  let h='<div class="top">'+langBar()+(sk?'<div class="streak">'+u.streak(sk)+'</div>':'')+'<h1 class="hey">'+u.hey+'<span>'+esc(first)+'!</span></h1>'+(S.demo?'<span class="chip">'+u.demo+'</span>'+(S.content.draft?'<span class="draft">'+tx(S.content.draft)+'</span>':''):'')+(u.mt?'<p class="mt">'+esc(u.mt)+'</p>':'')+'</div>';
   /* the big card: the next chapter, or the first open line when all chapters are done */
   const openUnit=C.units.find(x=>S.units[x.id]==='open');
   if(next>=0){
@@ -335,7 +336,7 @@ function home(){
     return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
     C.units.map(x=>{const st=S.units[x.id]||'locked',lk=st!=='open',uc=x.chapters||[],ud=uc.filter(c=>S.done[c.id]).length;
     return '<button class="t'+(lk?' lk':'')+(x.id==='check'?' dark':'')+'" data-u="'+x.id+'" style="--c:'+x.color+'">'+(!lk&&uc.length?'<span class="stk'+(ud<uc.length?' go':'')+'">'+ud+'/'+uc.length+'</span>':'')+tx(x.n)+(lk?' '+u.locked:'')+'<small>'+tx(x.s)+'</small><span class="dot ic" aria-hidden="true">'+x.e+'</span></button>';}).join('')+'</div>';
-  h+='<p class="foot">'+u.foot+'</p><p class="credit">'+u.credit+'</p>';
+  h+='<p class="foot">'+u.foot+'</p>';
   $('home').innerHTML=h;
   wireLang($('home'),home);
   $('home').querySelectorAll('.t[data-c]').forEach(b=>b.onclick=()=>open(+b.dataset.c));
@@ -412,7 +413,7 @@ $('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
 /* ארנון, 19.12.2026: סרטון הרכבה לבנדיקטים. כשיש סרטון, הוא מחליף את התמונה ואת מסך ההרכבה של אותה מנה */
 const KVID={ben_salmon:'bv_salmon',ben_avocado:'bv_avocado',ben_bacon:'bv_bacon',ben_florentine:'bv_florentine'};
 /* פנקייק צ'דר בייקון: אין לו תמונה בנתוני השרת, ולכן הסרטון לפי השם באנגלית. הסרטון ביחס 4:3 (ארנון, 19.12.2026: "תתחיל לעבוד על הפנקייק צ'דר אין לו סרטון") */
-const KVN={'Cheddar bacon pancake':'bv_ched','Eggs crispy chicken':'bv_micrispy','Smash burger':'bv_smash','Mushroom Philly':'bv_miphilly','Crispy chicken':'bv_crispy','Kids burger':'bv_kidsburger','Kids crispy chicken':'bv_kidscrispy','Croque madame':'bv_croque','Salmon bagel':'bv_bagelsalmon',"Avocado bagel":'bv_bagelavo',"Green goods salad":'bv_migreen',"Caesar salad":'bv_caesar',"Sausages with Caesar":'bv_sausages',"Israeli breakfast":'bv_israeli',"Rösti":'bv_rosti',"Little ones' breakfast":'bv_kidsbf',"Classic steak and egg":'bv_steak',"Camembert brûlée":'bv_camembert',"Brioche steak and egg":'bv_steakbrioche',"Shakshuka":'bv_shakshuka',"French toast":'bv_french',"Philly":'bv_philly',"English breakfast":'bv_english',"Brunch burger":'bv_brunch',"Mexican avocado salad":'bv_mexican',"Greek salad":'bv_greek'},K43={bv_ched:1,bv_micrispy:1,bv_smash:1,bv_miphilly:1,bv_crispy:1,bv_kidsburger:1,bv_kidscrispy:1,bv_croque:1,bv_bagelsalmon:1,bv_avocado:1,bv_bagelavo:1,bv_migreen:1,bv_caesar:1,bv_sausages:1,bv_israeli:1,bv_rosti:1,bv_kidsbf:1,bv_steak:1,bv_camembert:1,bv_steakbrioche:1,bv_shakshuka:1,bv_french:1,bv_philly:1,bv_english:1,bv_brunch:1,bv_mexican:1,bv_greek:1};
+const KVN={'Cheddar bacon pancake':'bv_ched','Eggs crispy chicken':'bv_micrispy','Smash burger':'bv_smash','Mushroom Philly':'bv_miphilly','Crispy chicken':'bv_crispy','Kids burger':'bv_kidsburger','Kids crispy chicken':'bv_kidscrispy','Croque madame':'bv_croque','Salmon bagel':'bv_bagelsalmon',"Avocado bagel":'bv_bagelavo',"Green goods salad":'bv_migreen',"Caesar salad":'bv_caesar',"Sausages with Caesar":'bv_sausages',"Israeli breakfast":'bv_israeli',"Rösti":'bv_rosti',"Little ones' breakfast":'bv_kidsbf',"Classic steak and egg":'bv_steak',"Camembert brûlée":'bv_camembert',"Brioche steak and egg":'bv_steakbrioche',"Shakshuka":'bv_shakshuka',"French toast":'bv_french',"Philly":'bv_philly',"English breakfast":'bv_english',"Brunch burger":'bv_brunch',"Mexican avocado salad":'bv_mexican',"Greek salad":'bv_greek'},K43={bv_salmon:1,bv_bacon:1,bv_florentine:1,bv_ched:1,bv_micrispy:1,bv_smash:1,bv_miphilly:1,bv_crispy:1,bv_kidsburger:1,bv_kidscrispy:1,bv_croque:1,bv_bagelsalmon:1,bv_avocado:1,bv_bagelavo:1,bv_migreen:1,bv_caesar:1,bv_sausages:1,bv_israeli:1,bv_rosti:1,bv_kidsbf:1,bv_steak:1,bv_camembert:1,bv_steakbrioche:1,bv_shakshuka:1,bv_french:1,bv_philly:1,bv_english:1,bv_brunch:1,bv_mexican:1,bv_greek:1};
 function kv(k){return KVID[k.img]||KVN[k.n&&k.n.en]||'';}
 function vidPrune(c){if(c._vp)return;c._vp=1;const ns=c.cards.filter(k=>k.t==='dish'&&kv(k)).map(k=>nmH(k.n));if(ns.length)c.cards=c.cards.filter(k=>!(k.t==='build'&&ns.some(n=>nmH(k.n).indexOf(n)===0)));}
 function dishVideo(v){return '<div class="pvid'+(K43[v]?' t43':'')+'"><video muted playsinline preload="auto" poster="img/v/'+v+(still()?'1':'0')+'.webp" src="img/v/'+v+'.mp4"></video></div>';}
@@ -434,14 +435,14 @@ function restIng(k,built){
 }
 function card(k){
   const u=U(),p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',kick='<span class="kicker">'+tx(cur.c.n)+'</span>';
-  const dr=(S.demo&&S.content.draft)?'<span class="draft">'+tx(S.content.draft)+'</span>':'';
+  const dr='';
   if(k.t==='hero')return '<div class="card hero2"><div class="dot ico" aria-hidden="true">'+k.e+'</div><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='fact')return '<div class="card fact">'+kick+'<span class="big">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+dr+'</div>';
   if(k.t==='list')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ul class="rows">'+k.items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>'+p+dr+'</div>';
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+dr+'</div>';
   if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(kv(k)?dishVideo(kv(k)):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh"><span class="em" aria-hidden="true">'+k.e+'</span><h2>'+tx(k.n)+'</h2>'+(PREPIMG[k.n&&k.n.en]?'<img class="pth" alt="" src="img/d/'+PREPIMG[k.n.en]+'.webp">':'')+'</div>'+
-    (B.length&&!R.length?'':'<p class="sub">'+(B.length?u.also:u.ing)+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
-    (k.steps&&k.steps.length?'<p class="sub">'+u.how+'</p><ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'')+
+    lomdaTabs(B.length&&!R.length?'':'<table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>',
+    k.steps&&k.steps.length?'<ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'',B.length?u.also:u.ing,u.how)+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
   if(k.t==='build')return '<div class="card bld">'+kick+'<h2>'+esc(u.buildOf(L(k.n)))+'</h2>'+stageHTML(k.layers)+'<button class="btn ghost" id="b-again">'+u.replay+'</button></div>';
   if(k.t==='say')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><div class="say">'+k.yes.map(s=>'<div class="b"><small>'+u.yes+'</small>'+tx(s)+'</div>').join('')+k.no.map(s=>'<div class="b no"><small>'+u.no+'</small><s>'+tx(s)+'</s></div>').join('')+'</div>'+p+dr+'</div>';

@@ -284,6 +284,7 @@ h1,h2,p{margin:0}
 .hasback{position:relative;padding-top:56px!important}
 </style>
 <link rel="stylesheet" href="../brand.css">
+<script src="../all/ux.js"></script>
 </head>
 <body data-brand="deck host">
 
@@ -299,7 +300,7 @@ h1,h2,p{margin:0}
 <section class="screen" id="s-bonus"><div class="wrap" id="bonus"></div></section>
 <section class="screen" id="s-story">
   <i class="sun" aria-hidden="true"></i>
-  <div class="top"><button class="x" id="close" aria-label="חזרה לכל הפרקים">✕</button><div class="segs" id="segs"></div></div>
+  <div class="top"><button class="x" id="close" aria-label="חזרה לכל הפרקים"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="segs" id="segs"></div></div>
   <div class="stage" id="stage"></div>
   <div class="bar"><button class="btn ghost" id="prev">הקודם</button><button class="btn" id="next">הבא</button></div>
 </section>
@@ -484,10 +485,13 @@ $('next').onclick=()=>{const t=cur.c.cards.length+cur.c.quiz.length;if(cur.i<t){
 $('prev').onclick=()=>{if(cur.i>0){cur.i--;draw();}};
 
 function rows(items,cls){return '<ul class="rows '+(cls||'')+'">'+items.map(it=>'<li><span class="e" aria-hidden="true">'+it[0]+'</span><span>'+tx(it[1])+'</span></li>').join('')+'</ul>';}
+/* בונוס השתייה: התמונות של אותם משקאות מלומדת הבר (סריקת המנכ"ל לארנון, 19.12.2026) */
+const HIMG={'שתייה טובה מתחילה בהצעה טובה':['dr_aperol'],'קוראים את השולחן':['dr_hafuch','dr_hotchoc','dr_mimosa','dr_jasmine'],'הקפה שלנו':['dr_cortado'],'משקאות הקפה':['dr_hafuch','dr_cortado','dr_americano'],'תה ושוקו':['dr_hotchoc'],'שדרוגים ששווה להציע':['dr_marsh','dr_hotchoc'],'סחוט במקום':['dr_orange'],'קפה קר ושוקו קר':['dr_icedcoffee','dr_icedchoc','dr_icedamericano'],'מוקטיילים: חגיגי, בלי אלכוהול':['dr_jasmine','dr_passion','dr_frappe'],'קוקטייל מוכרים בטעם':['dr_hugo'],'קלילים, לפתיחה ולאורך הארוחה':['dr_mimosa','dr_hugo','dr_garibaldi','dr_eastside','dr_clover'],'עם אופי':['dr_margarita','dr_espmartini'],'בירות':['dr_beerb','dr_beera','dr_beerc']};
+const himg=k=>HIMG[String(k.h||'')]||null,thumbs=a=>'<div class="thumbs n'+Math.min(a.length,3)+'">'+a.slice(0,3).map(x=>'<img alt="" loading="lazy" src="../barlearn/img/d/'+x+'.webp">').join('')+'</div>';
 function card(k,idx){
-  const p=k.p?'<p class="p">'+tx(k.p)+'</p>':'';
-  const kick='<span class="kicker">'+tx(cur.c.n)+'</span>';
-  if(k.t==='hero')return '<div class="card glass hero"><div class="ico" aria-hidden="true">'+k.e+'</div><h2>'+tx(k.h)+'</h2>'+p+'</div>';
+  const p=k.p?'<p class="p">'+tx(k.p)+'</p>':'',im=cur.c&&/^d\d$/.test(cur.c.id||'')?himg(k):null;
+  const kick='<span class="kicker">'+tx(cur.c.n)+'</span>'+(im&&k.t!=='hero'?thumbs(im):'');
+  if(k.t==='hero')return '<div class="card glass hero">'+(im?'<div class="ico ph" aria-hidden="true" style="background-image:url(../barlearn/img/d/'+im[0]+'.webp)"></div>':'<div class="ico" aria-hidden="true">'+k.e+'</div>')+'<h2>'+tx(k.h)+'</h2>'+p+'</div>';
   if(k.t==='fact'){const L=k.big.length,fs=L<=6?92:L<=10?70:L<=13?56:46;return '<div class="card glass fact">'+kick+'<span class="big" style="font-size:min('+fs+'px,'+(Math.round(128/L*10)/10)+'vw)">'+tx(k.big)+'</span><h2>'+tx(k.h)+'</h2>'+p+'</div>';}
   if(k.t==='list')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2>'+rows(k.items,k.items.length>5?'tight':'')+p+'</div>';
   if(k.t==='steps')return '<div class="card glass">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows '+(k.items.length>5?'tight':'')+'">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';

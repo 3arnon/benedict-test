@@ -217,11 +217,12 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 <section class="screen" id="s-err"><div class="center"><div class="panel"><h1>אין חיבור כרגע</h1><p>כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
 <section class="screen" id="s-home"><div class="wrap" id="home"></div></section>
 <section class="screen" id="s-story">
-  <div class="bar-top"><div class="row"><button class="x" id="close" aria-label="סגירה">✕</button><div class="segs" id="segs"></div></div></div>
+  <div class="bar-top"><div class="row"><button class="x" id="close" aria-label="סגירה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="segs" id="segs"></div></div></div>
   <div class="stage" id="stage"></div>
   <div class="bar"><button class="btn ghost" id="prev">הקודם</button><button class="btn" id="next">הבא</button></div>
 </section>
 <noscript><p style="padding:30px;text-align:center">צריך להפעיל JavaScript בדפדפן.</p></noscript>
+<script src="../all/ux.js"></script>
 <script src="../kitchen/loader.js"></script>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
@@ -437,8 +438,8 @@ function card(k){
   if(k.t==='steps')return '<div class="card">'+kick+'<h2>'+tx(k.h)+'</h2><ol class="rows">'+k.items.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+p+'</div>';
   if(k.t==='dish'){const B=builtFor(k),R=B.length?restIng(k,B):(k.ing||[]);return '<div class="card">'+kick+(PVID[nmH(k.n)]?dishVideo(PVID[nmH(k.n)]):PSTAGE[nmH(k.n)]?dishStages(k,PSTAGE[nmH(k.n)]):/^[a-z_]+$/.test(k.img||'')?'<img class="dimg" alt="" src="img/d/'+k.img+'.webp">':'')+'<div class="dh">'+(/^bb\d+$/.test(k.th||'')?'<img class="th" alt="" src="img/d/'+k.th+'.webp">':'<span class="em" aria-hidden="true">'+k.e+'</span>')+'<h2>'+tx(k.n)+'</h2></div>'+
     (k.glass?'<span class="glass">🥂 כוס: '+tx(k.glass)+'</span>':'')+
-    (B.length&&!R.length?'':'<p class="sub">'+(B.length?'עוד בצלחת':'מה נכנס')+'</p><table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>')+
-    (k.steps&&k.steps.length?(PVID[nmH(k.n)]?'<details class="how"><summary class="sub">איך מכינים ▾</summary>':'<p class="sub">איך מכינים</p>')+'<ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>'+(PVID[nmH(k.n)]?'</details>':''):'')+
+    lomdaTabs(B.length&&!R.length?'':'<table class="ing">'+R.map(r=>'<tr><td>'+tx(r[0])+'</td><td class="q">'+tx(r[1])+'</td></tr>').join('')+'</table>',
+    k.steps&&k.steps.length?'<ol class="rows">'+k.steps.map((s,n)=>'<li><span class="n">'+(n+1)+'</span><span>'+tx(s)+'</span></li>').join('')+'</ol>':'',B.length?'עוד בצלחת':'מה נכנס','איך מכינים')+
     p+(S.demo&&k.note?'<span class="note">'+tx(k.note)+'</span>':'')+'</div>';}
   if(k.t==='build')return '<div class="card bld">'+kick+'<h2>בונים: '+tx(k.n)+'</h2>'+(PSTAGE[nmH(k.n)]?photoScene(k.layers,PSTAGE[nmH(k.n)]):sceneHTML(k.layers))+'<button class="btn ghost" id="b-again">לבנות שוב</button></div>';
   return '';
@@ -542,7 +543,7 @@ const PSTAGE={'פנקייק קלאסי':'pc'},PSTEPS={pc:10};
 /* Arnon, 18.12.2026: "ג'מיני, תכין את כל הפנקייקים". Every pancake card plays its own Gemini video, with the Benedict leaf on the plate */
 const PVID={'פנקייק קלאסי':'pv_classic','פנקייק אוכמניות ושוקולד לבן':'pv_blueb','פנקייק פיסטוק ושוקולד לבן':'pv_pist','פנקייק קינדר':'pv_kinder','פנקייק קרמל בננות':'pv_caramel','קורטדו':'dv_cortado',"מאצ'ה לאטה":'dv_matchalatte','קפה קר':'dv_icedcoffee','אפרול ספריץ':'dv_aperol'},PHVID={'hot/h3':'dv_hafuch','cold/c1':'dv_limonana'};
 /* סרטונים חדשים מ-Flow יוצאים ביחס 4:3 (ארנון, 19.12.2026: בלי זום, ובלי הכיתוב על הצלחת) */
-const P43={pv_classic:1,pv_kinder:1,dv_cortado:1,dv_matchalatte:1,dv_icedcoffee:1,dv_aperol:1,dv_hafuch:1,dv_limonana:1};
+const P43={pv_blueb:1,pv_pist:1,pv_caramel:1,pv_classic:1,pv_kinder:1,dv_cortado:1,dv_matchalatte:1,dv_icedcoffee:1,dv_aperol:1,dv_hafuch:1,dv_limonana:1};
 function dishVideo(v){return '<div class="pvid'+(P43[v]?' t43':'')+'" title="לראות שוב"><video muted playsinline preload="auto" poster="img/s/'+v+(still()?'1':'0')+'.webp" src="img/s/'+v+'.mp4"></video></div>';}
 function runVid(w){const v=w.querySelector('video');if(!v)return;if(still()){v.removeAttribute('src');return;}try{v.currentTime=0;}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{});}
 function dishStages(k,p){const n=PSTEPS[p]||10;let h='';

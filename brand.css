@@ -632,3 +632,44 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 /* loading screen on a dark page (bar board): cream wordmark and line */
 [data-brand~=bboard] .cl-wm{background:#FCF3C7}[data-brand~=bboard] .cl-ln{color:#FCF3C7;opacity:.85}
 [data-brand~=bboard] .cl-lf{background:linear-gradient(180deg,#C2454C,#8E242A)}
+
+/* ---------- 19.12.2026: fixes from the CEO's page-by-page scan for Arnon ---------- */
+/* a text card sits in the middle of the screen, not glued to the top (א1) */
+[data-brand~=lomda] #s-story .stage{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px)}
+[data-brand~=lomda] #s-story .stage>.card{width:100%}
+[data-brand~=deck] .card.short h2{font-size:31px;line-height:1.18}
+[data-brand~=deck] .card.short .p{font-size:20px;line-height:1.55}
+[data-brand~=deck] .card.short .rows li{font-size:19px}
+/* home tiles: visible within a second (א8) */
+[data-brand~=lomda] .t{animation-duration:.3s}
+[data-brand~=lomda] .t:nth-child(n+2){animation-delay:.03s}[data-brand~=lomda] .t:nth-child(n+4){animation-delay:.06s}[data-brand~=lomda] .t:nth-child(n+7){animation-delay:.09s}
+/* one back arrow everywhere: the chapter's close button looks like the brown arrow of the line page (א15) */
+[data-brand~=deck] #close.x{width:44px;height:44px;flex:none;border-radius:50%;padding:0;border:0;background:#4a2c17!important;color:#fdf6e0!important;display:grid;place-items:center;box-shadow:0 3px 8px rgba(74,44,23,.3)!important}
+[dir=ltr] #close.x svg{transform:scaleX(-1)}
+/* card counter next to the segments (א13) */
+[data-brand~=deck] .cnt{flex:none;min-width:54px;text-align:center;font:600 12px/1 var(--b-font,Rubik);color:var(--b-brown,#5b4632);white-space:nowrap}
+[data-brand~=bar].night .cnt,[data-brand~=host] #s-story:is(.barn,.night) .cnt{color:var(--b-cream,#fdf8df)}
+/* every video in 4:3, and a replay sign when it stops (א4, א5) */
+[data-brand~=deck] .pvid{aspect-ratio:4/3}
+[data-brand~=deck] .pvid.ended::after{content:"";position:absolute;inset-inline-end:10px;bottom:10px;width:42px;height:42px;border-radius:50%;pointer-events:none;
+  background:rgba(40,22,8,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fdf6e0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7'/%3E%3Cpath d='M3 4v5h5'/%3E%3C/svg%3E") center/22px no-repeat}
+/* dish card: two tabs under the video, so the card stays short (א3) */
+[data-brand~=deck] .tabs{display:flex;gap:4px;padding:4px;margin:6px 0 12px;border-radius:999px;background:var(--b-cream-2,#f3efe2)}
+[data-brand~=deck] .tabs button{flex:1;border-radius:999px;padding:9px 8px;font:700 15px var(--b-font,Rubik);color:var(--b-brown,#5b4632);background:none}
+[data-brand~=deck] .tabs button[aria-selected=true]{background:var(--b-paper,#fff);color:var(--b-deep,#2a1608);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+[data-brand~=bar].night .tabs{background:rgba(253,248,223,.08)}
+[data-brand~=bar].night .tabs button{color:rgba(253,248,223,.75)}
+[data-brand~=bar].night .tabs button[aria-selected=true]{background:rgba(253,248,223,.16);color:var(--b-cream,#fdf8df);box-shadow:none}
+/* hosting, drinks bonus: photos of the same drinks from the bar lomda */
+[data-brand~=host] .thumbs{display:grid;gap:6px;margin:4px 0 12px}
+[data-brand~=host] .thumbs.n1{grid-template-columns:1fr}[data-brand~=host] .thumbs.n2{grid-template-columns:1fr 1fr}[data-brand~=host] .thumbs.n3{grid-template-columns:repeat(3,1fr)}
+[data-brand~=host] .thumbs img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:rgba(0,0,0,.08)}
+[data-brand~=host] .thumbs.n1 img{aspect-ratio:16/10}
+[data-brand~=host] .card.hero .ico.ph{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;font-size:0}
+/* hosting map of areas: the chips scroll in one row and the map is a little lower, so nothing hides behind the buttons */
+[data-brand~=host] .areas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+[data-brand~=host] .areas::-webkit-scrollbar{display:none}
+[data-brand~=host] .areas button{flex:none;white-space:nowrap}
+[data-brand~=host] .mapbox .map{max-height:46vh;max-height:46dvh}
+/* the chosen area chip was white on white */
+[data-brand~=host] .areas button[aria-pressed="true"]{background:#3a2310!important;color:#fdf8df!important;box-shadow:none}

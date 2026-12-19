@@ -18,7 +18,7 @@
   var clean = raw.replace(/[​-‏‪-‮⁦-⁩﻿\s"'”“׳״:;,.)(\]\[]/g, '');
   var lower = clean.toLowerCase();
   var target = null;
-  var pages = ['host/board/', 'host/', 'kitchen/board/', 'kitchen/', 'bar/'];
+  var pages = ['host/board/', 'host/', 'kitchen/board/', 'kitchen/', 'barlearn/board/', 'barlearn/', 'bar/', 'all/'];
   var rest = lower.indexOf(base) === 0 ? lower.slice(base.length) : lower.replace(/^\/+/, '');
   for (var i = 0; i < pages.length; i++) {
     var p = pages[i].replace(/\/$/, '');
