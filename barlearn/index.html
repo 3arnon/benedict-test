@@ -115,6 +115,7 @@ body.night .kicker{background:var(--gold);color:#1a1205}
 .card.hero2{text-align:center;padding-top:30px}
 .card.hero2 .ico{width:110px;height:110px;font-size:54px;margin:0 auto 14px;background:var(--cc,var(--hl));border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .card.hero2 .ico.ph{width:220px;height:220px;background-size:cover;background-position:center 45%}
+html[data-brand] .card.hero2 .ico.ph,[data-brand] .card.hero2 .dot.ico.ph{display:block!important;background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important}
 .card.fact{text-align:center}
 .card.fact .big2{display:block;font:900 64px/1 Rubik;color:var(--cc,var(--hl));margin:8px 0 6px;direction:ltr;unicode-bidi:isolate}
 body.night .card.fact .big2{color:var(--gold)}
@@ -297,7 +298,7 @@ $('retry').onclick=boot;
 
 /* ---------- order of the course: the intro, then each open unit, chapter after chapter ---------- */
 /* Arnon, 18.12.2026: a dish with step photos builds itself on its own card, so its separate build card is dropped */
-const UNITS=()=>{const u=S.content.units;if(!S._pf){S._pf=1;u.forEach(x=>(x.chapters||[]).forEach(c=>{c.cards=c.cards.filter(k=>!(k.t==='build'&&(PSTAGE[nmH(k.n)]||PVID[nmH(k.n)])));/* ארנון, 19.12.2026: כשיש סרטון, ההרכבה והמתכון בעמוד אחד */}));}return u;};
+const UNITS=()=>{const u=S.content.units;if(!S._pf){S._pf=1;u.forEach(x=>(x.chapters||[]).forEach(c=>{c.cards=c.cards.filter(k=>!(k.t==='build'&&(PSTAGE[nmH(k.n)]||PVID[nmH(k.n)])));c.cards.forEach(k=>{if(k.img)return;const im=k.t==='dish'?PIMG[nmH(k.n)]:k.t==='hero'?PHERO[x.id+'/'+c.id]:0;if(im)k.img=im;});/* ארנון, 19.12.2026: תמונות לכל המשקאות *//* ארנון, 19.12.2026: כשיש סרטון, ההרכבה והמתכון בעמוד אחד */}));}return u;};
 const unitOpen=u=>S.units[u.id]==='open'||S.demo;
 function nextUp(){
   for(let i=0;i<S.content.chapters.length;i++)if(!S.done[S.content.chapters[i].id])return {u:null,ci:i,c:S.content.chapters[i]};
@@ -534,6 +535,7 @@ function sifter(y){
   return h;
 }
 /* real step photos, one per build step (Arnon, 18.12.2026) */
+const PIMG={"עוגת נמסיס": "dr_nemesis", "עוגת גבינה": "dr_cheesecake", "כדור גלידה": "dr_icecream", "קפה קר": "dr_icedcoffee", "שוקו קר": "dr_icedchoc", "אמריקנו קר": "dr_icedamericano", "מאצ'ה קרה": "dr_matcha", "מאצ'ה לאטה": "dr_matchalatte", "מאצ'ה שוקולד לבן": "dr_matchawhite", "ג'סמין קולר": "dr_jasmine", "פסיפלורה פיז": "dr_passion", "פראפה": "dr_frappe", "קורטדו": "dr_cortado", "אמריקנו": "dr_americano", "שוקו חם": "dr_hotchoc", "שוקו מרשמלו": "dr_marsh", "אסטרייה": "dr_beera", "טובורג": "dr_beerb", "שקמה אייל ענברי": "dr_beerc", "מימוזה קלאסית": "dr_mimosa", "אפרול ספריץ": "dr_aperol", "הוגו ספריץ": "dr_hugo", "מרגריטה טקילה מנגו": "dr_margarita", "גריבלדי": "dr_garibaldi", "איסט סייד": "dr_eastside", "אספרסו מרטיני": "dr_espmartini", "קלובר קלאב": "dr_clover", "באץ' מרגריטה (ליטר אחד)": "dr_margarita", "באץ' איסט סייד (ליטר אחד)": "dr_eastside", "באץ' אספרסו מרטיני (ליטר אחד)": "dr_espmartini", "באץ' קלובר קלאב (ליטר אחד)": "dr_clover", "באץ' הוגו (ליטר אחד)": "dr_hugo", "באץ' פראפה": "dr_frappe"},PHERO={"pan/p4": "dr_nemesis", "cold/c2": "dr_icedcoffee", "cold/c3": "dr_matchalatte", "cold/c4": "dr_passion", "hot/h1": "dr_cortado", "hot/h4": "dr_hotchoc", "alc/a1": "dr_beerc", "alc/a4": "dr_aperol", "adv/x3": "dr_espmartini", "adv/x4": "dr_clover"};
 const PSTAGE={'פנקייק קלאסי':'pc'},PSTEPS={pc:10};
 /* Arnon, 18.12.2026: each item falls onto the plate and bounces, powdered sugar snows down, and the card stops on the final photo */
 /* Arnon, 18.12.2026: "קח את של גמיני, נראה פשוט מעולה". The classic pancake card plays the Gemini video and stops on its last frame */
