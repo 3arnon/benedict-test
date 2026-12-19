@@ -459,9 +459,12 @@ function wireQuiz(qi){
     $('next').textContent=qi===cur.c.quiz.length-1?'לסיום הפרק':'הבא';
   });
 }
+/* a chapter counts as done from two thirds of the questions right (scan for Arnon, 19.12.2026). Below that nothing is sent, so the managers' boards are unchanged */
+const NEED=t=>Math.ceil(t*2/3);
 function finish(){
   if(cur.sent)return;cur.sent=true;
   const ok=cur.ans.filter(a=>a&&a.ok).length,tot=cur.c.quiz.length,id=cur.c.id;
+  if(ok<NEED(tot)&&!S.done[id]){markDay();return;}
   S.done[id]=[S.done[id]?Math.max(S.done[id][0],ok):ok,tot];
   const st=store();st.d=S.done;if(!LOCAL&&!S.demo)st.q=(st.q||[]).concat([[id,ok]]);save(st);markDay();
   flush();
@@ -469,6 +472,7 @@ function finish(){
 function endCard(){
   const ok=cur.ans.filter(a=>a&&a.ok).length,tot=cur.c.quiz.length,ch=LIST();
   const nxt=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]),perfect=ok===tot;
+  if(!S.done[cur.c.id])return '<div class="card end"><div class="disc" aria-hidden="true">'+ok+'/'+tot+'</div><h2>כמעט! עוד סיבוב על השאלות</h2><p class="p">ענית נכון על '+ok+' מתוך '+tot+'. כדי לסיים את הפרק צריך '+NEED(tot)+' תשובות נכונות.</p><div class="col"><button class="btn" id="e-again">לנסות שוב את השאלות</button><button class="btn ghost" id="e-home">'+(UNIT?'לכל הפרקים':'לבר')+'</button></div></div>';
   return '<div class="card end"><div class="disc" aria-hidden="true">'+ok+'/'+tot+'</div><h2>'+(perfect?'הפרק הושלם, בלי טעות!':'הפרק הושלם')+'</h2><p class="p">ענית נכון על '+ok+' מתוך '+tot+'.</p><div class="col">'+
     (nxt>=0?'<button class="btn" id="e-next">לפרק הבא: '+tx(ch[nxt].n)+'</button>':'')+
     (perfect?'':'<button class="btn ghost" id="e-again">לנסות שוב את השאלות</button>')+
