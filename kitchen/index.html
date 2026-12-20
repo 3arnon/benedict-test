@@ -305,7 +305,7 @@ async function boot(){
     let r;
     if(LOCAL){
       const c=await fetch('../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json());
-      const st={cold:'soon',hot:'locked',check:'locked',prep:'locked',special:'open'};(QS.get('open')||'').split(',').forEach(k=>{if(st[k])st[k]='open';});
+      const st={cold:'soon',hot:'locked',check:'locked',prep:'locked',special:'open',platter:'locked'};(QS.get('open')||'').split(',').forEach(k=>{if(st[k])st[k]='open';});
       r={ok:true,name:QS.get('n')||'מוחמד',demo:QS.get('demo')!=='0',done:{},units:st,content:c};
     }else{
       if(!/^[A-Za-z0-9-]{6,40}$/.test(TOKEN)){show('s-bad');return;}
