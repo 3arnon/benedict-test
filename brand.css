@@ -468,6 +468,9 @@ body[data-brand~=board]{font-family:var(--b-font);-webkit-font-smoothing:antiali
 [data-brand~=board] :is(.p,.btn,.btns a,.go,.sun){transition:transform .18s var(--b-ease),box-shadow var(--b-t) var(--b-ease),background var(--b-t) var(--b-ease)}
 [data-brand~=board] :is(.p,.btn,.btns a):active{transform:scale(.985)}
 [data-brand~=board] .b-top{display:block;width:120px;height:52px;margin:0 auto 6px;background:var(--b-logo) center/contain no-repeat}
+/* "BILU" under the wordmark, like on the main dashboard (Arnon, 21.12.2026: "ושיהיה רשום בנדיקט בילו כמו בשאר המקומות") */
+[data-brand~=board] :is(.b-top,.logo){height:68px;background-size:120px 52px;background-position:center top}
+[data-brand~=board] :is(.b-top,.logo)::after{content:"BILU";display:block;padding-top:52px;text-align:center;text-indent:.26em;font:600 12px/1 var(--b-font);letter-spacing:.26em;color:var(--b-brown)}
 
 /* kitchen dashboard (cream) */
 body[data-brand~=kboard]{--ink:var(--b-deep);--fire:var(--b-red);--gold:#C98A00;--muted:var(--b-brown);background:var(--b-cream);color:var(--b-deep)}
