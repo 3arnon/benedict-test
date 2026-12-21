@@ -485,7 +485,7 @@ body[data-brand~=kboard]{--ink:var(--b-deep);--fire:var(--b-red);--gold:#C98A00;
 [data-brand~=kboard] .pan{background:var(--b-yellow);border-color:var(--b-paper);box-shadow:0 6px 16px rgba(70,32,0,.18);animation:none}
 [data-brand~=kboard] .go svg text{fill:var(--b-red);font-family:var(--b-font)}
 /* the way into the lomda is on the left, like the sun on the hosts' board (Arnon, 21.12.2026) */
-[data-brand~=kboard] .head .go{order:1;margin-inline-end:-14px}[data-brand~=kboard] .head>div{flex:1;min-width:0}
+[data-brand~=board] .head .go{order:1;margin-inline-end:-14px}[data-brand~=board] .head>div{flex:1;min-width:0}
 [data-brand~=kboard] .chip{background:var(--b-deep);color:var(--b-cream);font:700 12px var(--b-font)}
 [data-brand~=kboard] .fix{background:var(--b-cream-2);border:1px solid var(--b-line);color:var(--b-deep)}
 [data-brand~=kboard] .cnt b{font:400 34px/1 var(--b-display)}
