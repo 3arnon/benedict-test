@@ -68,6 +68,10 @@
 [data-brand~=lomda] .lang button[aria-pressed=true]{background:var(--b-deep);color:var(--b-cream)}
 [data-brand~=lomda] .lang button.soon{opacity:.4}
 
+/* Kitchen home: the logo sits level with the language button, not below it (Arnon, 21.12.2026: "צריך לעלות הכל למעלה קצת") */
+@media (min-width:350px){[data-brand~=kitchen] #home .top:has(> .tl){padding-top:0}}
+[data-brand~=kitchen] #home h1.hey{margin-top:14px}
+
 /* greeting */
 [data-brand~=lomda] h1.hey{font:800 34px/1.05 var(--b-font);color:var(--b-deep);margin-top:22px;letter-spacing:-.5px}
 [data-brand~=lomda] h1.hey span{display:inline;color:var(--b-red);margin-inline-start:.25em}
@@ -109,7 +113,7 @@
 [data-brand~=lomda] .uh{flex-direction:column;text-align:center;gap:2px;margin:8px 0 18px}
 [data-brand~=lomda] .uh h1{font:800 30px/1.1 var(--b-font);color:var(--b-deep)}
 [data-brand~=lomda] .uh small{font:500 14px var(--b-font);color:var(--b-brown)}
-[data-brand~=lomda] #home .draft{display:table;margin:-8px auto 16px;background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
+[data-brand~=lomda] #home .draft{display:table;margin:6px auto 4px;background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
 
 /* buttons: the site's red pill, and a brown outline pill */
 [data-brand~=lomda] .btn{background:var(--b-red);color:var(--b-cream);font:700 17px var(--b-font);letter-spacing:.03em;border-radius:var(--b-pill);padding:14px 22px;box-shadow:none;
@@ -480,6 +484,8 @@ body[data-brand~=kboard]{--ink:var(--b-deep);--fire:var(--b-red);--gold:#C98A00;
 [data-brand~=kboard] .sub{color:var(--b-brown)}
 [data-brand~=kboard] .pan{background:var(--b-yellow);border-color:var(--b-paper);box-shadow:0 6px 16px rgba(70,32,0,.18);animation:none}
 [data-brand~=kboard] .go svg text{fill:var(--b-red);font-family:var(--b-font)}
+/* the way into the lomda is on the left, like the sun on the hosts' board (Arnon, 21.12.2026) */
+[data-brand~=kboard] .head .go{order:1;margin-inline-end:-14px}[data-brand~=kboard] .head>div{flex:1;min-width:0}
 [data-brand~=kboard] .chip{background:var(--b-deep);color:var(--b-cream);font:700 12px var(--b-font)}
 [data-brand~=kboard] .fix{background:var(--b-cream-2);border:1px solid var(--b-line);color:var(--b-deep)}
 [data-brand~=kboard] .cnt b{font:400 34px/1 var(--b-display)}
