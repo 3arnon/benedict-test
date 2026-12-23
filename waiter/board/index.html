@@ -151,7 +151,7 @@ function draw(R){
       '<div class="bar"><i style="width:'+Math.round(n/Math.max(1,sc.length)*100)+'%"></i></div>'+
       '<div class="dots">'+R.units.map(unitChip).join('')+(R.exams||[]).map(exChip).join('')+'</div>'+
       '<p class="last">'+ago(p.last,R.now)+' · '+n+' מתוך '+sc.length+' פרקים פתוחים</p>'+
-      '<ul class="det"><h3>שלבי השירות</h3>'+R.chapters.map(row).join('')+R.units.filter(u=>p.units[u.id]==='open').map(u=>'<h3>'+u.e+' '+esc(he(u.n))+'</h3>'+u.ch.map(row).join('')).join('')+'</ul></button>';
+      '<ul class="det"><h3>הפרקים</h3>'+R.chapters.map(row).join('')+R.units.filter(u=>p.units[u.id]==='open').map(u=>'<h3>'+u.e+' '+esc(he(u.n))+'</h3>'+u.ch.map(row).join('')).join('')+'</ul></button>';
   });
   h+='<h2 class="sec">איך מוסיפים מלצר</h2><div class="how">כותבים לביצי בקבוצה "פלור +" את השם, והוא מכין קישור אישי. פרק האלרגנים נעול עד שאבי מאשר את התוכן.</div>';
   h+='<button class="btn" id="rf">רענון</button><p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
