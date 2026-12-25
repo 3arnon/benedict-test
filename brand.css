@@ -717,3 +717,8 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 [data-brand~=bar] .l span.mn{display:inline;font:inherit}
 /* the closed allergens tile carries an instruction, so it stays fully readable */
 [data-brand~=waiter] .t.lk{opacity:1!important}
+/* hosts, the dark drinks chapters: words and marks that sat dark on dark or light on light */
+[data-brand~=host] #s-story:is(.barn,.night) .card .p,[data-brand~=host] #s-story:is(.barn,.night) .card p{color:rgba(253,248,223,.88)}
+[data-brand~=host] #s-story:is(.barn,.night) .card .chat .g,[data-brand~=host] #s-story:is(.barn,.night) .card .chat .g .who{color:var(--b-deep)}
+[data-brand~=host] #s-story:is(.barn,.night) .opts.lock .opt.ok .m{background:#3E7B3A;color:#fff}
+[data-brand~=host] #s-story:is(.barn,.night) .opts.lock .opt.no .m{background:var(--b-red);color:#fff}
