@@ -91,7 +91,8 @@
     function usable(b) { return b && !b.disabled && b.style.display !== 'none' && b.style.visibility !== 'hidden'; }
     area.addEventListener('pointerdown', function (e) {
       if (e.button > 0 || e.pointerType === 'mouse') return;   /* fingers only; a mouse keeps the buttons */
-      if (e.target.closest('button,a,input,textarea,select,[data-noswipe]')) return;
+      var hit = e.target.closest('button,a,input,textarea,select,[data-noswipe]');
+      if (hit && !(hit.tagName === 'BUTTON' && stage.contains(hit))) return;   /* a button inside the card (a dish photo with a video, a tab, an answer) takes both: a tap presses it, a sideways pull turns the card */
       card = stage.firstElementChild; if (!card) return;
       on = true; lock = null; sx = e.clientX; sy = e.clientY; dx = 0; rtl = rtlOf(stage); pid = e.pointerId;
     });
