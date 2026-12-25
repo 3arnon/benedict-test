@@ -157,8 +157,8 @@ html[data-brand] .card.hero2 .ico.ph,[data-brand] .card.hero2 .dot.ico.ph{displa
 </head>
 <body data-brand="lomda deck kitchen">
 <section class="screen on" id="s-load"><div class="center"><div id="chef-ld"></div><p id="load-t">רגע, מדליקים את הפס…</p></div></section>
-<section class="screen" id="s-bad"><div class="center"><div class="panel"><h1 id="bad-t">הקישור לא נפתח</h1><p id="bad-p">כדאי לבקש מאבי קישור חדש.</p></div></div></section>
-<section class="screen" id="s-err"><div class="center"><div class="panel"><h1 id="err-t">אין חיבור כרגע</h1><p id="err-p">כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
+<section class="screen" id="s-bad"><div class="center"><div class="panel"><h1 id="bad-t">הקישור לא נפתח</h1><p id="bad-p"></p><p class="stuck" id="bad-s"></p></div></div></section>
+<section class="screen" id="s-err"><div class="center"><div class="panel"><h1 id="err-t">אין חיבור כרגע</h1><p id="err-p">כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p><p class="stuck" id="err-s"></p></div></div></section>
 <section class="screen" id="s-home"><div class="wrap" id="home"></div></section>
 <section class="screen" id="s-story">
   <div class="bar-top"><div class="row"><button class="x" id="close" aria-label="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="segs" id="segs"></div></div></div>
@@ -184,56 +184,62 @@ const PREPIMG={"Hollandaise": "prep_hollandaise", "Tahini": "prep_tahini", "Chip
 const LANGS=[['he','עב',1],['en','EN',1],['ar','عر',1],['th','ไทย',1],['sw','SW',1],['ti','ትግ',1]];
 const RTL={he:1,ar:1};
 const UI={
- he:{load:'רגע, מדליקים את הפס…',bad:'הקישור לא נפתח',badp:'כדאי לבקש מאבי קישור חדש.',err:'אין חיבור כרגע',errp:'כדאי לבדוק את האינטרנט ולנסות שוב.',retry:'לנסות שוב',
+ he:{load:'רגע, מדליקים את הפס…',bad:'הקישור לא נפתח',badp:'ייתכן שהוא לא הועתק עד הסוף. פותחים אותו שוב מההודעה המקורית.',err:'אין חיבור כרגע',errp:'כדאי לבדוק את האינטרנט ולנסות שוב.',retry:'לנסות שוב',
   hey:'יאללה',streak:d=>'🔥 '+d+(d===1?' יום':' ימים')+' ברצף',demo:'הדגמה למנהלים: ההתקדמות לא נשמרת',go:'ממשיכים',start:'מתחילים',
   heroOf:(n,t)=>n+' מתוך '+t+' פרקים',allDone:'סיימת את הפרקים הפתוחים',allDoneS:'הפס הבא נפתח אצל אבי',done:'✓ הושלם',next:'הבא בתור',locked:'🔒',
   prev:'הקודם',nextB:'הבא',toQuiz:'לשאלות',finishB:'לסיום הפרק',qOf:(i,n)=>'שאלה '+i+' מתוך '+n,good:'בדיוק!',almost:'כמעט. התשובה הנכונה מסומנת',
   yes:'✓ אומרים',no:'✕ לא אומרים',endOk:'הפרק הושלם, בלי טעות!',endS:'הפרק הושלם',near:'כמעט! עוד סיבוב על השאלות',need:n=>'כדי לסיים את הפרק צריך '+n+' תשובות נכונות.',score:(o,t)=>'ענית נכון על '+o+' מתוך '+t+'.',again:'לנסות שוב את השאלות',
   toNext:n=>'לפרק הבא: '+n,home:'לכל הפרקים',got:'הבנתי',soon:'התרגום בדרך',soonP:'השפה הזו תיפתח אחרי שאבי יאשר את התוכן בעברית.',
   peek:'הצצה למנהלים: מנה לדוגמה',peekLine:'הצצה למנהלים: הפס כולו',ing:'מה נכנס',how:'איך מכינים',also:'עוד בצלחת',lines:'לכל הפרקים',plateS:'שכבה אחרי שכבה, עם הכמויות',buildOf:n=>'בונים: '+n,close:'סגירה',build:'בונים את הצלחת',replay:'לבנות שוב',back:'חזרה',
+  mn:m=>m+' דק׳',lead:(k,m,a)=>(a?k+' פרקים קצרים, בערך ':k===1?'נשאר פרק אחד, בערך ':'נשארו '+k+' פרקים, בערך ')+m+' דקות. לומדים בקצב שלך, ואפשר לעצור בין פרק לפרק.',stuck:'נתקעתם? פונים לאבי, או עונים לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.',
   foot:'ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו',credit:'צילומי חומרי הגלם זמניים, עד שאבי יצלם במטבח. לחם: Rainer Zenz, CC BY-SA 3.0. שאר התמונות: Pexels.'},
- en:{load:'One moment, lighting the line…',bad:'This link did not open',badp:'Ask Avi for a new link.',err:'No connection right now',errp:'Check your internet and try again.',retry:'Try again',
+ en:{load:'One moment, lighting the line…',bad:'This link did not open',badp:'It may not have been copied to the end. Open it again from the original message.',err:'No connection right now',errp:'Check your internet and try again.',retry:'Try again',
   hey:"Let's go",streak:d=>'🔥 '+d+(d===1?' day':' days')+' in a row',demo:'Manager demo: progress is not saved',go:'Continue',start:'Start',
   heroOf:(n,t)=>n+' of '+t+' chapters',allDone:'You finished the open chapters',allDoneS:'Avi opens the next line',done:'✓ Done',next:'Up next',locked:'🔒',
   prev:'Back',nextB:'Next',toQuiz:'To the questions',finishB:'Finish chapter',qOf:(i,n)=>'Question '+i+' of '+n,good:'Exactly!',almost:'Almost. The right answer is marked',
   yes:'✓ Say',no:"✕ Don't say",endOk:'Chapter done, no mistakes!',endS:'Chapter done',near:'Almost! One more round of the questions',need:n=>'You need '+n+' correct answers to finish the chapter.',score:(o,t)=>'You got '+o+' of '+t+' right.',again:'Try the questions again',
   toNext:n=>'Next chapter: '+n,home:'All chapters',got:'Got it',soon:'Translation on its way',soonP:'This language opens after Avi approves the Hebrew content.',
   peek:'Manager preview: a sample dish',peekLine:'Manager preview: the whole line',ing:'What goes in',how:'How to make it',also:'Also on the plate',lines:'All chapters',plateS:'Layer by layer, with the amounts',buildOf:n=>'Build it: '+n,close:'Close',build:'Build the plate',replay:'Build again',back:'Back',
+  mn:m=>m+' min',lead:(k,m,a)=>(a?k+' short chapters, about ':k===1?'One chapter left, about ':k+' chapters left, about ')+m+' minutes. Learn at your own pace, and stop between chapters if you need to.',stuck:'Stuck? Ask Avi, or reply to Bitzi on WhatsApp, in the chat where you got the link.',
   foot:"Bitzi, Benedict Bilu's digital training manager",credit:'Ingredient photos are temporary until Avi takes photos in the kitchen. Bread: Rainer Zenz, CC BY-SA 3.0. Other photos: Pexels.'},
- ar:{load:'لحظة، نُشعل الخط…',bad:'الرابط لم يُفتح',badp:'اطلب من آفي رابطًا جديدًا.',err:'لا يوجد اتصال الآن',errp:'افحص الإنترنت وحاول مرة أخرى.',retry:'حاول مرة أخرى',
+ ar:{load:'لحظة، نُشعل الخط…',bad:'الرابط لم يُفتح',badp:'ربما لم يُنسخ الرابط كاملًا. افتحه مرة أخرى من الرسالة الأصلية.',err:'لا يوجد اتصال الآن',errp:'افحص الإنترنت وحاول مرة أخرى.',retry:'حاول مرة أخرى',
   hey:'يلا',streak:d=>'🔥 '+d+(d===1?' يوم':' أيام')+' متتالية',demo:'عرض للمديرين: التقدم لا يُحفظ',go:'نكمل',start:'نبدأ',
   heroOf:(n,t)=>n+' من '+t+' فصول',allDone:'أنهيت الفصول المفتوحة',allDoneS:'آفي يفتح الخط التالي',done:'✓ تم',next:'التالي',locked:'🔒',
   prev:'السابق',nextB:'التالي',toQuiz:'إلى الأسئلة',finishB:'إنهاء الفصل',qOf:(i,n)=>'سؤال '+i+' من '+n,good:'بالضبط!',almost:'تقريبًا. الإجابة الصحيحة مُعلَّمة',
   yes:'✓ نقول',no:'✕ لا نقول',endOk:'انتهى الفصل بدون أخطاء!',endS:'انتهى الفصل',near:'اقتربت! جولة أخرى على الأسئلة',need:n=>'تحتاج إلى '+n+' إجابات صحيحة لإنهاء الفصل.',score:(o,t)=>'أجبت بشكل صحيح على '+o+' من '+t+'.',again:'جرّب الأسئلة مرة أخرى',
   toNext:n=>'الفصل التالي: '+n,home:'كل الفصول',got:'فهمت',soon:'الترجمة في الطريق',soonP:'هذه اللغة ستُفتح قريبًا.',
   peek:'لمحة للمديرين: طبق كمثال',peekLine:'لمحة للمديرين: الخط كله',ing:'ماذا يدخل',how:'طريقة التحضير',also:'أيضًا في الصحن',lines:'كل الفصول',plateS:'طبقة بعد طبقة، مع الكميات',buildOf:n=>'نبني: '+n,close:'إغلاق',build:'نبني الصحن',replay:'نبني مرة أخرى',back:'رجوع',
+  mn:m=>m+' د',lead:(k,m,a)=>(a?'عدد الفصول القصيرة: ':'الفصول المتبقية: ')+k+'. الوقت حوالي '+m+' دقيقة. تعلّم على راحتك، ويمكنك التوقف بين فصل وآخر.',stuck:'واجهت مشكلة؟ اسأل آفي، أو ردّ على بيتسي في واتساب، في المحادثة التي وصلك فيها الرابط.',
   foot:'بيتسي، مدير التدريب الرقمي في بنديكت بيلو',credit:'صور المكونات مؤقتة حتى يصوّر آفي في المطبخ. الخبز: Rainer Zenz، CC BY-SA 3.0. باقي الصور: Pexels.',
   mt:'هذه الترجمة آلية. إذا كان شيء غير واضح، اسأل آفي أو اقرأ بالعبرية.'},
- th:{load:'รอสักครู่ กำลังเปิดไลน์…',bad:'ลิงก์เปิดไม่ได้',badp:'ขอลิงก์ใหม่จากอาวี',err:'ไม่มีการเชื่อมต่อตอนนี้',errp:'ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',retry:'ลองอีกครั้ง',
+ th:{load:'รอสักครู่ กำลังเปิดไลน์…',bad:'ลิงก์เปิดไม่ได้',badp:'ลิงก์อาจคัดลอกมาไม่ครบ ลองเปิดอีกครั้งจากข้อความเดิม',err:'ไม่มีการเชื่อมต่อตอนนี้',errp:'ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',retry:'ลองอีกครั้ง',
   hey:'ไปกันเลย',streak:d=>'🔥 ติดต่อกัน '+d+' วัน',demo:'ตัวอย่างสำหรับผู้จัดการ: ไม่บันทึกความคืบหน้า',go:'ทำต่อ',start:'เริ่ม',
   heroOf:(n,t)=>n+' จาก '+t+' บท',allDone:'คุณเรียนบทที่เปิดอยู่ครบแล้ว',allDoneS:'อาวีจะเปิดไลน์ถัดไป',done:'✓ เสร็จแล้ว',next:'ถัดไป',locked:'🔒',
   prev:'ก่อนหน้า',nextB:'ถัดไป',toQuiz:'ไปที่คำถาม',finishB:'จบบทนี้',qOf:(i,n)=>'คำถาม '+i+' จาก '+n,good:'ถูกต้อง!',almost:'เกือบแล้ว คำตอบที่ถูกมีเครื่องหมายไว้',
   yes:'✓ พูด',no:'✕ ไม่พูด',endOk:'จบบทแล้ว ไม่มีผิดเลย!',endS:'จบบทแล้ว',near:'เกือบแล้ว! ลองทำคำถามอีกรอบ',need:n=>'ต้องตอบถูก '+n+' ข้อเพื่อจบบทนี้',score:(o,t)=>'คุณตอบถูก '+o+' จาก '+t+' ข้อ',again:'ลองทำคำถามอีกครั้ง',
   toNext:n=>'บทถัดไป: '+n,home:'ทุกบท',got:'เข้าใจแล้ว',soon:'กำลังแปล',soonP:'ภาษานี้จะเปิดเร็วๆ นี้',
   peek:'ดูตัวอย่างสำหรับผู้จัดการ: จานตัวอย่าง',peekLine:'ดูตัวอย่างสำหรับผู้จัดการ: ทั้งไลน์',ing:'ส่วนผสม',how:'วิธีทำ',also:'มีในจานด้วย',lines:'ทุกบท',plateS:'ทีละชั้น พร้อมปริมาณ',buildOf:n=>'ประกอบ: '+n,close:'ปิด',build:'ประกอบจาน',replay:'ประกอบอีกครั้ง',back:'กลับ',
+  mn:m=>m+' นาที',lead:(k,m,a)=>(a?'บทสั้น ๆ '+k+' บท':'เหลืออีก '+k+' บท')+' ประมาณ '+m+' นาที เรียนตามจังหวะของคุณ และพักระหว่างบทได้',stuck:'ติดปัญหาไหม ถามอาวี หรือตอบบิตซีใน WhatsApp ในแชตที่ได้รับลิงก์',
   foot:'บิตซี ผู้จัดการการฝึกงานดิจิทัลของเบเนดิกต์ บิลู',credit:'รูปวัตถุดิบเป็นรูปชั่วคราว จนกว่าอาวีจะถ่ายในครัว ขนมปัง: Rainer Zenz, CC BY-SA 3.0 รูปอื่นๆ: Pexels',
   mt:'คำแปลนี้แปลด้วยเครื่อง ถ้ามีอะไรไม่ชัดเจน ให้ถามอาวีหรืออ่านภาษาฮีบรู'},
- sw:{load:'Subiri kidogo, tunawasha laini…',bad:'Kiungo hiki hakikufunguka',badp:'Mwombe Avi kiungo kipya.',err:'Hakuna mtandao sasa hivi',errp:'Angalia intaneti yako kisha ujaribu tena.',retry:'Jaribu tena',
+ sw:{load:'Subiri kidogo, tunawasha laini…',bad:'Kiungo hiki hakikufunguka',badp:'Huenda hakikunakiliwa chote. Kifungue tena kutoka kwenye ujumbe wa awali.',err:'Hakuna mtandao sasa hivi',errp:'Angalia intaneti yako kisha ujaribu tena.',retry:'Jaribu tena',
   hey:'Twende',streak:d=>'🔥 Siku '+d+' mfululizo',demo:'Onyesho kwa mameneja: maendeleo hayahifadhiwi',go:'Endelea',start:'Anza',
   heroOf:(n,t)=>'Sura '+n+' kati ya '+t,allDone:'Umemaliza sura zilizo wazi',allDoneS:'Avi atafungua laini inayofuata',done:'✓ Imekamilika',next:'Inayofuata',locked:'🔒',
   prev:'Nyuma',nextB:'Mbele',toQuiz:'Kwenda kwenye maswali',finishB:'Maliza sura',qOf:(i,n)=>'Swali '+i+' kati ya '+n,good:'Sawa kabisa!',almost:'Karibu. Jibu sahihi limewekwa alama',
   yes:'✓ Tunasema',no:'✕ Hatusemi',endOk:'Sura imekamilika, bila kosa!',endS:'Sura imekamilika',near:'Karibu! Raundi moja zaidi ya maswali',need:n=>'Unahitaji majibu '+n+' sahihi ili kumaliza sura.',score:(o,t)=>'Umepata sahihi '+o+' kati ya '+t+'.',again:'Jaribu maswali tena',
   toNext:n=>'Sura inayofuata: '+n,home:'Sura zote',got:'Nimeelewa',soon:'Tafsiri inakuja',soonP:'Lugha hii itafunguliwa hivi karibuni.',
   peek:'Muhtasari kwa mameneja: mfano wa mlo',peekLine:'Muhtasari kwa mameneja: laini nzima',ing:'Kinachoingia',how:'Jinsi ya kutengeneza',also:'Pia kwenye sahani',lines:'Sura zote',plateS:'Tabaka kwa tabaka, pamoja na vipimo',buildOf:n=>'Tengeneza: '+n,close:'Funga',build:'Tengeneza sahani',replay:'Tengeneza tena',back:'Rudi',
+  mn:m=>'dak. '+m,lead:(k,m,a)=>(a?'Sura fupi: ':'Sura zilizobaki: ')+k+'. Muda: takriban dakika '+m+'. Jifunze kwa kasi yako, na unaweza kupumzika kati ya sura.',stuck:'Umekwama? Muulize Avi, au mjibu Bitzi kwenye WhatsApp, katika mazungumzo ulikopata kiungo.',
   foot:'Bitzi, meneja wa mafunzo wa kidijitali wa Benedict Bilu',credit:'Picha za viungo ni za muda, hadi Avi apige picha jikoni. Mkate: Rainer Zenz, CC BY-SA 3.0. Picha nyingine: Pexels.',
   mt:'Tafsiri hii imefanywa na mashine. Kitu kikiwa hakieleweki, muulize Avi au soma kwa Kiebrania.'},
- ti:{load:'ሓንሳብ ጽናሕ፡ መስመር ነብርህ ኣለና…',bad:'እዚ ሊንክ ኣይተኸፍተን',badp:'ካብ ኣቪ ሓድሽ ሊንክ ሕተት።',err:'ሕጂ ኢንተርነት የለን',errp:'ኢንተርነትካ ኣረጋግጽ እሞ ደጊምካ ፈትን።',retry:'ደጊምካ ፈትን',
+ ti:{load:'ሓንሳብ ጽናሕ፡ መስመር ነብርህ ኣለና…',bad:'እዚ ሊንክ ኣይተኸፍተን',badp:'ምናልባት ሊንክ ምሉእ ኣይተቐድሐን ይኸውን። ካብቲ ናይ መጀመርታ መልእኽቲ ደጊምካ ክፈቶ።',err:'ሕጂ ኢንተርነት የለን',errp:'ኢንተርነትካ ኣረጋግጽ እሞ ደጊምካ ፈትን።',retry:'ደጊምካ ፈትን',
   hey:'ንኺድ',streak:d=>'🔥 '+d+' መዓልቲ ብተኸታታሊ',demo:'ንኣመሓደርቲ ዝኸውን ምርኣይ፡ ምዕባለ ኣይዕቀብን',go:'ቀጽል',start:'ጀምር',
   heroOf:(n,t)=>n+' ካብ '+t+' ምዕራፋት',allDone:'ዝተኸፍቱ ምዕራፋት ወዲእካ',allDoneS:'ኣቪ ዝቕጽል መስመር ይኸፍት',done:'✓ ተዛዚሙ',next:'ዝቕጽል',locked:'🔒',
   prev:'ንድሕሪት',nextB:'ንቕድሚት',toQuiz:'ናብ ሕቶታት',finishB:'ምዕራፍ ወድእ',qOf:(i,n)=>'ሕቶ '+i+' ካብ '+n,good:'ልክዕ!',almost:'ቀሪብካ። ቅኑዕ መልሲ ተመልኪቱ ኣሎ',
   yes:'✓ ንብል',no:'✕ ኣይንብልን',endOk:'ምዕራፍ ተዛዚሙ፡ ብዘይ ጌጋ!',endS:'ምዕራፍ ተዛዚሙ',near:'ቀሪብካ! ሓደ ዙር ተወሳኺ ኣብ ሕቶታት',need:n=>'ነዚ ምዕራፍ ንምዝዛም '+n+' ቅኑዕ መልስታት የድልየካ።',score:(o,t)=>'ካብ '+t+' '+o+' ብቕኑዕ መሊስካ።',again:'ሕቶታት ደጊምካ ፈትን',
   toNext:n=>'ዝቕጽል ምዕራፍ: '+n,home:'ኩሎም ምዕራፋት',got:'ተረዲኡኒ',soon:'ትርጉም ኣብ መንገዲ እዩ',soonP:'እዚ ቋንቋ ቀልጢፉ ክኽፈት እዩ።',
   peek:'ንኣመሓደርቲ፡ ኣብነት ምግቢ',peekLine:'ንኣመሓደርቲ፡ ምሉእ መስመር',ing:'ዝኣቱ',how:'ከመይ ይዳሎ',also:'ኣብ ሸሓኒ ድማ',lines:'ኩሎም ምዕራፋት',plateS:'ደርቢ ብደርቢ፡ ምስ መጠናት',buildOf:n=>'ንሃንጽ: '+n,close:'ዕጾ',build:'ሸሓኒ ንሃንጽ',replay:'ደጊምና ንሃንጽ',back:'ተመለስ',
+  mn:m=>m+' ደቒ',lead:(k,m,a)=>(a?'ሓጸርቲ ምዕራፋት: ':'ዝተረፉ ምዕራፋት: ')+k+'። ግዜ: ኣስታት '+m+' ደቒ። ብናትካ ፍጥነት ተማሃር፡ ኣብ መንጎ ምዕራፋት ከተዕርፍ ትኽእል ኢኻ።',stuck:'ጸገም ኣጋጢሙካ? ንኣቪ ሕተት፡ ወይ ንቢጺ ኣብ ዋትስኣፕ መልስ ሃብ፡ ኣብቲ ሊንክ ዝመጸሉ ዝርርብ።',
   foot:'ቢጺ፡ ዲጂታላዊ ኣመሓዳሪ ስልጠና ናይ ቤነዲክት ቢሉ',credit:'ስእልታት ኣቑሑ ግዝያዊ እዮም፡ ኣቪ ኣብ ክሽነ ክሳብ ዘስእሎም። ባኒ: Rainer Zenz, CC BY-SA 3.0። ካልኦት ስእልታት: Pexels።',
   mt:'እዚ ትርጉም ብማሽን እዩ ተሰሪሑ። ዘይንጹር እንተሎ ንኣቪ ሕተት ወይ ብዕብራይስጢ ኣንብብ።'}
 };
@@ -245,7 +251,7 @@ const tx=v=>esc(L(v));
 function setLang(l){
   LANG=l;try{localStorage.setItem('bk:lang',l);}catch(e){}
   document.documentElement.lang=l;document.documentElement.dir=RTL[l]?'rtl':'ltr';
-  ['load','bad','err'].forEach(k=>{$(k+'-t').textContent=U()[k];});$('bad-p').textContent=U().badp;$('err-p').textContent=U().errp;$('retry').textContent=U().retry;
+  ['load','bad','err'].forEach(k=>{$(k+'-t').textContent=U()[k];});$('bad-p').textContent=U().badp;$('err-p').textContent=U().errp;$('bad-s').textContent=$('err-s').textContent=U().stuck;$('retry').textContent=U().retry;
 }
 function langBar(back){
   const cur=(LANGS.find(l=>l[0]===LANG)||LANGS[0])[1];
@@ -319,25 +325,27 @@ async function boot(){
 $('retry').onclick=boot;
 
 /* ---------- home: the line is on fire ---------- */
+/* the opening line: how many open chapters are left, and how long they take together */
+function leadK(){const a=S.content.chapters.concat(...S.content.units.filter(x=>S.units[x.id]==='open').map(x=>x.chapters||[])),l=a.filter(c=>!S.done[c.id]);return l.length?'<p class="lead">'+esc(U().lead(l.length,minAll(l),l.length===a.length))+'</p>':'';}
 function home(){
   cur=null;view='home';UNIT=null;
   const C=S.content,ch=C.chapters,n=ch.filter(c=>S.done[c.id]).length,next=ch.findIndex(c=>!S.done[c.id]),u=U();
   const first=String(S.name).split(' ')[0],sk=streak();
-  let h='<div class="top">'+langBar()+(sk?'<div class="streak">'+u.streak(sk)+'</div>':'')+'<h1 class="hey">'+u.hey+'<span>'+esc(first)+'!</span></h1>'+(S.demo?'<span class="chip">'+u.demo+'</span>'+(S.content.draft?'<span class="draft">'+tx(S.content.draft)+'</span>':''):'')+(u.mt?'<p class="mt">'+esc(u.mt)+'</p>':'')+'</div>';
+  let h='<div class="top">'+langBar()+(sk?'<div class="streak">'+u.streak(sk)+'</div>':'')+'<h1 class="hey">'+u.hey+'<span>'+esc(first)+'!</span></h1>'+leadK()+(S.demo?'<span class="chip">'+u.demo+'</span>'+(S.content.draft?'<span class="draft">'+tx(S.content.draft)+'</span>':''):'')+(u.mt?'<p class="mt">'+esc(u.mt)+'</p>':'')+'</div>';
   /* the big card: the next chapter, or the first open line when all chapters are done */
   const openUnit=C.units.find(x=>S.units[x.id]==='open');
   if(next>=0){
     const c=ch[next];
-    h+='<button class="hero" id="hero" style="--c1:'+c.color+';--c2:'+shade(c.color)+'"><span class="dot big" aria-hidden="true">'+c.e+'</span><b>'+tx(c.n)+'</b><small>'+u.heroOf(n,ch.length)+' · '+tx(c.s)+'</small><span class="go">'+(n?u.go:u.start)+(RTL[LANG]?' ←':' →')+'</span><span class="pb"><i style="width:'+Math.round(n/ch.length*100)+'%"></i></span><span class="flame"></span></button>';
+    h+='<button class="hero" id="hero" style="--c1:'+c.color+';--c2:'+shade(c.color)+'"><span class="dot big" aria-hidden="true">'+c.e+'</span><b>'+tx(c.n)+'</b><small>'+u.heroOf(n,ch.length)+' · '+tx(c.s)+mn(minOf(c))+'</small><span class="go">'+(n?u.go:u.start)+(RTL[LANG]?' ←':' →')+'</span><span class="pb"><i style="width:'+Math.round(n/ch.length*100)+'%"></i></span><span class="flame"></span></button>';
   }else{
     const x=openUnit||C.units[0];
     h+='<button class="hero" id="hero" style="--c1:'+x.color+';--c2:'+shade(x.color)+'"><span class="dot big" aria-hidden="true">'+x.e+'</span><b>'+(openUnit?tx(x.n):u.allDone)+'</b><small>'+(openUnit?tx(x.s):u.allDoneS)+'</small><span class="pb"><i style="width:100%"></i></span><span class="flame"></span></button>';
   }
   h+='<div class="grid">'+ch.map((c,i)=>{const d=S.done[c.id];
-    return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
+    return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+mn(minOf(c))+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
     C.units.map(x=>{const st=S.units[x.id]||'locked',lk=st!=='open',uc=x.chapters||[],ud=uc.filter(c=>S.done[c.id]).length;
-    return '<button class="t'+(lk?' lk':'')+(x.id==='check'?' dark':'')+'" data-u="'+x.id+'" style="--c:'+x.color+'">'+(!lk&&uc.length?'<span class="stk'+(ud<uc.length?' go':'')+'">'+ud+'/'+uc.length+'</span>':'')+tx(x.n)+(lk?' '+u.locked:'')+'<small>'+tx(x.s)+'</small><span class="dot ic" aria-hidden="true">'+x.e+'</span></button>';}).join('')+'</div>';
-  h+='<p class="foot">'+u.foot+'</p>';
+    return '<button class="t'+(lk?' lk':'')+(x.id==='check'?' dark':'')+'" data-u="'+x.id+'" style="--c:'+x.color+'">'+(!lk&&uc.length?'<span class="stk'+(ud<uc.length?' go':'')+'">'+ud+'/'+uc.length+'</span>':'')+tx(x.n)+(lk?' '+u.locked:'')+'<small>'+tx(x.s)+(!lk&&uc.length?mn(minAll(uc)):'')+'</small><span class="dot ic" aria-hidden="true">'+x.e+'</span></button>';}).join('')+'</div>';
+  h+='<p class="stuck">'+esc(u.stuck)+'</p><p class="foot">'+u.foot+'</p>';
   $('home').innerHTML=h;
   wireLang($('home'),home);
   $('home').querySelectorAll('.t[data-c]').forEach(b=>b.onclick=()=>open(+b.dataset.c));
@@ -364,10 +372,10 @@ function unitView(id){
   view='unit';
   const n=ch.filter(c=>S.done[c.id]).length,next=ch.findIndex(c=>!S.done[c.id]);
   let h='<div class="top">'+langBar(1)+'</div>'+
-    '<div class="uh"><span class="dot" aria-hidden="true" style="background:'+x.color+'">'+x.e+'</span><div><h1>'+tx(x.n)+'</h1><small>'+u.heroOf(n,ch.length)+'</small></div></div>'+
+    '<div class="uh"><span class="dot" aria-hidden="true" style="background:'+x.color+'">'+x.e+'</span><div><h1>'+tx(x.n)+'</h1><small>'+u.heroOf(n,ch.length)+mn(minAll(ch))+'</small></div></div>'+
     (S.demo&&S.content.lineDraft?'<span class="draft">'+tx(S.content.lineDraft)+'</span>':'');
   h+='<div class="grid">'+ch.map((c,i)=>{const d=S.done[c.id];
-    return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
+    return '<button class="t" data-c="'+i+'" style="--c:'+c.color+'">'+(d?'<span class="stk">'+u.done+'</span>':(i===next?'<span class="stk go">'+u.next+'</span>':''))+tx(c.n)+'<small>'+tx(c.s)+mn(minOf(c))+'</small><span class="dot ic" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
     (false&&S.content.sample?'<button class="t" id="u-plate" style="--c:#d6a21a">'+u.build+'<small>'+u.plateS+'</small><span class="dot ic" aria-hidden="true">'+S.content.sample.e+'</span></button>':'')+'</div>';
   $('home').innerHTML=h;
   wireLang($('home'),()=>unitView(id));
@@ -387,6 +395,11 @@ function open(ci,quizOnly){
   if(!history.state||history.state.v!=='story')history.pushState({v:'story'},'');
   view='story';show('s-story');draw();
 }
+/* minutes of a chapter: reading, looking at each card, and the questions. An estimate, always rounded up (design review, 25.12.2026) */
+const wordsOf=o=>typeof o==='string'?(o.match(/\S+/g)||[]).length:Array.isArray(o)?o.reduce((s,x)=>s+wordsOf(x),0):o&&typeof o==='object'?(o.he?wordsOf(o.he):Object.keys(o).reduce((s,k)=>s+(/^(img|vid|e|color|t|id|src|note|a)$/.test(k)?0:wordsOf(o[k])),0)):0;
+const minOf=c=>c._m||(c._m=Math.max(2,Math.ceil((wordsOf(c.cards)/2.5+3*c.cards.length+wordsOf(c.quiz)/3.5+5*c.quiz.length)/60)));
+const minAll=a=>a.reduce((s,c)=>s+minOf(c),0);
+const mn=m=>'<span class="mn"> · '+U().mn(m)+'</span>';
 let UNIT=null;
 const LIST=()=>{const x=UNIT&&S.content.units.find(z=>z.id===UNIT);return x&&x.chapters?x.chapters:S.content.chapters;};
 function back(){cur=null;if(UNIT)unitView(UNIT);else home();}

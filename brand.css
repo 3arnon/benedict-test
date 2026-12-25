@@ -137,7 +137,7 @@
 [data-brand~=lomda] .card.hero2{padding-top:34px}
 [data-brand~=lomda] .card .draft{background:var(--b-cream-2);color:var(--b-brown);font:600 12px var(--b-font);border-radius:var(--b-pill);padding:4px 12px;margin-top:14px}
 [data-brand~=lomda] .card.hero2::before{content:"";display:block;width:44px;height:2px;background:var(--b-red);margin:0 auto 18px}
-[data-brand~=lomda] .card.fact .big{font:400 76px/1 var(--b-display);color:var(--b-red)}
+[data-brand~=lomda] .card.fact .big{font:800 58px/1.05 var(--b-font);color:var(--b-red)}
 
 /* dish card */
 [data-brand~=lomda] .dimg{border-radius:16px;box-shadow:none;margin:0 0 18px;background:var(--b-cream-2)}
@@ -264,7 +264,7 @@ body[data-brand~=bar].night{background:radial-gradient(circle at 85% 0%,rgba(248
 /* chapter pieces only the bar has */
 [data-brand~=bar] .opt .m2{background:var(--b-cream);color:var(--b-brown);box-shadow:none;font:700 14px var(--b-font)}
 [data-brand~=bar] .opt.ok .m2{background:#3E7B3A;color:#fff}[data-brand~=bar] .opt.no .m2{background:var(--b-red);color:#fff}
-[data-brand~=bar] .card.fact .big2{font:400 64px/1 var(--b-display);color:var(--b-red)}
+[data-brand~=bar] .card.fact .big2{font:800 58px/1.05 var(--b-font);direction:rtl;color:var(--b-red)}
 [data-brand~=bar] .glass{background:var(--b-cream-2);color:var(--b-brown);font:600 13px var(--b-font);border-radius:var(--b-pill);padding:4px 12px}
 [data-brand~=bar] .dh .th,[data-brand~=bar] .dimg{box-shadow:none;border:1px solid var(--b-line)}
 [data-brand~=bar] .card.hero2 .ico{background:var(--b-cream-2);border:0;box-shadow:0 0 0 1px var(--b-line)}
@@ -701,3 +701,19 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 
 /* opener photos in the hosting lomda (א2, 19.12.2026) */
 [data-brand~=host] .card.hero .hph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:0 0 18px;box-shadow:0 8px 20px rgba(70,32,0,.14)}
+/* design review, 25.12.2026: older page rules (body.sun / body.night) were winning, so some text had the colour of its background */
+[data-brand~=bar].sun h1.ut{color:var(--b-deep)}
+[data-brand~=bar] .us{margin-bottom:18px}
+[data-brand~=bar].sun .l i{background:none}[data-brand~=bar].sun .l.dn i{background:var(--b-cream-2);color:var(--b-red)}
+[data-brand~=bar].night .kicker{background:none}
+[data-brand~=bar].night .btn.ghost{background:none}
+/* how long it takes, and who helps */
+[data-brand~=lomda] .lead{margin:8px auto 0;max-width:330px;text-align:center;font:500 15px/1.5 var(--b-font);color:var(--b-brown)}
+[data-brand~=lomda] .mn{white-space:nowrap}
+[data-brand~=deck] .stuck{margin:26px auto 0;max-width:330px;text-align:center;font:500 14px/1.55 var(--b-font);color:var(--b-brown)}[data-brand~=deck] .stuck+.foot{margin-top:12px}
+[data-brand~=deck] .panel{max-width:380px}[data-brand~=deck] .panel .stuck{margin-top:18px}
+/* host: the "not to say" label was yellow on pink */
+[data-brand~=host] .say .no small{color:#9C1A14}
+[data-brand~=bar] .l span.mn{display:inline;font:inherit}
+/* the closed allergens tile carries an instruction, so it stays fully readable */
+[data-brand~=waiter] .t.lk{opacity:1!important}

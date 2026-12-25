@@ -291,9 +291,9 @@ h1,h2,p{margin:0}
 <div id="splash" aria-hidden="true"><i class="bg"></i><div class="in"><i class="rays"></i><i class="s-sun"></i><p class="s-hi"><span>בוקר</span> <span>טוב</span><span>!</span></p><p class="s-wait">רגע, השמש כבר עולה</p></div></div>
 <section class="screen on" id="s-load"><div class="center"><div><div class="spin"></div><p>רגע, השמש כבר עולה</p></div></div></section>
 
-<section class="screen" id="s-bad"><div class="center"><div class="glass"><h1>הקישור לא נפתח</h1><p>ייתכן שהוא לא הועתק עד הסוף. בקשי מסוזן או ממנהל המשמרת קישור חדש.</p></div></div></section>
+<section class="screen" id="s-bad"><div class="center"><div class="glass"><h1>הקישור לא נפתח</h1><p>ייתכן שהוא לא הועתק עד הסוף. פתחי אותו שוב מההודעה המקורית.</p><p class="stuck">עדיין לא נפתח? בקשי קישור חדש מסוזן, או עני לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.</p></div></div></section>
 
-<section class="screen" id="s-err"><div class="center"><div class="glass"><h1>אין חיבור כרגע</h1><p>בדקי שיש אינטרנט ונסי שוב.</p><p style="margin-top:20px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
+<section class="screen" id="s-err"><div class="center"><div class="glass"><h1>אין חיבור כרגע</h1><p>בדקי שיש אינטרנט ונסי שוב.</p><p style="margin-top:20px"><button class="btn" id="retry">לנסות שוב</button></p><p class="stuck">עדיין לא עובד? פני לסוזן, או עני לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.</p></div></div></section>
 
 <section class="screen" id="s-home"><i class="sun" aria-hidden="true"></i><div class="wrap" id="home"></div></section>
 
@@ -439,6 +439,7 @@ function home(){
     const tag=B.state==='locked'?'<span class="tag lk">🔒 נעול</span>':B.state==='passed'?'<span class="tag">עברת ✓</span>':'<span class="tag">בונוס</span>';
     h+='<button class="ch glass bonus" id="bonus-go">'+goblet('h')+'<span class="txt"><span class="nm">'+tx(B.n)+'</span><span class="sb">'+tx(B.s)+'</span></span>'+tag+'</button>';
   }
+  h+='<p class="stuck">נתקעת? פני לסוזן, או עני לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.</p>';
   h+='<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
   $('home').innerHTML=h;
   $('home').querySelectorAll('.ch[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i));

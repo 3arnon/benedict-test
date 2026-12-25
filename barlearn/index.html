@@ -213,8 +213,8 @@ body.night .glass{background:rgba(255,182,39,.15);color:#ffd166}
 </head>
 <body data-brand="lomda deck bar">
 <section class="screen on" id="s-load"><div class="center"><div id="chef-ld"></div><p id="load-t">מחממים את המכונה…</p></div></section>
-<section class="screen" id="s-bad"><div class="center"><div class="panel"><h1>הקישור לא נפתח</h1><p>כדאי לבקש מעידן קישור חדש.</p></div></div></section>
-<section class="screen" id="s-err"><div class="center"><div class="panel"><h1>אין חיבור כרגע</h1><p>כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
+<section class="screen" id="s-bad"><div class="center"><div class="panel"><h1>הקישור לא נפתח</h1><p>ייתכן שהוא לא הועתק עד הסוף. פותחים אותו שוב מההודעה המקורית.</p><p class="stuck">עדיין לא נפתח? מבקשים קישור חדש מעידן, או עונים לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.</p></div></div></section>
+<section class="screen" id="s-err"><div class="center"><div class="panel"><h1>אין חיבור כרגע</h1><p>כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:18px"><button class="btn" id="retry">לנסות שוב</button></p><p class="stuck">נתקעתם? פונים לעידן, או עונים לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.</p></div></div></section>
 <section class="screen" id="s-home"><div class="wrap" id="home"></div></section>
 <section class="screen" id="s-story">
   <div class="bar-top"><div class="row"><button class="x" id="close" aria-label="סגירה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="segs" id="segs"></div></div></div>
@@ -311,25 +311,38 @@ function counts(){let all=S.content.chapters.length,n=S.content.chapters.filter(
 const tileClass=u=>u.theme==='sun'?'pop':u.theme==='night'?'nt':'m';
 const icon=(e,img)=>img?'style="background:#fff6e8 url(img/d/'+img+'.webp) no-repeat"':'';
 
+/* minutes of a chapter: reading, looking at each card, and the questions. An estimate, always rounded up (design review, 25.12.2026) */
+const wordsOf=o=>typeof o==='string'?(o.match(/\S+/g)||[]).length:Array.isArray(o)?o.reduce((s,x)=>s+wordsOf(x),0):o&&typeof o==='object'?(o.he?wordsOf(o.he):Object.keys(o).reduce((s,k)=>s+(/^(img|vid|e|color|t|id|src|note|a)$/.test(k)?0:wordsOf(o[k])),0)):0;
+const minOf=c=>c._m||(c._m=Math.max(2,Math.ceil((wordsOf(c.cards)/2.5+3*c.cards.length+wordsOf(c.quiz)/3.5+5*c.quiz.length)/60)));
+const minAll=a=>a.reduce((s,c)=>s+minOf(c),0);
+const mn=m=>'<span class="mn"> · '+m+' דק׳</span>';
+/* the opening line: how many chapters are left among the open ones, and how long they take together */
+function lead(){
+  const a=S.content.chapters.concat(...UNITS().filter(u=>S.units[u.id]==='open').map(u=>u.chapters||[])),l=a.filter(c=>!S.done[c.id]);if(!l.length)return '';
+  return '<p class="lead">'+(l.length===a.length?a.length+' פרקים קצרים, בערך '+minAll(a)+' דקות ביחד.':l.length===1?'נשאר פרק אחד, בערך '+minAll(l)+' דקות.':'נשארו '+l.length+' פרקים, בערך '+minAll(l)+' דקות ביחד.')+' לומדים בקצב שלך, ואפשר לעצור בין פרק לפרק.</p>';
+}
+const unitSub=(u,op)=>tx(u.s)+(op&&u.chapters&&u.chapters.length?mn(minAll(u.chapters)):'');
+const STUCK='<p class="stuck">נתקעתם? פונים לעידן, או עונים לביצי בוואטסאפ, בשיחה שבה הגיע הקישור.</p>';
+
 /* ---------- home: the morning bar ---------- */
 function home(){
   $('home').classList.remove('hasback');cur=null;view='home';UNIT=null;theme('day');
   const first=String(S.name).split(' ')[0],sk=streak(),nx=nextUp(),[n,all]=counts();
   let h='<span class="hi">היי '+esc(first)+' 👋</span>'+(sk?'<span class="streak">🔥 '+sk+(sk===1?' יום':' ימים')+' ברצף</span>':'')+
-    '<h1 class="hey">יאללה,<span>בריסטה!</span></h1>'+(S.demo?'<span class="chip">הדגמה למנהלים: ההתקדמות לא נשמרת</span>':'');
+    '<h1 class="hey">יאללה,<span>בריסטה!</span></h1>'+(S.demo?'<span class="chip">הדגמה למנהלים: ההתקדמות לא נשמרת</span>':'')+lead();
   if(nx){
     const c=nx.c,img=c.id==='c1'?'juice':'';
-    h+='<button class="hero" id="hero"><span class="dot ic'+(img?' ph':'')+'" aria-hidden="true" '+icon(c.e,img)+'>'+(img?'':c.e)+'</span><b>'+tx(c.n)+'</b><small>'+(nx.u?tx(nx.u.n)+' · ':'')+tx(c.s)+'</small><span class="go">'+(n?'ממשיכים ←':'מתחילים ←')+'</span><span class="pb"><i style="width:'+Math.round(n/Math.max(1,all)*100)+'%"></i></span></button>';
+    h+='<button class="hero" id="hero"><span class="dot ic'+(img?' ph':'')+'" aria-hidden="true" '+icon(c.e,img)+'>'+(img?'':c.e)+'</span><b>'+tx(c.n)+'</b><small>'+(nx.u?tx(nx.u.n)+' · ':'')+tx(c.s)+mn(minOf(c))+'</small><span class="go">'+(n?'ממשיכים ←':'מתחילים ←')+'</span><span class="pb"><i style="width:'+Math.round(n/Math.max(1,all)*100)+'%"></i></span></button>';
   }else{
     h+='<button class="hero" id="hero"><span class="dot ic" aria-hidden="true">🏆</span><b>סיימת את הפרקים הפתוחים</b><small>הפרק הבא נפתח אצל עידן</small><span class="pb"><i style="width:100%"></i></span></button>';
   }
   h+='<div class="grid">'+S.content.chapters.map((c,i)=>{const d=S.done[c.id];
-    return '<button class="t m" data-c="'+i+'"><span class="tag'+(d?'':' go')+'">'+(d?'✓ הושלם':'מתחילים כאן')+'</span><b>'+tx(c.n)+'</b><small>'+tx(c.s)+'</small><span class="dot e" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
+    return '<button class="t m" data-c="'+i+'"><span class="tag'+(d?'':' go')+'">'+(d?'✓ הושלם':'מתחילים כאן')+'</span><b>'+tx(c.n)+'</b><small>'+tx(c.s)+mn(minOf(c))+'</small><span class="dot e" aria-hidden="true">'+c.e+'</span></button>';}).join('')+
     UNITS().map(u=>{const op=S.units[u.id]==='open',ch=u.chapters||[],nd=ch.filter(c=>S.done[c.id]).length,img=u.id==='cold'?'juice':'';
       const tag=!op?'🔒':(nd===ch.length&&ch.length?'✓ הושלם':nd+'/'+ch.length);
-      return '<button class="t '+tileClass(u)+(op?'':' lk')+(u.wide?' wide':'')+'" data-u="'+u.id+'"><span class="tag">'+tag+'</span><b>'+tx(u.n)+'</b><small>'+tx(u.s)+'</small><span class="dot e'+(img?' ph':'')+'" aria-hidden="true" '+icon(u.e,img)+'>'+(img?'':u.e)+'</span></button>';}).join('')+'</div>';
+      return '<button class="t '+tileClass(u)+(op?'':' lk')+(u.wide?' wide':'')+'" data-u="'+u.id+'"><span class="tag">'+tag+'</span><b>'+tx(u.n)+'</b><small>'+unitSub(u,op)+'</small><span class="dot e'+(img?' ph':'')+'" aria-hidden="true" '+icon(u.e,img)+'>'+(img?'':u.e)+'</span></button>';}).join('')+'</div>';
   h+='<div class="exams">'+S.content.exams.map(x=>'<button class="xm '+x.id+'" data-x="'+x.id+'"><em aria-hidden="true">'+x.e+'</em><span>'+tx(x.n)+'<small>'+tx(x.s)+'</small><span class="st">'+exState(x)+'</span></span></button>').join('')+'</div>';
-  h+='<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
+  h+=STUCK+'<p class="foot">ביצי, מנהל ההתלמדויות הדיגיטלי של בנדיקט בילו</p>';
   $('home').innerHTML=h;
   $('home').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{UNIT=null;open(+b.dataset.c);});
   $('home').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>unitTap(b.dataset.u));
@@ -348,7 +361,7 @@ function unitTap(id){
   if(S.units[id]==='open'&&u.chapters){unitView(id);return;}
   const btns=[['הבנתי',null]];
   if(S.demo&&u.chapters)btns.unshift(['הצצה למנהלים: הפרק כולו',()=>unitView(id)]);
-  modal('🔒',L(u.lockMsg)||'הפרק נעול',L(u.lockMsg2),btns);
+  modal('🔒',L(u.lockMsg)||'הפרק עוד לא נפתח',L(u.lockMsg2)||'ממשיכים בינתיים בשאר הפרקים.',btns);
 }
 let busy=false;
 async function examTap(id){
@@ -373,9 +386,9 @@ function unitView(id){
   if(view!=='unit'&&view!=='story'&&(!history.state||history.state.v!=='unit'))history.pushState({v:'unit'},'');
   view='unit';
   const next=ch.findIndex(c=>!S.done[c.id]),img=id==='cold'?'juice':'';
-  let h='<button class="backb" id="u-back" aria-label="חזרה לבר"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><h1 class="ut">'+tx(u.n)+'</h1><p class="us">'+tx(u.s)+' · '+ch.filter(c=>S.done[c.id]).length+' מתוך '+ch.length+' פרקים</p>'+
+  let h='<button class="backb" id="u-back" aria-label="חזרה לבר"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><h1 class="ut">'+tx(u.n)+'</h1><p class="us">'+tx(u.s)+' · '+ch.filter(c=>S.done[c.id]).length+' מתוך '+ch.length+' פרקים'+mn(minAll(ch))+'</p>'+
     '<div class="dot big'+(img?' ph':'')+'" aria-hidden="true" '+icon(u.e,img)+'>'+(img?'':u.e)+'</div><div class="ls">'+
-    ch.map((c,i)=>{const d=S.done[c.id];return '<button class="l'+(d?' dn':'')+'" data-c="'+i+'"><i>'+(d?'✓':i+1)+'</i><span>'+tx(c.n)+'<small>'+tx(c.s)+'</small></span><em>'+(d?'הושלם':(i===next?'הבא בתור':''))+'</em></button>';}).join('')+'</div>';
+    ch.map((c,i)=>{const d=S.done[c.id];return '<button class="l'+(d?' dn':'')+'" data-c="'+i+'"><i>'+(d?'✓':i+1)+'</i><span>'+tx(c.n)+'<small>'+tx(c.s)+mn(minOf(c))+'</small></span><em>'+(d?'הושלם':(i===next?'הבא בתור':''))+'</em></button>';}).join('')+'</div>';
   $('home').innerHTML=h;
   $('home').classList.add('hasback');$('home').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>open(+b.dataset.c));
   $('u-back').onclick=()=>{if(history.state&&history.state.v==='unit')history.back();else home();};
