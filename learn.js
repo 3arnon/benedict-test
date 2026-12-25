@@ -37,7 +37,7 @@ const X=()=>STR[lang()]||STR.he,H=v=>v==null?'':typeof v==='string'?v:(v.he||'')
 
 /* ---------- questions made from the cards. Which card gives which question is chosen by hand; dishes are chosen by the rules below ---------- */
 const PLAN={
- waiter:{w1:[['order',5]],w2:[['order',4]],w3:[['order',1],['match',4]],w4:[['order',5]]},
+ waiter:{w1:[['order',5]],w2:[['order',4]],w3:[['order',1],['match',4]],w4:[['order',5]],w6:[['order',1]],w7:[['order',2]],w8:[['order',2]],w9:[['match',1]]},
  bar:{b1:[['match',4]],h2:[['match',1]],h3:[['match',1]],x2:[['match',1]],x5:[['order',1]]},
  host:{c1:[['say',2]],c2:[['match',2]],c5:[['order',2]],c7:[['match',1]],d1:[['match',3]],d3:[['match',5]]},
  kitchen:{k1:[['benedict',1]],k1b:[['say',5],['match',3]],k2:[['match',3]],h5:[['order',1]]}}[W];
@@ -240,7 +240,7 @@ window.finish=function(){
 };
 const CHICK='<svg class="lxc" viewBox="0 0 120 116" aria-hidden="true"><path d="M60 14c20 0 33 17 33 38 0 22-14 36-33 36S27 74 27 52c0-21 13-38 33-38z" fill="#F8BD15"/><path d="M55 14c-3-6 0-11 5-12 0 4 2 6 6 6-1 4-4 6-6 6z" fill="#F8BD15"/><circle cx="48" cy="44" r="4" fill="#462000"/><circle cx="72" cy="44" r="4" fill="#462000"/><circle cx="49.4" cy="42.6" r="1.2" fill="#fff"/><circle cx="73.4" cy="42.6" r="1.2" fill="#fff"/><path d="M53 51h14l-7 8z" fill="#D9701A"/><circle cx="40" cy="54" r="4.5" fill="#F3545B" opacity=".45"/><circle cx="80" cy="54" r="4.5" fill="#F3545B" opacity=".45"/><path d="M20 66l10 8 10-9 10 9 10-9 10 9 10-9 10 9 10-8c0 27-16 46-40 46S20 93 20 66z" fill="#FFFDF4" stroke="#75401C" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 function openList(){ /* every chapter that is open to this trainee */
-  const C=S.content;return C.chapters.concat(...(C.units||[]).filter(u=>S.units&&S.units[u.id]==='open').map(u=>u.chapters||[]));}
+  const C=S.content;return C.chapters.concat(...(C.units||[]).filter(u=>S.units&&S.units[u.id]==='open'&&!u.draft).map(u=>u.chapters||[]));}
 const allDone=()=>{const a=openList();return a.length>0&&a.every(c=>S.done[c.id]);};
 const LISTN=()=>cur.list||LIST();
 function go(){const ch=LISTN(),n=ch.findIndex((c,i)=>i>cur.ci&&!S.done[c.id]);return n>=0?n:ch.findIndex(c=>!S.done[c.id]);}
