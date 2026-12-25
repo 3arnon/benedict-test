@@ -694,7 +694,8 @@ body[data-brand~=aboard]{background:var(--b-cream);color:var(--b-deep)}
 [data-brand~=lomda] .t .stk,[data-brand~=bar] .t .tag{top:50%;inset-inline-end:14px;transform:translateY(-50%)}
 [data-brand~=lomda] .t .ic{display:none}
 [data-brand~=lomda] .t:hover{transform:translateY(-1px)}
-[data-brand~=lomda] .t .b-ic-lock{top:50%;transform:translateY(-50%)}
+[data-brand~=lomda] .t>.b-ic-lock,[data-brand~=lomda]:not([data-brand~=bar]) .t .b-ic-lock{top:50%;transform:translateY(-50%)}   /* not the small lock inside a tag: there it sits in the middle by itself */
+[data-brand~=bar] .t .tag:has(>.b-ic-lock:only-child){display:grid;place-items:center}[data-brand~=bar] .t .tag>.b-ic-lock{display:block}
 [data-brand~=host] .prog .go{display:inline-block;margin-top:12px;background:var(--b-red);color:var(--b-cream);font:700 16px var(--b-font);border-radius:var(--b-pill);padding:10px 22px;letter-spacing:.02em;box-shadow:var(--b-shadow)}
 [data-brand~=host] .prog .go:active{transform:scale(.97)}
 
