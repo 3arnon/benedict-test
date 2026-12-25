@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#B8DCED">
+<link rel="icon" href="../kitchen/img/b-leaf.png">
 <title>לומדת המארחות</title>
 <meta name="description" content="כל מה שצריך לדעת לפני ההתלמדות הראשונה בדלת. בוקר טוב! 🐣">
 <meta property="og:type" content="website">
@@ -377,12 +378,16 @@ async function tryCall(fn,args){
 const KEY='bh:'+TOKEN;
 function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-async function flush(){
+/* one sender at a time, and the list is read again after every answer, so a chapter that ends meanwhile is neither lost nor sent twice */
+let flushing=null;
+function flush(){return flushing||(flushing=flushQ().finally(()=>{flushing=null;}));}
+async function flushQ(){
   if(LOCAL||!S||S.demo)return;
-  const st=store(),q=st.q||[];
-  while(q.length){
-    try{await call('apiHostDone',[TOKEN,q[0][0],q[0][1],q[0][2]]);}catch(e){break;}
-    q.shift();st.q=q;save(st);
+  for(let q=store().q||[];q.length;){
+    const h=q[0],same=JSON.stringify(h),n=q.length;
+    try{await call('apiHostDone',[TOKEN,h[0],h[1],h[2]]);}catch(e){break;}
+    const st=store();st.q=st.q||[];const i=st.q.findIndex(x=>JSON.stringify(x)===same);if(i>=0)st.q.splice(i,1);save(st);
+    q=store().q||[];if(q.length>=n&&JSON.stringify(q[0])===same)break;
   }
 }
 

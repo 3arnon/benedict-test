@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FDF8DF">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../kitchen/img/b-leaf.png">
 <title>לומדת הבר | בנדיקט</title>
 <meta property="og:title" content="לומדת הבר של בנדיקט">
 <meta property="og:description" content="הקישור האישי שלך ללומדה">
@@ -263,10 +264,17 @@ async function tryCall(fn,args){let err;for(let k=0;k<3;k++){try{return await ca
 const KEY='bb:'+TOKEN;
 function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-async function flush(){
+/* one sender at a time, and the list is read again after every answer, so a chapter that ends meanwhile is neither lost nor sent twice */
+let flushing=null;
+function flush(){return flushing||(flushing=flushQ().finally(()=>{flushing=null;}));}
+async function flushQ(){
   if(LOCAL||!S||S.demo)return;
-  const st=store(),q=st.q||[];
-  while(q.length){try{await call('apiBarDone',[TOKEN,q[0][0],q[0][1]]);}catch(e){break;}q.shift();st.q=q;save(st);}
+  for(let q=store().q||[];q.length;){
+    const h=q[0],same=JSON.stringify(h),n=q.length;
+    try{await call('apiBarDone',[TOKEN,h[0],h[1]]);}catch(e){break;}
+    const st=store();st.q=st.q||[];const i=st.q.findIndex(x=>JSON.stringify(x)===same);if(i>=0)st.q.splice(i,1);save(st);
+    q=store().q||[];if(q.length>=n&&JSON.stringify(q[0])===same)break;
+  }
 }
 function streak(){
   const d=(store().days||[]).slice().sort();if(!d.length)return 0;

@@ -8,27 +8,27 @@ if(typeof window.draw!=='function'||typeof window.quiz!=='function')return;
 const B=(document.body.dataset.brand||'').split(' '),W=B.includes('waiter')?'waiter':B.includes('kitchen')?'kitchen':B.includes('host')?'host':'bar';
 const lang=()=>typeof LANG==='undefined'?'he':LANG;
 const STR={
-he:{q:(i,n)=>'שאלה '+i+' מתוך '+n,re:(i,n)=>'חוזרים על מה שהתפספס · '+i+' מתוך '+n,order:'מסדרים לפי הסדר',orderP:'לוחצים על השלבים לפי הסדר, מהראשון לאחרון.',match:'מתאימים זוגות',matchP:'לוחצים על פריט, ואז על מה ששייך לו.',pic:'מה רואים בתמונה?',benedict:'באיזו תמונה רואים אגז בנדיקט?',say:'מה אומרים?',
+he:{slow:'עדיין מנסים להתחבר. עוד רגע…',q:(i,n)=>'שאלה '+i+' מתוך '+n,re:(i,n)=>'חוזרים על מה שהתפספס · '+i+' מתוך '+n,order:'מסדרים לפי הסדר',orderP:'לוחצים על השלבים לפי הסדר, מהראשון לאחרון.',match:'מתאימים זוגות',matchP:'לוחצים על פריט, ואז על מה ששייך לו.',pic:'מה רואים בתמונה?',benedict:'באיזו תמונה רואים אגז בנדיקט?',say:'מה אומרים?',
  good:'בדיוק!',bad:'כמעט. זה הסדר הנכון',badM:'כמעט. אלה הזוגות הנכונים',next:'הבא',fin:'לסיום הפרק',fix:'לתקן את הטעויות',learned:'מה למדת בפרק',resume:n=>'ממשיכים משלב '+n+'?',resumeP:'שמרנו לך את המקום שבו עצרת.',go:'ממשיכים',over:'מתחילים מההתחלה',
  done:'הפרק הושלם',perfect:'הפרק הושלם, בלי טעות!',score:(o,t)=>'ענית נכון על '+o+' מתוך '+t+' בפעם הראשונה.',fixed:'ואת הטעויות תיקנת.',near:'כמעט! נשאר לתקן',nearP:'עונים שוב רק על מה שהתפספס, והפרק מסתיים.',toNext:n=>'לפרק הבא: '+n,all:'לכל הפרקים',parts:'לכל החלקים',cert:'לתעודה שלך',
  certH:'תעודת סיום',certP:'על סיום כל הפרקים הפתוחים ב',certF:'מראים את התעודה למנהל המשמרת. את ההתלמדות במשמרת מאשר המנהל.',close:'סגירה',bz:['יפה! ככה לומדים.','כל הכבוד, עוד צעד קדימה.','איזה יופי. ממשיכים?'],bzA:'סיימת הכול. גאווה!'},
-en:{q:(i,n)=>'Question '+i+' of '+n,re:(i,n)=>'Going back to what you missed · '+i+' of '+n,order:'Put the steps in order',orderP:'Tap the steps in order, from first to last.',match:'Match the pairs',matchP:'Tap an item, then tap what belongs to it.',pic:'What is in the photo?',benedict:'Which photo shows eggs Benedict?',say:'What do we say?',
+en:{slow:'Still connecting. One more moment…',q:(i,n)=>'Question '+i+' of '+n,re:(i,n)=>'Going back to what you missed · '+i+' of '+n,order:'Put the steps in order',orderP:'Tap the steps in order, from first to last.',match:'Match the pairs',matchP:'Tap an item, then tap what belongs to it.',pic:'What is in the photo?',benedict:'Which photo shows eggs Benedict?',say:'What do we say?',
  good:'Exactly!',bad:'Almost. This is the right order',badM:'Almost. These are the right pairs',next:'Next',fin:'Finish chapter',fix:'Fix the mistakes',learned:'What you learned',resume:n=>'Continue from step '+n+'?',resumeP:'We kept your place.',go:'Continue',over:'Start again',
  done:'Chapter done',perfect:'Chapter done, no mistakes!',score:(o,t)=>'You got '+o+' of '+t+' right the first time.',fixed:'And you fixed the mistakes.',near:'Almost! A few left to fix',nearP:'Answer only what you missed, and the chapter is done.',toNext:n=>'Next chapter: '+n,all:'All chapters',cert:'Your certificate',
  certH:'Certificate',certP:'For finishing all the open chapters of ',certF:'Show it to the shift manager. The manager approves your training on shift.',close:'Close',bz:['Nice! That is how we learn.','Well done, one more step.','Great. Shall we go on?'],bzA:'You finished everything. Well done!'},
-ar:{q:(i,n)=>'سؤال '+i+' من '+n,re:(i,n)=>'نعود إلى ما أخطأت فيه · '+i+' من '+n,order:'رتّب الخطوات',orderP:'اضغط على الخطوات بالترتيب، من الأولى إلى الأخيرة.',match:'طابق الأزواج',matchP:'اضغط على عنصر، ثم على ما يناسبه.',pic:'ماذا ترى في الصورة؟',benedict:'في أي صورة يظهر إيجز بنديكت؟',say:'ماذا نقول؟',
+ar:{slow:'ما زلنا نحاول الاتصال. لحظة أخرى…',q:(i,n)=>'سؤال '+i+' من '+n,re:(i,n)=>'نعود إلى ما أخطأت فيه · '+i+' من '+n,order:'رتّب الخطوات',orderP:'اضغط على الخطوات بالترتيب، من الأولى إلى الأخيرة.',match:'طابق الأزواج',matchP:'اضغط على عنصر، ثم على ما يناسبه.',pic:'ماذا ترى في الصورة؟',benedict:'في أي صورة يظهر إيجز بنديكت؟',say:'ماذا نقول؟',
  good:'بالضبط!',bad:'تقريبًا. هذا هو الترتيب الصحيح',badM:'تقريبًا. هذه هي الأزواج الصحيحة',next:'التالي',fin:'إنهاء الفصل',fix:'تصحيح الأخطاء',learned:'ماذا تعلمت',resume:n=>'هل نكمل من الخطوة '+n+'؟',resumeP:'حفظنا لك المكان الذي توقفت فيه.',go:'نكمل',over:'من البداية',
  done:'انتهى الفصل',perfect:'انتهى الفصل بدون أخطاء!',score:(o,t)=>'أجبت بشكل صحيح على '+o+' من '+t+' من المرة الأولى.',fixed:'وصحّحت الأخطاء.',near:'اقتربت! بقي القليل للتصحيح',nearP:'أجب فقط على ما أخطأت فيه، وينتهي الفصل.',toNext:n=>'الفصل التالي: '+n,all:'كل الفصول',cert:'شهادتك',
  certH:'شهادة إتمام',certP:'لإتمام كل الفصول المفتوحة في ',certF:'أرِ الشهادة لمدير الوردية. المدير هو من يوافق على التدريب في الوردية.',close:'إغلاق',bz:['جميل! هكذا نتعلم.','أحسنت، خطوة أخرى إلى الأمام.','رائع. نكمل؟'],bzA:'أنهيت كل شيء. أحسنت!'},
-th:{q:(i,n)=>'คำถาม '+i+' จาก '+n,re:(i,n)=>'ทบทวนข้อที่พลาด · '+i+' จาก '+n,order:'เรียงลำดับขั้นตอน',orderP:'แตะขั้นตอนตามลำดับ จากแรกไปสุดท้าย',match:'จับคู่',matchP:'แตะหนึ่งรายการ แล้วแตะสิ่งที่คู่กัน',pic:'ในรูปคืออะไร',benedict:'รูปไหนคือเอ้กเบเนดิกต์',say:'เราพูดว่าอะไร',
+th:{slow:'ยังเชื่อมต่ออยู่ รออีกสักครู่…',q:(i,n)=>'คำถาม '+i+' จาก '+n,re:(i,n)=>'ทบทวนข้อที่พลาด · '+i+' จาก '+n,order:'เรียงลำดับขั้นตอน',orderP:'แตะขั้นตอนตามลำดับ จากแรกไปสุดท้าย',match:'จับคู่',matchP:'แตะหนึ่งรายการ แล้วแตะสิ่งที่คู่กัน',pic:'ในรูปคืออะไร',benedict:'รูปไหนคือเอ้กเบเนดิกต์',say:'เราพูดว่าอะไร',
  good:'ถูกต้อง!',bad:'เกือบแล้ว นี่คือลำดับที่ถูกต้อง',badM:'เกือบแล้ว นี่คือคู่ที่ถูกต้อง',next:'ถัดไป',fin:'จบบทนี้',fix:'แก้ข้อที่ผิด',learned:'สิ่งที่ได้เรียน',resume:n=>'ทำต่อจากขั้นที่ '+n+' ไหม',resumeP:'เราเก็บตำแหน่งที่คุณหยุดไว้ให้แล้ว',go:'ทำต่อ',over:'เริ่มใหม่',
  done:'จบบทแล้ว',perfect:'จบบทแล้ว ไม่มีผิดเลย!',score:(o,t)=>'ตอบถูกครั้งแรก '+o+' จาก '+t+' ข้อ',fixed:'และแก้ข้อที่ผิดแล้ว',near:'เกือบแล้ว! เหลือแก้อีกนิด',nearP:'ตอบเฉพาะข้อที่พลาด แล้วจะจบบท',toNext:n=>'บทถัดไป: '+n,all:'ทุกบท',cert:'ใบรับรองของคุณ',
  certH:'ใบรับรอง',certP:'สำหรับการเรียนจบทุกบทที่เปิดอยู่ใน',certF:'แสดงให้ผู้จัดการกะดู ผู้จัดการเป็นผู้อนุมัติการฝึกในกะ',close:'ปิด',bz:['เยี่ยม! เรียนแบบนี้แหละ','เก่งมาก ก้าวไปอีกขั้น','ดีมาก ไปต่อไหม'],bzA:'เรียนจบทั้งหมดแล้ว เก่งมาก!'},
-sw:{q:(i,n)=>'Swali '+i+' kati ya '+n,re:(i,n)=>'Tunarudia ulichokosea · '+i+' kati ya '+n,order:'Panga hatua kwa mpangilio',orderP:'Gusa hatua kwa mpangilio, kuanzia ya kwanza hadi ya mwisho.',match:'Linganisha jozi',matchP:'Gusa kitu kimoja, kisha gusa kinacholingana nacho.',pic:'Picha inaonyesha nini?',benedict:'Picha ipi inaonyesha eggs Benedict?',say:'Tunasema nini?',
+sw:{slow:'Bado tunaunganisha. Subiri kidogo…',q:(i,n)=>'Swali '+i+' kati ya '+n,re:(i,n)=>'Tunarudia ulichokosea · '+i+' kati ya '+n,order:'Panga hatua kwa mpangilio',orderP:'Gusa hatua kwa mpangilio, kuanzia ya kwanza hadi ya mwisho.',match:'Linganisha jozi',matchP:'Gusa kitu kimoja, kisha gusa kinacholingana nacho.',pic:'Picha inaonyesha nini?',benedict:'Picha ipi inaonyesha eggs Benedict?',say:'Tunasema nini?',
  good:'Sawa kabisa!',bad:'Karibu. Huu ndio mpangilio sahihi',badM:'Karibu. Hizi ndizo jozi sahihi',next:'Mbele',fin:'Maliza sura',fix:'Rekebisha makosa',learned:'Ulichojifunza',resume:n=>'Uendelee kutoka hatua ya '+n+'?',resumeP:'Tumehifadhi mahali ulipoishia.',go:'Endelea',over:'Anza upya',
  done:'Sura imekamilika',perfect:'Sura imekamilika, bila kosa!',score:(o,t)=>'Umepata sahihi '+o+' kati ya '+t+' mara ya kwanza.',fixed:'Na umerekebisha makosa.',near:'Karibu! Bado machache ya kurekebisha',nearP:'Jibu tu ulichokosea, na sura itakamilika.',toNext:n=>'Sura inayofuata: '+n,all:'Sura zote',cert:'Cheti chako',
  certH:'Cheti',certP:'Kwa kumaliza sura zote zilizo wazi za ',certF:'Mwonyeshe meneja wa zamu. Meneja ndiye anayeidhinisha mafunzo ya zamu.',close:'Funga',bz:['Vizuri! Hivi ndivyo tunavyojifunza.','Hongera, hatua moja zaidi.','Safi. Tuendelee?'],bzA:'Umemaliza yote. Hongera!'},
-ti:{q:(i,n)=>'ሕቶ '+i+' ካብ '+n,re:(i,n)=>'ናብ ዝሰሓትካዮ ንምለስ · '+i+' ካብ '+n,order:'ስጉምታት ብቕደም ተኸተል ስርዕ',orderP:'ንስጉምታት ብቕደም ተኸተል ጠውቕ፡ ካብ ቀዳማይ ክሳብ መወዳእታ።',match:'መዛምድቲ ኣራኽብ',matchP:'ሓደ ጠውቕ፡ ድሕሪኡ ነቲ ምስኡ ዝኸይድ ጠውቕ።',pic:'ኣብ ስእሊ እንታይ ትርኢ?',benedict:'ኣየናይ ስእሊ እዩ ኤግስ ቤነዲክት ዘርኢ?',say:'እንታይ ንብል?',
+ti:{slow:'ገና ንራኸብ ኣለና። ቁሩብ ተጸበ…',q:(i,n)=>'ሕቶ '+i+' ካብ '+n,re:(i,n)=>'ናብ ዝሰሓትካዮ ንምለስ · '+i+' ካብ '+n,order:'ስጉምታት ብቕደም ተኸተል ስርዕ',orderP:'ንስጉምታት ብቕደም ተኸተል ጠውቕ፡ ካብ ቀዳማይ ክሳብ መወዳእታ።',match:'መዛምድቲ ኣራኽብ',matchP:'ሓደ ጠውቕ፡ ድሕሪኡ ነቲ ምስኡ ዝኸይድ ጠውቕ።',pic:'ኣብ ስእሊ እንታይ ትርኢ?',benedict:'ኣየናይ ስእሊ እዩ ኤግስ ቤነዲክት ዘርኢ?',say:'እንታይ ንብል?',
  good:'ልክዕ!',bad:'ቀሪብካ። ቅኑዕ ቅደም ተኸተል እዚ እዩ',badM:'ቀሪብካ። ቅኑዓት መዛምድቲ እዚኦም እዮም',next:'ንቕድሚት',fin:'ምዕራፍ ወድእ',fix:'ጌጋታት ኣርም',learned:'እንታይ ተማሂርካ',resume:n=>'ካብ ስጉምቲ '+n+' ንቐጽል?',resumeP:'ዝቖምካሉ ቦታ ዓቂብናልካ ኣለና።',go:'ቀጽል',over:'ካብ መጀመርታ',
  done:'ምዕራፍ ተዛዚሙ',perfect:'ምዕራፍ ተዛዚሙ፡ ብዘይ ጌጋ!',score:(o,t)=>'ኣብ ቀዳማይ ግዜ '+o+' ካብ '+t+' ቅኑዕ መሊስካ።',fixed:'ጌጋታትካ እውን ኣሪምካዮም።',near:'ቀሪብካ! ቁሩብ ንምእራም ተሪፉ',nearP:'ነቲ ዝሰሓትካዮ ጥራይ መልስ፡ ምዕራፍ ይውዳእ።',toNext:n=>'ዝቕጽል ምዕራፍ: '+n,all:'ኩሎም ምዕራፋት',cert:'ምስክር ወረቐትካ',
  certH:'ምስክር ወረቐት',certP:'ኩሎም ክፉታት ምዕራፋት ስለ ዝወዳእካ፡ ',certF:'ንኣመሓዳሪ ፈረቓ ኣርእዮ። ንስልጠና ኣብ ፈረቓ ዘጽድቕ ኣመሓዳሪ እዩ።',close:'ዕጸው',bz:['ጽቡቕ! ከምኡ ኢና ንመሃር።','ጽቡቕ ጌርካ፡ ሓደ ስጉምቲ ንቕድሚት።','ብጣዕሚ ጽቡቕ። ንቐጽል?'],bzA:'ኩሉ ወዲእካ። ጽቡቕ ጌርካ!'}};
@@ -73,6 +73,11 @@ function make(kind,k,at,r){
   if(kind==='benedict')return {x:'photos',q:'benedict',o:['ben_salmon','shakshuka','brunch_burger','french_toast'],a:0,why:k.p,after:at};
   return null;
 }
+/* the line after a photo question: the dish and the first things in it, from its own card */
+function sign(k){
+  const g=(k.ing||[]).slice(0,3).map(z=>z[0]),f=l=>{const t=v=>typeof v==='string'?v:v[l]||v.he||'';return t(k.n)+(g.length?': '+g.map(t).join(', '):'');};
+  if(typeof k.n==='string')return f('he');const o={};LG.forEach(l=>{if(k.n[l])o[l]=f(l);});return o;
+}
 function extras(c){
   const r=rnd(W+c.id),out=[];
   (PLAN[c.id]||[]).forEach(z=>{const q=make(z[0],c.cards[z[1]],z[1],r);if(q)out.push(q);});
@@ -81,7 +86,7 @@ function extras(c){
     const u=typeof UNIT!=='undefined'&&UNIT&&S.content.units.find(z=>z.id===UNIT),pool=(u?u.chapters:[c]).flatMap(z=>z.cards).filter(k=>photo(k)&&!HOLD.test(H(k.n)));
     const pic=mix(D.filter(z=>photo(z[0])),r)[0];
     if(pic){const n=H(pic[0].n),seen=[n],o=mix(pool,r).filter(k=>{const m=H(k.n);if(seen.includes(m)||(alike(n,m)&&!/פנקייק/.test(n)))return false;seen.push(m);return true;}).slice(0,3);
-      if(o.length>=2)out.push({x:'pic',src:photo(pic[0]),q:'pic',o:[pic[0].n].concat(o.map(k=>k.n)),a:0,after:pic[1]});}
+      if(o.length>=2)out.push({x:'pic',src:photo(pic[0]),q:'pic',o:[pic[0].n].concat(o.map(k=>k.n)),a:0,why:sign(pic[0]),after:pic[1]});}
     for(const z of mix(D,r)){if(out.length>=2)break;
       const st=z[0].steps||[],ord=st.length>=3&&st.length<=5&&st.every(s=>short(s,110));
       const q=(ord&&r()<.5?make('order',z[0],z[1],r):null)||make('match',z[0],z[1],r)||(ord?make('order',z[0],z[1],r):null);
@@ -152,7 +157,14 @@ window.open=function(ci,quizOnly,inHub){
     modal('🐣',X().resume(s.p+1),X().resumeP,[[X().go,()=>{if(cur!==me)return;addRe(s.re);cur.order=s.o;cur.ans=s.a;cur.p=s.p;draw();}],[X().over,()=>{const t=store();if(t.pos)delete t.pos[KEYP(me.src)];save(t);},1]]);
   }
 };
+/* a second tap that lands on a screen that has just changed is ignored: it skipped a card, or answered a question nobody read */
+let quiet=0;const hush=()=>{quiet=performance.now()+400;};
+window.addEventListener('click',e=>{if(e.isTrusted&&performance.now()<quiet){e.stopImmediatePropagation();e.preventDefault();}},true);
+/* the phone's own back closes an open window together with the chapter under it */
+window.addEventListener('popstate',()=>document.querySelectorAll('.modal,.lxcert').forEach(m=>m.remove()),true);
+setTimeout(()=>{const l=$('s-load');if(l&&l.classList.contains('on')){const p=document.createElement('p');p.setAttribute('role','status');p.textContent=X().slow;l.querySelector('.center').appendChild(p);}},8000);
 window.draw=function(){
+  hush();
   if(!cur.seq)prep();
   const s=cur.seq[cur.p],nc=cur.c.cards.length;cur.tmp=null;cur.sel=null;
   cur.i=!s?nc+cur.c.quiz.length:s.k==='c'?s.n:nc+s.n;
