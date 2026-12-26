@@ -72,7 +72,9 @@ h2.sec{font:900 21px Rubik;margin:24px 0 10px;color:var(--gold)}
 body[data-brand~=wboard]{--gold:var(--b-red);--ink:var(--b-deep);--muted:#6B4A2B;--card:var(--b-paper);--line:var(--b-line);--mint:#1F6B34;background:var(--b-cream);color:var(--b-deep)}
 [data-brand~=wboard] h1.hi,[data-brand~=wboard] h2.sec,[data-brand~=wboard] .panel h1,[data-brand~=wboard] .p .nm,[data-brand~=wboard] .det h3{font-family:var(--b-font);font-weight:800}
 [data-brand~=wboard] h1.hi span{text-shadow:none}[data-brand~=wboard] .go svg text{fill:var(--b-red);font-family:var(--b-font)}
-[data-brand~=wboard] .cup{background:var(--b-yellow);box-shadow:0 0 0 4px var(--b-paper),0 6px 18px rgba(117,64,28,.22);animation:none}
+.go .cup svg.wtr{position:static;width:100%;height:100%;overflow:hidden;border-radius:50%}
+[data-brand~=wboard] .go svg text{fill:#8f1d17}
+[data-brand~=wboard] .cup{background:#8f1d17;box-shadow:0 0 0 4px var(--b-paper),0 6px 18px rgba(117,64,28,.22);animation:none}
 [data-brand~=wboard] .cnt{grid-template-columns:repeat(3,1fr)}[data-brand~=wboard] .cnt b{font:400 30px/1 var(--b-display)}[data-brand~=wboard] .cnt .a b{color:#75401C}[data-brand~=wboard] .cnt .m b{color:var(--b-red)}
 [data-brand~=wboard] .cnt small,[data-brand~=wboard] .dots span,[data-brand~=wboard] .flag{font-family:var(--b-font);font-weight:700}
 [data-brand~=wboard] .panel,[data-brand~=wboard] .cnt div,[data-brand~=wboard] .p,[data-brand~=wboard] .how,[data-brand~=wboard] .fix{border-radius:var(--b-r);background:var(--b-paper);box-shadow:var(--b-shadow)}
@@ -87,6 +89,8 @@ body[data-brand~=wboard]{--gold:var(--b-red);--ink:var(--b-deep);--muted:#6B4A2B
 <div class="wrap" id="app"></div>
 <script src="../../kitchen/loader.js"></script>
 <script>
+/* כפתור הכניסה ללומדה: מלצר עם מגש (ארנון, 26.12.2026: "תשים מלצר בבורדו") */
+const WAITER='<svg class="wtr" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="wtrC"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#wtrC)"><path d="M16 104V68Q16 48 34 48H48Q66 48 66 68V104Z" fill="#fff6dc"/><path d="M26 104V52L41 77L56 52V104Z" fill="#3d2412"/><circle cx="41" cy="86" r="2.6" fill="#fff6dc"/></g><circle cx="41" cy="29" r="13.5" fill="#fff6dc"/><path d="M41 53L30 46.5V59.5ZM41 53L52 46.5V59.5Z" fill="#3d2412"/><circle cx="41" cy="53" r="2.8" fill="#3d2412"/><path d="M61 59L76 66L78 41" fill="none" stroke="#fff6dc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="76" cy="37.5" rx="17" ry="4" fill="#fff6dc"/><path d="M69 17H83L81 34H71Z" fill="#fff6dc"/><path d="M70 23H82" stroke="#8f1d17" stroke-width="3"/></svg>';
 const API="https://script.google.com/macros/s/AKfycbxur2iikBvGaYvYCvJeLKCT8V2lE6bxWKNG6J1B5JPs6sUudLhe3Xl9erX-vAXsWtxI/exec";
 const QS=new URLSearchParams(location.search),TOKEN=(QS.get('t')||'').trim();
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&QS.get('local')==='1';
@@ -132,7 +136,7 @@ function draw(R){
   const live=P.filter(p=>!p.cut);
   const notS=live.filter(p=>!nDone(p)).length,full=live.filter(p=>nDone(p)===scope(p).length).length,mid=live.length-notS-full;
   const passed=live.filter(p=>p.exams&&p.exams.x80&&p.exams.x80.st==='passed').length;
-  let h='<span class="b-top" role="img" aria-label="Benedict"></span><div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="cup">🍳</span><svg viewBox="0 0 152 152" aria-hidden="true"><path id="goArc" d="M 17.0,76.0 A 59.0,59.0 0 0 1 135.0,76.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="cup">🍳</span>')+
+  let h='<span class="b-top" role="img" aria-label="Benedict"></span><div class="head">'+(R.view?'<a class="go" href="'+esc(R.view)+'" aria-label="לצפייה בלומדה כמו שהמתלמד רואה אותה"><span class="cup">'+WAITER+'</span><svg viewBox="0 0 152 152" aria-hidden="true"><path id="goArc" d="M 17.0,76.0 A 59.0,59.0 0 0 1 135.0,76.0" fill="none"/><text><textPath href="#goArc" startOffset="50%" text-anchor="middle">כניסה ללומדה</textPath></text></svg></a>':'<span class="cup">'+WAITER+'</span>')+
     '<div><h1 class="hi">היי<br><span>'+esc(R.name)+'!</span></h1><p class="sub">מי איפה בלומדת המלצרים.</p>'+(R.demo?'<span class="chip">הדגמה: שמות לדוגמה</span>':'')+'</div></div>'+
     '<p class="fix">🐣 מצאת טעות או משהו חסר בלומדה? כתוב לביצי בקבוצה "פלור +", והוא יתקן.</p>';
   h+='<div class="cnt"><div class="a"><b>'+notS+'</b><small>לא התחילו</small></div><div class="m"><b>'+mid+'</b><small>באמצע</small></div><div class="d"><b>'+full+'</b><small>סיימו מה שפתוח</small></div></div>';
