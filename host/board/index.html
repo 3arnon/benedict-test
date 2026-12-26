@@ -144,7 +144,7 @@ h1,h2,p{margin:0}
 <div id="splash" aria-hidden="true"><i class="bg"></i><div class="in"><i class="rays"></i><i class="s-sun"></i><p class="s-hi"><span>בוקר</span> <span>טוב</span><span>!</span></p><p class="s-wait">רגע, השמש כבר עולה</p></div></div>
 <section class="screen on" id="s-load"><div class="center"><div><div class="spin"></div><p>רגע, טוען את ההתקדמות</p></div></div></section>
 <section class="screen" id="s-bad"><div class="center"><div class="glass"><h1>הקישור לא נפתח</h1><p>זה קישור למנהלים בלבד. ייתכן שהוא לא הועתק עד הסוף.</p></div></div></section>
-<section class="screen" id="s-err"><div class="center"><div class="glass"><h1>אין חיבור כרגע</h1><p>בדקי שיש אינטרנט ונסי שוב.</p><p style="margin-top:20px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
+<section class="screen" id="s-err"><div class="center"><div class="glass"><h1>אין חיבור כרגע</h1><p>כדאי לבדוק את האינטרנט ולנסות שוב.</p><p style="margin-top:20px"><button class="btn" id="retry">לנסות שוב</button></p></div></div></section>
 <section class="screen" id="s-board"><div class="wrap" id="board"></div></section>
 
 <noscript><p style="padding:30px;text-align:center">כדי לפתוח את הלוח צריך להפעיל JavaScript בדפדפן.</p></noscript>
@@ -254,7 +254,7 @@ function draw(R){
     '<span class="logo" role="img" aria-label="Benedict"></span><h1 class="title">בוקר טוב'+(R.name?'<br>'+esc(R.name):'')+'</h1>'+
     '<p class="sub">מי איפה בלומדה</p><p class="lead">ההתקדמות של המארחות החדשות, לפני ההתלמדות הראשונה בדלת.</p>';
   if(R.demo)h+='<span class="chip">הדגמה: השמות והנתונים לדוגמה בלבד</span>';
-  h+='<p class="note glass"><i aria-hidden="true">🐣</i><span><b>הודעה מביצי</b>יש הערה על הלומדה? אפשר לשלוח אותה בקבוצה, וככה נשתפר כל הזמן.</span></p>';
+  h+='<p class="note glass"><i aria-hidden="true">🐣</i><span><b>הודעה מביצי</b>יש הערה על הלומדה? '+(R.name==='סוזן'||R.demo?'אפשר לשלוח אותה בקבוצה':'אפשר לכתוב אותה לביצי')+', וככה נשתפר כל הזמן.</span></p>';
   h+='<div class="sum"><div class="glass"><b>'+fresh+'</b><span>לא התחילו</span></div><div class="glass"><b>'+mid+'</b><span>באמצע</span></div><div class="glass fin"><b>'+fin+'</b><span>סיימו</span></div></div>';
 
   if(!P.length){
@@ -271,7 +271,7 @@ function draw(R){
         '<span class="meta"><span>'+p.n+' מתוך '+N+' פרקים</span><span>'+act+'</span></span>'+bonus(p)+
         '<span class="hint">לחיצה מראה פרק אחרי פרק</span><ul class="more">'+more+'</ul></button></li>';
     }).join('')+'</ul>'+
-    (R.bonus?'<p class="note glass"><i aria-hidden="true">🍸</i><span><b>פרק הבונוס: '+esc(R.bonus.n)+'</b>הוא נעול, ונפתח למארחת רק בהמלצה שלך, אחרי ההתלמדות. כותבים בקבוצה: "ביצי, לפתוח את פרק השתייה ל" ואת השם שלה.</span></p>':'')+
+    (R.bonus?'<p class="note glass"><i aria-hidden="true">🍸</i><span><b>פרק הבונוס: '+esc(R.bonus.n)+'</b>'+(R.name==='סוזן'||R.demo?'הוא נעול, ונפתח למארחת רק בהמלצה שלך, אחרי ההתלמדות. כותבים בקבוצה: "ביצי, לפתוח את פרק השתייה ל" ואת השם שלה.':'הוא נעול, ונפתח למארחת רק בהמלצה של סוזן, אחרי ההתלמדות.')+'</span></p>':'')+
     '<p class="key"><span><i class="on"></i>פרק שהושלם בלי טעות</span><span><i class="miss"></i>פרק שהושלם עם טעות בניסיון הראשון</span><span><i></i>עוד לא</span></p>';
 
     /* where do they get it wrong: chapters by first-try mistakes */
