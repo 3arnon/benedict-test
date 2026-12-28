@@ -36,13 +36,15 @@ const TITLE={waiter:'לומדת המלצרים',bar:'לומדת הבר',host:'ל
 const X=()=>STR[lang()]||STR.he,H=v=>v==null?'':typeof v==='string'?v:(v.he||''),e_=s=>esc(String(s));
 
 /* ---------- questions made from the cards. Which card gives which question is chosen by hand; dishes are chosen by the rules below ---------- */
+/* only for the local preview: what the server's dated_ does. ?on=2027-01-03 shows the day after the switch */
+window.dated=function(o,day){if(Array.isArray(o))return o.map(v=>dated(v,day)).filter(v=>v!==undefined);if(o&&typeof o==='object'){if(o.till)return day<=o.till?dated(o.a,day):o.b===undefined?undefined:dated(o.b,day);const r={};for(const k in o){const v=dated(o[k],day);if(v!==undefined)r[k]=v;}return r;}return o;};
 const PLAN={
  waiter:{w1:[['order',5]],w2:[['order',4]],w3:[['order',1],['match',4]],w4:[['order',5]],w6:[['order',1]],w7:[['order',2]],w8:[['order',2]],w9:[['match',1]]},
  bar:{b1:[['match',4]],h2:[['match',1]],h3:[['match',1]],x2:[['match',1]],x5:[['order',1]]},
- host:{c1:[['say',2]],c2:[['match',2]],c5:[['order',2]],c7:[['match',1]],d1:[['match',3]],d3:[['match',5]]},
+ host:{c1:[['say',2]],c2:[['match',2]],c5:[['order',2]],c7:[['match',1]],d1:[['match',3]],d3:[['match',3]],d4:[['match',1]]},
  kitchen:{k1:[['benedict',1]],k1b:[['say',5],['match',3]],k2:[['match',3]],h5:[['order',1]]}}[W];
 /* dishes whose sources still disagree, or whose photo does not match the text: no question is built from them until the managers answer */
-const HOLD=/אבוקדו|קיסר|יווני|סטייק|קורנביף|אמריקנו|שוקו|מימוזה|אסטרייה|טובורג|שקמה|דף עזר|מאצ'ה|הפתיחים/;
+const HOLD=/אבוקדו|קיסר|יווני|סטייק|קורנביף|אמריקנו|שוקו|מימוזה|אסטרייה|טובורג|שקמה|דף עזר|מאצ'ה|הפתיחים|מוחיטו|פסיפלורה|מרגריטה אננס|תפוח-קרמל/;
 /* photos that look alike are never offered against each other */
 const ALIKE=[/בורגר|המבורגר|קריספי/,/סלט|ירקות/,/בייגל|לחמים|פרצל/,/בוקר/,/פילי/,/קפה קר|שוקו קר|אמריקנו קר|פראפה|מאצ'ה/,/שוקו|קורטדו|אמריקנו/,/אגז בנדיקט/,/פנקייק/,/ספריץ|מרגריטה|גריבלדי|איסט|קלובר|מרטיני|קולר|פיז|מימוזה/];
 const alike=(a,b)=>ALIKE.some(r=>r.test(a)&&r.test(b));
@@ -81,9 +83,9 @@ function sign(k){
 function extras(c){
   const r=rnd(W+c.id),out=[];
   (PLAN[c.id]||[]).forEach(z=>{const q=make(z[0],c.cards[z[1]],z[1],r);if(q)out.push(q);});
-  const D=c.cards.map((k,i)=>[k,i]).filter(z=>z[0].t==='dish'&&!HOLD.test(H(z[0].n)));
+  const D=c.cards.map((k,i)=>[k,i]).filter(z=>z[0].t==='dish'&&!z[0].old&&!HOLD.test(H(z[0].n)));
   if(out.length<2&&D.length){
-    const u=typeof UNIT!=='undefined'&&UNIT&&S.content.units.find(z=>z.id===UNIT),pool=(u?u.chapters:[c]).flatMap(z=>z.cards).filter(k=>photo(k)&&!HOLD.test(H(k.n)));
+    const u=typeof UNIT!=='undefined'&&UNIT&&S.content.units.find(z=>z.id===UNIT),pool=(u?u.chapters:[c]).flatMap(z=>z.cards).filter(k=>photo(k)&&!k.old&&!HOLD.test(H(k.n)));
     const pic=mix(D.filter(z=>photo(z[0])),r)[0];
     if(pic){const n=H(pic[0].n),seen=[n],o=mix(pool,r).filter(k=>{const m=H(k.n);if(seen.includes(m)||(alike(n,m)&&!/פנקייק/.test(n)))return false;seen.push(m);return true;}).slice(0,3);
       if(o.length>=2)out.push({x:'pic',src:photo(pic[0]),q:'pic',o:[pic[0].n].concat(o.map(k=>k.n)),a:0,why:sign(pic[0]),after:pic[1]});}
