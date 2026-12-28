@@ -44,9 +44,9 @@
   css.textContent=
   '#bzn{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:18px;background:rgba(40,12,24,.66);overflow:auto;direction:rtl}'+
   '#bzn .bx{position:relative;width:100%;max-width:372px;border-radius:30px;background:#FFC21A;color:#3A1020;text-align:center;overflow:hidden;box-shadow:0 26px 70px rgba(20,0,10,.5);font-family:Assistant,Heebo,system-ui,sans-serif}'+
-  '#bzn .up{position:relative;height:232px;background:#FF5C8A;overflow:hidden}'+
-  '#bzn .up::after{content:"";position:absolute;inset:auto -12% -74px;height:120px;border-radius:50%;background:#FFC21A}'+
-  '#bzn .up i{position:absolute;border-radius:50%;background-size:cover;border:5px solid #FFF6DC;box-shadow:0 8px 18px rgba(60,0,24,.28);z-index:1}'+
+  '#bzn .up{position:relative;padding:16px 14px 34px;background:#FF5C8A;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}'+
+  '#bzn .up::after{content:"";position:absolute;inset:auto -12% -98px;height:120px;border-radius:50%;background:#FFC21A}'+
+  '#bzn .up i{position:relative;box-sizing:border-box;width:30%;aspect-ratio:1;border-radius:50%;background-size:cover;border:4px solid #FFF6DC;z-index:1}#bzn .up i:first-child{margin-right:16%}#bzn .up i:nth-child(2){margin-left:16%}'+
   '#bzn .tx{position:relative;z-index:2;padding:4px 22px 22px}'+
   '#bzn h2{margin:0;font-weight:800;font-size:38px;line-height:1;letter-spacing:-.8px;color:#3A1020;text-wrap:balance}'+
   '#bzn p{margin:12px auto 0;max-width:290px;font-size:18px;line-height:1.4;font-weight:600;color:#3A1020}'+
@@ -57,10 +57,10 @@
   '@keyframes bznIn{0%{transform:scale(.72) rotate(-4deg);opacity:0}60%{transform:scale(1.04) rotate(1deg);opacity:1}100%{transform:none}}'+
   '@keyframes bznD{0%{transform:translateY(190px) rotate(40deg)}100%{transform:none}}'+
   '#bzn .bx{animation:bznIn .5s cubic-bezier(.2,.8,.2,1) both}#bzn .up i{animation:bznD .7s cubic-bezier(.2,1.3,.4,1) both}'+
-  '@media (max-height:620px){#bzn .up{height:176px}#bzn .up i{scale:.8}}'+
+  '@media (max-height:620px){#bzn .up{padding:10px 52px 30px}}'+
   '@media (prefers-reduced-motion:reduce){#bzn .bx,#bzn .up i{animation:none!important}}'+
   '.bzt{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:14px 0;padding:12px 16px;border:0;border-radius:22px;background:#FF5C8A;color:#3A1020;text-align:right;text-decoration:none;font-family:Assistant,Heebo,sans-serif;box-shadow:0 8px 22px rgba(120,10,50,.18);cursor:pointer}'+
-  '.bzt .ph{flex:none;display:flex}.bzt .ph i{width:54px;height:54px;border-radius:50%;background-size:cover;border:3px solid #FFF6DC;margin-inline-start:-24px}.bzt .ph i:first-child{margin-inline-start:0}'+
+  '.bzt .ph{flex:none;display:flex}.bzt .ph i{width:54px;height:54px;border-radius:50%;background-size:cover;border:3px solid #FFF6DC;margin-inline-start:4px}.bzt .ph i:first-child{margin-inline-start:0}'+
   '.bzt b{display:block;font-size:19px;line-height:1.15;font-weight:800;color:#3A1020}.bzt small{display:block;margin-top:3px;font-size:15px;line-height:1.3;font-weight:600;color:#3A1020}';
   document.head.appendChild(css);
   var bg=function(n){return 'background-image:url('+base+n+'.webp)';};
@@ -76,9 +76,9 @@
   }
   function open(){
     back=document.activeElement;box=document.createElement('div');box.id='bzn';
-    var D=[['apple',98,-24,112],['passion',96,196,118],['choco',104,284,96],['pine',10,62,104],['mango',42,122,140]];
+    var D=['passion','mango','pine','choco','apple'];
     box.innerHTML='<div class="bx" role="dialog" aria-modal="true" aria-labelledby="bzn-h"><button class="xx" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
-      '<div class="up" aria-hidden="true">'+D.map(function(d,i){return '<i style="top:'+d[1]+'px;right:'+d[2]+'px;width:'+d[3]+'px;height:'+d[3]+'px;animation-delay:'+(.12+i*.07)+'s;'+bg(d[0])+'"></i>';}).join('')+'</div>'+
+      '<div class="up" aria-hidden="true">'+D.map(function(d,i){return '<i style="animation-delay:'+(.12+i*.07)+'s;'+bg(d)+'"></i>';}).join('')+'</div>'+
       '<div class="tx"><h2 id="bzn-h">יש תפריט קוקטיילים חדש!</h2><p>'+(new Date()<new Date(2027,0,3)?'חמישה קוקטיילים חדשים עולים לתפריט ב-3.1.2027. בואו להכיר אותם לפני האורחים.':'חמישה קוקטיילים חדשים כבר בתפריט. בואו להכיר אותם.')+'</p>'+
       '<button class="ok">לראות מה התחלף</button><button class="no">אחר כך</button></div></div>';
     document.body.appendChild(box);

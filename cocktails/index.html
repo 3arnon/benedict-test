@@ -9,7 +9,7 @@
 <title>תפריט הקוקטיילים החדש | בנדיקט בילו</title>
 <meta property="og:title" content="תפריט הקוקטיילים החדש: מה התחלף">
 <meta property="og:description" content="חמישה קוקטיילים חדשים, בתפריט מ-3.1.2027">
-<meta property="og:image" content="https://3arnon.github.io/benedict-test/cocktails/og.jpg">
+<meta property="og:image" content="https://3arnon.github.io/benedict-test/cocktails/og-2027.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,12 +33,12 @@ h1{font-weight:800;font-size:clamp(46px,14.2vw,76px);line-height:.94;letter-spac
 .dk{background:var(--c);color:var(--i);padding:46px 0 40px;scroll-margin-top:0}
 .dk h2{font-weight:800;font-size:clamp(38px,11.4vw,58px);line-height:.98;letter-spacing:-1.1px;text-wrap:balance}
 .dk .en{margin-top:8px;font-size:18px;font-weight:600;text-align:right}
-.dk figure{margin:22px 0 26px;text-align:center}
-.dk img{display:block;width:min(100%,360px);aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;margin:0 auto;border:7px solid var(--i)}
+.dk figure,.stay figure{margin:22px 0 26px;text-align:center}
+.dk img,.stay img{display:block;width:min(100%,330px);aspect-ratio:4/5;height:auto;border-radius:32px;background:#F5F2EC;margin:0 auto;border:7px solid var(--i,var(--plum))}
 figcaption{margin-top:10px;font-size:15px}
 .dk h3,.box h3{font-size:18px;font-weight:700}
 .ing{margin:4px 0 20px}.ing li{font-size:31px;line-height:1.2;font-weight:800;letter-spacing:-.4px}
-dl div{padding:12px 0;border-top:2px solid var(--i)}dt{font-size:16px;font-weight:600}dd{font-size:21px;line-height:1.3;font-weight:800}
+dl div{padding:12px 0;border-top:2px solid var(--i,var(--plum))}dt{font-size:16px;font-weight:600}dd{font-size:21px;line-height:1.3;font-weight:800}
 .box{padding:46px 0}.box h2{font-weight:800;font-size:clamp(34px,10vw,48px);line-height:1;letter-spacing:-.8px;margin-bottom:16px;text-wrap:balance}
 .stay{background:#fff}.stay b{font-size:26px;font-weight:800;display:block;line-height:1.2}
 .down{background:#EFE4C6}.down h3{margin-top:16px}.dn li{font-size:23px;font-weight:700;line-height:1.45;}.gone .dn li{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--pink)}.hero :focus-visible,.safe :focus-visible{outline-color:#fff}
@@ -58,34 +58,34 @@ dl div{padding:12px 0;border-top:2px solid var(--i)}dt{font-size:16px;font-weigh
 <body>
 <header class="head"><button id="back" aria-label="חזרה ללומדה" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><div class="lg" role="img" aria-label="בנדיקט"></div></header>
 <main>
-<div class="hero"><div class="in"><h1>חמישה קוקטיילים חדשים!</h1><p class="when">בתפריט מ-3.1.2027</p><p class="till" id="till">עד 2.1 מוכרים את הקוקטיילים של היום. כאן לומדים את החדשים מראש.</p><nav class="nav" aria-label="הקוקטיילים החדשים"><a href="#passion"><i style="background-image:url(passion.webp)"></i><span>ספייסי ג&#x27;ין פסיפלורה</span></a><a href="#mango"><i style="background-image:url(mango.webp)"></i><span>מוחיטו מנגו</span></a><a href="#pine"><i style="background-image:url(pine.webp)"></i><span>מרגריטה אננס</span></a><a href="#choco"><i style="background-image:url(choco.webp)"></i><span>אספרסו מרטיני שוקולד</span></a><a href="#apple"><i style="background-image:url(apple.webp)"></i><span>אולד פאשן תפוח-קרמל</span></a></nav></div></div>
+<div class="hero"><div class="in"><h1>חמישה קוקטיילים חדשים!</h1><p class="when">בתפריט מ-3.1.2027</p><p class="till" id="till">עד 2.1 מוכרים את הקוקטיילים של היום. כאן לומדים את החדשים מראש.</p><nav class="nav" aria-label="הקוקטיילים החדשים"><a href="#passion"><i style="background-image:url(passion.webp)"></i><span>ספייסי ג&#x27;ין פסיפלורה</span></a><a href="#mango"><i style="background-image:url(mango.webp)"></i><span>מוחיטו מנגו</span></a><a href="#pine"><i style="background-image:url(pine.webp)"></i><span>מרגריטה אננס</span></a><a href="#choco"><i style="background-image:url(choco.webp)"></i><span>אספרסו מרטיני שוקולד</span></a><a href="#apple"><i style="background-image:url(apple.webp)"></i><span>אולד פשן תפוח-קרמל</span></a></nav></div></div>
 <section class="dk" id="passion" style="--c:#FF5C8A;--i:#3A1020"><div class="in">
 <h2>ספייסי ג&#x27;ין פסיפלורה</h2><p class="en" lang="en" dir="ltr">Spicy Passion Gin</p>
-<figure><img src="../barlearn/img/d/dr_n_passion.webp" width="960" height="720" alt="ספייסי ג&#x27;ין פסיפלורה, כוס מימוזה" ><figcaption>התמונה להמחשה</figcaption></figure>
-<h3>מה יש בו</h3><ul class="ing"><li>ג&#x27;ין</li><li>פסיפלורה</li><li>אשכוליות</li><li>צ&#x27;ילי</li></ul>
-<dl><div><dt>הכוס</dt><dd>כוס מימוזה</dd></div><div><dt>הקישוט</dt><dd>צ&#x27;ילי מיובש, 3 טיפות שמן זית ופרח ורדים מיובש</dd></div><div><dt>כמויות ואופן ההכנה</dt><dd>יעודכן</dd></div></dl>
+<figure><img src="passion-full.webp" width="720" height="900" alt="ספייסי ג&#x27;ין פסיפלורה, מימוזה (קופ)" ><figcaption>התמונה מספר הבר 2027</figcaption></figure>
+<h3>מה יש בו</h3><ul class="ing"><li>ג&#x27;ין</li><li>צ&#x27;ילי חריף</li><li>פסיפלורה</li><li>אשכולית לבנה</li></ul>
+<dl><div><dt>הכוס</dt><dd>מימוזה (קופ)</dd></div><div><dt>הקישוט</dt><dd>3 טיפות שמן זית וצ&#x27;ילי יבש (שאטה)</dd></div></dl>
 </div></section><section class="dk" id="mango" style="--c:#FFC21A;--i:#3A1020"><div class="in">
 <h2>מוחיטו מנגו</h2><p class="en" lang="en" dir="ltr">Mango Mojito</p>
-<figure><img src="../barlearn/img/d/dr_n_mango.webp" width="960" height="720" alt="מוחיטו מנגו, לואובול" loading="lazy"><figcaption>התמונה להמחשה</figcaption></figure>
+<figure><img src="mango-full.webp" width="720" height="900" alt="מוחיטו מנגו, לואובול (וויסקי)" loading="lazy"><figcaption>התמונה מספר הבר 2027</figcaption></figure>
 <h3>מה יש בו</h3><ul class="ing"><li>רום לבן</li><li>מנגו</li><li>נענע</li><li>לימון</li></ul>
-<dl><div><dt>הכוס</dt><dd>לואובול</dd></div><div><dt>הקישוט</dt><dd>3 אוכמניות, תפרחת נענע ופרוסת לימון</dd></div><div><dt>כמויות ואופן ההכנה</dt><dd>יעודכן</dd></div></dl>
+<dl><div><dt>הכוס</dt><dd>לואובול (וויסקי)</dd></div><div><dt>הקישוט</dt><dd>3 אוכמניות, תפרחת נענע ופרוסת לימון דקה</dd></div></dl>
 </div></section><section class="dk" id="pine" style="--c:#B9D64C;--i:#24310A"><div class="in">
-<h2>מרגריטה אננס</h2><p class="en" lang="en" dir="ltr">Pineapple Salvia Margarita</p>
-<figure><img src="../barlearn/img/d/dr_n_pine.webp" width="960" height="720" alt="מרגריטה אננס, כוס מימוזה" loading="lazy"><figcaption>התמונה להמחשה</figcaption></figure>
+<h2>מרגריטה אננס</h2><p class="en" lang="en" dir="ltr">Pineapple Margarita</p>
+<figure><img src="pine-full.webp" width="720" height="900" alt="מרגריטה אננס, מימוזה (קופ)" loading="lazy"><figcaption>התמונה מספר הבר 2027</figcaption></figure>
 <h3>מה יש בו</h3><ul class="ing"><li>טקילה</li><li>טריפל סק</li><li>אננס</li><li>מרווה</li></ul>
-<dl><div><dt>הכוס</dt><dd>כוס מימוזה</dd></div><div><dt>הקישוט</dt><dd>גבעול טימין וסומאק</dd></div><div><dt>כמויות ואופן ההכנה</dt><dd>יעודכן</dd></div></dl>
+<dl><div><dt>הכוס</dt><dd>מימוזה (קופ)</dd></div><div><dt>הקישוט</dt><dd>תימין וסומק</dd></div></dl>
 </div></section><section class="dk" id="choco" style="--c:#4A2416;--i:#FFF1D6"><div class="in">
 <h2>אספרסו מרטיני שוקולד</h2><p class="en" lang="en" dir="ltr">Chocolate Espresso Martini</p>
-<figure><img src="../barlearn/img/d/dr_n_choco.webp" width="960" height="720" alt="אספרסו מרטיני שוקולד, כוס מימוזה" loading="lazy"><figcaption>התמונה להמחשה</figcaption></figure>
-<h3>מה יש בו</h3><ul class="ing"><li>וודקה</li><li>אספרסו</li><li>ליקר שוקולד מריר</li></ul>
-<dl><div><dt>הכוס</dt><dd>כוס מימוזה</dd></div><div><dt>הקישוט</dt><dd>3 פולי קפה שלמים</dd></div><div><dt>כמויות ואופן ההכנה</dt><dd>יעודכן</dd></div></dl>
+<figure><img src="choco-full.webp" width="720" height="900" alt="אספרסו מרטיני שוקולד, מימוזה (קופ)" loading="lazy"><figcaption>התמונה מספר הבר 2027</figcaption></figure>
+<h3>מה יש בו</h3><ul class="ing"><li>וודקה</li><li>ליקר שוקולד מריר</li><li>אספרסו</li></ul>
+<dl><div><dt>הכוס</dt><dd>מימוזה (קופ)</dd></div><div><dt>הקישוט</dt><dd>3 פולי קפה</dd></div></dl>
 </div></section><section class="dk" id="apple" style="--c:#F08A2E;--i:#3A1020"><div class="in">
-<h2>אולד פאשן תפוח-קרמל</h2><p class="en" lang="en" dir="ltr">Caramel Apple Old Fashioned</p>
-<figure><img src="../barlearn/img/d/dr_n_apple.webp" width="960" height="720" alt="אולד פאשן תפוח-קרמל, לואובול" loading="lazy"><figcaption>התמונה להמחשה</figcaption></figure>
+<h2>אולד פשן תפוח-קרמל</h2><p class="en" lang="en" dir="ltr">Caramel Apple Old Fashioned</p>
+<figure><img src="apple-full.webp" width="720" height="900" alt="אולד פשן תפוח-קרמל, לואובול (וויסקי)" loading="lazy"><figcaption>התמונה מספר הבר 2027</figcaption></figure>
 <h3>מה יש בו</h3><ul class="ing"><li>וויסקי סאוור</li><li>קרמל</li><li>תפוחים</li></ul>
-<dl><div><dt>הכוס</dt><dd>לואובול</dd></div><div><dt>הקישוט</dt><dd>תפוז מיובש</dd></div><div><dt>כמויות ואופן ההכנה</dt><dd>יעודכן</dd></div></dl>
+<dl><div><dt>הכוס</dt><dd>לואובול (וויסקי)</dd></div><div><dt>הקישוט</dt><dd>תפוז מיובש</dd></div></dl>
 </div></section>
-<section class="box stay"><div class="in"><h2>מה נשאר</h2><b>מימוזה קלאסית</b><p>היא ממשיכה איתנו גם בתפריט החדש.</p></div></section>
+<section class="box stay"><div class="in"><h2>מה נשאר</h2><b>מימוזה קלאסית</b><p>היא ממשיכה איתנו גם בתפריט החדש.</p><figure><img src="mimosa-full.webp" width="720" height="900" alt="מימוזה קלאסית, מימוזה (קופ)" loading="lazy"><figcaption>התמונה מספר הבר 2027</figcaption></figure><h3>מה יש בה</h3><ul class="ing"><li>קאווה</li><li>מיץ תפוזים</li></ul><dl><div><dt>הכוס</dt><dd>מימוזה (קופ), עם 2 קוביות קרח</dd></div><div><dt>הקישוט</dt><dd>פרוסת תפוז מיובש</dd></div></dl></div></section>
 <section class="box down"><div class="in"><h2 id="dh">מה יורד ב-3.1</h2><p id="dp">עד 2.1 הם עדיין בתפריט, ומוכרים אותם כרגיל.</p><h3>קוקטיילים</h3><ul class="dn"><li>מרגריטה טקילה מנגו</li><li>גריבלדי</li><li>איסט סייד</li><li>אספרסו מרטיני</li><li>קלובר קלאב</li></ul><h3>מוקטיילים</h3><ul class="dn"><li>ג&#x27;סמין קולר</li><li>פסיפלורה פיז</li></ul></div></section>
 <section class="box quiz" id="quiz"><div class="in"><h2>רגע לתרגל</h2><div id="q" aria-live="polite"></div></div></section>
 <section class="box safe"><div class="in"><h2>תמיד זוכרים</h2><ul><li>אורח עם רגישות? פונים למנהל המשמרת. המרכיבים שכתובים כאן הם לא רשימת אלרגנים.</li><li>אלכוהול רק למי שמלאו לו 18. יש ספק? מבקשים תעודה. אין תעודה? לא מוכרים, ופונים למנהל המשמרת.</li></ul></div></section>
@@ -99,7 +99,7 @@ dl div{padding:12px 0;border-top:2px solid var(--i)}dt{font-size:16px;font-weigh
   if(new Date()>=new Date(2027,0,3)){$('till').textContent='הם כבר בתפריט. מכירים את כולם?';$('dh').textContent='מה ירד מהתפריט';$('dp').textContent='את אלה כבר לא מוכרים.';document.body.classList.add('gone');}
   try{if(sessionStorage.getItem('bzFrom')&&history.length>1){$('back').hidden=false;$('back').onclick=function(){history.back();};}}catch(e){}
   setTimeout(function(){bzConfetti([{x:.02,y:.8,a:64,w:44},{x:.98,y:.8,a:116,w:44},{x:.5,y:.45,a:90,w:150,t:.45}]);},450);
-  var Q=[["איזה אלכוהול יש במוחיטו מנגו?",["רום לבן","טקילה","וודקה","ג'ין"],"מוחיטו מנגו: רום לבן, מנגו, נענע ולימון."],["באיזו כוס מוגש אולד פאשן תפוח-קרמל?",["לואובול","כוס מימוזה","הייבול","כוס יין"],"אולד פאשן תפוח-קרמל ומוחיטו מנגו מוגשים בלואובול. השלושה האחרים בכוס מימוזה."],["מה הקישוט של אספרסו מרטיני שוקולד?",["3 פולי קפה שלמים","תפוז מיובש","3 אוכמניות","גבעול טימין"],"3 פולי קפה שלמים."],["באיזה קוקטייל חדש יש מרווה?",["מרגריטה אננס","מוחיטו מנגו","ספייסי ג'ין פסיפלורה","אולד פאשן תפוח-קרמל"],"מרגריטה אננס: טקילה, טריפל סק, אננס ומרווה."],["מה הקישוט של ספייסי ג'ין פסיפלורה?",["צ'ילי מיובש, 3 טיפות שמן זית ופרח ורדים מיובש","גבעול טימין וסומאק","תפרחת נענע ופרוסת לימון","3 פולי קפה שלמים"],"צ'ילי מיובש, 3 טיפות שמן זית ופרח ורדים מיובש."],["איזה קוקטייל נשאר גם בתפריט החדש?",["מימוזה קלאסית","גריבלדי","איסט סייד","קלובר קלאב"],"המימוזה הקלאסית נשארת איתנו."]],i=0,ok=0;
+  var Q=[["איזה אלכוהול יש במוחיטו מנגו?",["רום לבן","טקילה","וודקה","ג'ין"],"מוחיטו מנגו: רום לבן, מנגו, נענע ולימון."],["באיזו כוס מוגש אולד פשן תפוח-קרמל?",["לואובול","כוס מימוזה","הייבול","כוס יין"],"אולד פשן תפוח-קרמל ומוחיטו מנגו מוגשים בלואובול. השלושה האחרים בכוס מימוזה."],["מה הקישוט של אספרסו מרטיני שוקולד?",["3 פולי קפה","תפוז מיובש","3 אוכמניות","גבעול טימין"],"3 פולי קפה."],["באיזה קוקטייל חדש יש מרווה?",["מרגריטה אננס","מוחיטו מנגו","ספייסי ג'ין פסיפלורה","אולד פשן תפוח-קרמל"],"מרגריטה אננס: טקילה, טריפל סק, אננס ומרווה."],["מה הקישוט של ספייסי ג'ין פסיפלורה?",["3 טיפות שמן זית וצ'ילי יבש (שאטה)","תימין וסומק","תפרחת נענע ופרוסת לימון דקה","3 פולי קפה"],"3 טיפות שמן זית וצ'ילי יבש (שאטה)."],["איזה קוקטייל נשאר גם בתפריט החדש?",["מימוזה קלאסית","גריבלדי","איסט סייד","קלובר קלאב"],"המימוזה הקלאסית נשארת איתנו."]],i=0,ok=0;
   function mix(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;}
   function ask(focus){
