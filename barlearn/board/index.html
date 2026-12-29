@@ -95,6 +95,7 @@ async function load(){
     let r;
     if(LOCAL){
       const c=await fetch('../../../'+encodeURIComponent('שרת')+'/bar-content.json',{cache:'no-store'}).then(x=>x.json());
+      c.units.forEach(u=>{u.chapters=u.chapters.map(x=>x.a||x);}); /* local preview only: the server already chose by date */
       const now=Date.now(),day=86400000,all=c.chapters.concat(...c.units.map(u=>u.chapters));
       const mk=(name,n,ago,lastAgo,open,ex)=>{const done={};all.slice(0,n).forEach((x,i)=>{const q=x.quiz.length,f=i%4===1?q-1:q;done[x.id]=[q,q,f<q?2:1,f];});
         const units={pan:'open',cold:'open',hot:'open',alc:'locked',adv:'locked',x80:'locked',x100:'locked'};(open||[]).forEach(k=>units[k]='open');
