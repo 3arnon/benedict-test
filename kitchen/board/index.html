@@ -88,7 +88,7 @@ async function load(){
   try{
     let r;
     if(LOCAL){
-      const c=await fetch('../../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json());
+      /* local preview: the server chooses by date */const dt=(o,d)=>Array.isArray(o)?o.map(v=>dt(v,d)).filter(v=>v!==undefined):o&&typeof o==='object'?(o.till?(d<=o.till?dt(o.a,d):o.b===undefined?undefined:dt(o.b,d)):Object.fromEntries(Object.entries(o).map(([k,v])=>[k,dt(v,d)]).filter(e=>e[1]!==undefined))):o;const c=await fetch('../../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json()).then(x=>dt(x,new Date(Date.now()-21600000).toISOString().slice(0,10)));
       const now=Date.now(),day=86400000,ch=c.chapters;
       const mk=(name,n,lastAgo,lang,miss,units)=>{const done={};ch.slice(0,n).forEach((x,i)=>{const q=x.quiz.length,f=miss.indexOf(i)>=0?q-1:q;done[x.id]=[q,q,f<q?2:1,f];});
         if(units&&units.cold==='open')(c.units[0].chapters||[]).slice(0,2).forEach(x=>{const q=x.quiz.length;done[x.id]=[q,q,1,q];});

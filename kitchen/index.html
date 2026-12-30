@@ -318,7 +318,7 @@ async function boot(){
   try{
     let r;
     if(LOCAL){
-      const c=await fetch('../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json());
+      const c=await fetch('../../'+encodeURIComponent('שרת')+'/kitchen-content.json',{cache:'no-store'}).then(x=>x.json()).then(x=>dated(x,QS.get('on')||new Date(Date.now()-21600000).toISOString().slice(0,10)));
       const st={cold:'soon',hot:'locked',check:'locked',prep:'locked',special:'open',platter:'locked'};(QS.get('open')||'').split(',').forEach(k=>{if(st[k])st[k]='open';});
       r={ok:true,name:QS.get('n')||'מוחמד',demo:QS.get('demo')!=='0',done:{},units:st,content:c};
     }else{

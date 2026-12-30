@@ -1,4 +1,4 @@
-/* The new cocktail menu, from 3.1.2027 (Arnon, 28.12.2026): a festive window with confetti at the entrance to the waiters', bar and
+/* The new cocktail menu, from 6.1.2027, 08:00 (Arnon, 28.12.2026): a festive window with confetti at the entrance to the waiters', bar and
    hosts' lomdas, one button to the "what changed" page, and a permanent tile on the lomda's home screen.
    The window opens once per phone, until 31.1.2027. The tile stays. */
 (function(){
@@ -79,7 +79,7 @@
     var D=['passion','mango','pine','choco','apple'];
     box.innerHTML='<div class="bx" role="dialog" aria-modal="true" aria-labelledby="bzn-h"><button class="xx" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
       '<div class="up" aria-hidden="true">'+D.map(function(d,i){return '<i style="animation-delay:'+(.12+i*.07)+'s;'+bg(d)+'"></i>';}).join('')+'</div>'+
-      '<div class="tx"><h2 id="bzn-h">יש תפריט קוקטיילים חדש!</h2><p>'+(new Date()<new Date(2027,0,3)?'חמישה קוקטיילים חדשים עולים לתפריט ב-3.1.2027. בואו להכיר אותם לפני האורחים.':'חמישה קוקטיילים חדשים כבר בתפריט. בואו להכיר אותם.')+'</p>'+
+      '<div class="tx"><h2 id="bzn-h">יש תפריט קוקטיילים חדש!</h2><p>'+(new Date()<new Date(2027,0,6,8)?'חמישה קוקטיילים חדשים עולים לתפריט ב-6.1.2027. בואו להכיר אותם לפני האורחים.':'חמישה קוקטיילים חדשים כבר בתפריט. בואו להכיר אותם.')+'</p>'+
       '<button class="ok">לראות מה התחלף</button><button class="no">אחר כך</button></div></div>';
     document.body.appendChild(box);
     box.querySelector('.ok').onclick=go;box.querySelector('.no').onclick=shut;box.querySelector('.xx').onclick=shut;
@@ -102,7 +102,7 @@
   function tile(){
     var h=document.getElementById('home'),at=h.querySelector('.grid,ol.chs');if(!at||h.querySelector('.bzt'))return;
     var a=document.createElement('button');a.className='bzt';
-    a.innerHTML='<span class="ph" aria-hidden="true"><i style="'+bg('mango')+'"></i><i style="'+bg('choco')+'"></i></span><span><b>הקוקטיילים החדשים</b><small>מה התחלף בתפריט מ-3.1.2027</small></span>';
+    a.innerHTML='<span class="ph" aria-hidden="true"><i style="'+bg('mango')+'"></i><i style="'+bg('choco')+'"></i></span><span><b>הקוקטיילים החדשים</b><small>מה התחלף בתפריט מ-6.1.2027</small></span>';
     a.onclick=go;at.parentNode.insertBefore(a,at);
   }
   var old=window.home;

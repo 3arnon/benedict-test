@@ -113,7 +113,7 @@ async function load(){
   try{
     let r;
     if(LOCAL){
-      const c=await fetch('../../../'+encodeURIComponent('שרת')+'/waiter-content.json',{cache:'no-store'}).then(x=>x.json());
+      /* local preview: the server chooses by date */const dt=(o,d)=>Array.isArray(o)?o.map(v=>dt(v,d)).filter(v=>v!==undefined):o&&typeof o==='object'?(o.till?(d<=o.till?dt(o.a,d):o.b===undefined?undefined:dt(o.b,d)):Object.fromEntries(Object.entries(o).map(([k,v])=>[k,dt(v,d)]).filter(e=>e[1]!==undefined))):o;const c=await fetch('../../../'+encodeURIComponent('שרת')+'/waiter-content.json',{cache:'no-store'}).then(x=>x.json()).then(x=>dt(x,new Date(Date.now()-21600000).toISOString().slice(0,10)));
       const now=Date.now(),day=86400000,all=c.chapters.concat(...c.units.map(u=>u.chapters));
       const mk=(name,n,ago,lastAgo,open,ex)=>{const done={};all.slice(0,n).forEach((x,i)=>{const q=x.quiz.length,f=i%4===1?q-1:q;done[x.id]=[q,q,f<q?2:1,f];});
         return {name,created:now-ago*day,last:n?now-lastAgo*day:0,done,units:{wa:'locked'},exams:{},cut:false};};

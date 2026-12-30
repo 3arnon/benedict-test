@@ -290,7 +290,7 @@ async function boot(){
   try{
     let r;
     if(LOCAL){
-      const raw=await fetch('../../'+encodeURIComponent('שרת')+'/bar-content.json',{cache:'no-store'}).then(x=>x.json()),c=dated(raw,QS.get('on')||new Date(Date.now()+7200000).toISOString().slice(0,10));
+      const raw=await fetch('../../'+encodeURIComponent('שרת')+'/bar-content.json',{cache:'no-store'}).then(x=>x.json()),c=dated(raw,QS.get('on')||new Date(Date.now()-21600000).toISOString().slice(0,10));
       const st={pan:'open',cold:'open',hot:'open',alc:'locked',adv:'locked',x80:'locked',x100:'locked'};(QS.get('open')||'').split(',').forEach(k=>{if(st[k])st[k]='open';});
       const done={};(QS.get('done')||'').split(',').filter(Boolean).forEach(k=>{done[k]=[3,3];});
       r={ok:true,name:QS.get('n')||'נועה',demo:QS.get('demo')==='1',done:done,units:st,exams:{x80:{st:QS.get('x80')||'none',score:88},x100:{st:'none'}},content:c};
