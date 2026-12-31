@@ -83,6 +83,7 @@ h1,h2,p{margin:0}
 .tag.fin{color:#0E6B40;background:#D2F5E3}
 .tag.mid{color:#fff;background:var(--grad)}
 .tag.late{color:#fff;background:var(--warn)}
+.tag.cut{color:var(--soft);background:rgba(36,29,82,.14)}
 .dots{display:flex;gap:6px;margin-top:14px}
 .dots i{flex:1;height:12px;border-radius:9px;background:rgba(36,29,82,.1)}
 .dots i.on{background:linear-gradient(180deg,#FFD84A,#FFB81F);box-shadow:0 0 8px rgba(255,180,50,.6)}
@@ -233,7 +234,7 @@ function draw(R){
     const n=ch.filter(c=>p.done[c.id]).length;
     const state=n>=N?'fin':n>0?'mid':'new';
     const ref=p.last||p.created;
-    const late=state!=='fin'&&ref&&(now-ref)>LATE_DAYS*DAY;
+    const late=!p.cut&&state!=='fin'&&ref&&(now-ref)>LATE_DAYS*DAY;
     return Object.assign({n:n,state:state,late:late},p);
   });
   /* the bonus chapter (drink sales): locked until the manager recommends it, one test at its end */
@@ -244,9 +245,9 @@ function draw(R){
     return '<span class="bn '+t[0]+'">🍸 '+esc(R.bonus.n)+': '+t[1]+'</span>';
   };
   /* who needs attention comes first */
-  const rank=p=>p.state==='fin'?3:(p.late?0:(p.state==='mid'?1:2));
+  const rank=p=>p.cut?4:p.state==='fin'?3:(p.late?0:(p.state==='mid'?1:2));
   P.sort((a,b)=>rank(a)-rank(b)||a.n-b.n||(a.last||a.created)-(b.last||b.created));
-  const fin=P.filter(p=>p.state==='fin').length,mid=P.filter(p=>p.state==='mid').length,fresh=P.filter(p=>p.state==='new').length;
+  const live=P.filter(p=>!p.cut),fin=live.filter(p=>p.state==='fin').length,mid=live.filter(p=>p.state==='mid').length,fresh=live.filter(p=>p.state==='new').length;
 
   /* the sun is the way into the learning site itself, so a manager can see what the hostesses see */
   const view=/^https:\/\/3arnon\.github\.io\/benedict-test\/host\/\?t=[A-Za-z0-9-]{6,40}$/.test(R.view||'')||(LOCAL&&R.view)?R.view:'';
@@ -261,7 +262,7 @@ function draw(R){
     h+='<div class="empty glass" style="margin-top:22px"><b>עוד אין מארחות בלומדה</b>ברגע שמארחת חדשה מקבלת קישור ללומדה, היא מופיעה כאן.</div>';
   }else{
     h+='<h2 class="h">המארחות</h2><ul class="ppl">'+P.map((p,i)=>{
-      const tag=p.state==='fin'?'<span class="tag fin">סיימה</span>':p.late?'<span class="tag late">'+(p.state==='new'?'לא התחילה':'נעצרה')+'</span>':p.state==='mid'?'<span class="tag mid">באמצע</span>':'<span class="tag">עוד לא התחילה</span>';
+      const tag=p.cut?'<span class="tag cut">מנותק</span>':p.state==='fin'?'<span class="tag fin">סיימה</span>':p.late?'<span class="tag late">'+(p.state==='new'?'לא התחילה':'נעצרה')+'</span>':p.state==='mid'?'<span class="tag mid">באמצע</span>':'<span class="tag">עוד לא התחילה</span>';
       const dots=ch.map(c=>{const d=p.done[c.id];return '<i class="'+(d?(d[3]<d[1]?'on miss':'on'):'')+'"></i>';}).join('');
       const act=p.last?('פעילות אחרונה: '+ago(p.last,now)):(p.created?('קיבלה קישור '+ago(p.created,now)):'');
       const more=ch.map((c,k)=>{const d=p.done[c.id];
